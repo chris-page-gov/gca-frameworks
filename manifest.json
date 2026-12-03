@@ -1,0 +1,133 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1303,
+      "path": "LICENSE_DECISIONS.md",
+      "sha256": "81e1e808b0b5931d20ee7ad22a0b23b5a18538b5bbe07815d963daf4d9fd7a66"
+    },
+    {
+      "bytes": 14894,
+      "path": "ai-context.md",
+      "sha256": "3a274be91012ca3f0570c9a15e94a5219fd6f10f492a71b0aebedcab2b8dd4d9"
+    },
+    {
+      "bytes": 150234,
+      "path": "core-source-check.json",
+      "sha256": "5d5060469e08d999bd01a3734c944d5e58fcb84363a20cf51fc6f28c3ccd479e"
+    },
+    {
+      "bytes": 11669576,
+      "path": "okf-bundle.json",
+      "sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c"
+    },
+    {
+      "bytes": 4966439,
+      "path": "okf-bundle.jsonld",
+      "sha256": "b219c37d052f494d7d06e5bbd69f49d93651b24b5c13cd056647b2a68d5a5d97"
+    },
+    {
+      "bytes": 16885038,
+      "path": "okf-bundle.nq",
+      "sha256": "f816c43e8400bea4fc92d2d1f0aaff16531b205f2bd412c2c93e8e5a51e75bea"
+    },
+    {
+      "bytes": 5009654,
+      "path": "okf-bundle.yamlld",
+      "sha256": "a11dc62662054051f5c7cf800b8aefe0110149509fbaff2085d4b010eb1504c6"
+    },
+    {
+      "bytes": 4621426,
+      "path": "okf-relationships.json",
+      "sha256": "8066230d66a01ab917ea907c3daece191288feac53a7e97a3628755177679b35"
+    },
+    {
+      "bytes": 2420,
+      "path": "walkthrough.html",
+      "sha256": "a46804138e5ed550edab62ba0491cfd4bd9130f4ff1cc0768dd4c8077016e1d9"
+    },
+    {
+      "bytes": 2657,
+      "path": "walkthrough.md",
+      "sha256": "138a589c4fbc6a620873db32381e15ffdb63066ff4bdf2e2226f4a1e9f4a784d"
+    }
+  ],
+  "concept_types": {
+    "Activity guide": 1,
+    "Cabinet Office guidance": 49,
+    "Controlled term": 32,
+    "Functional standard": 1,
+    "GCA framework": 5,
+    "GCA process and background": 41,
+    "GCA procurement guide": 50,
+    "Governance document": 2,
+    "Legislation": 3,
+    "Lifecycle activity": 17,
+    "Policy": 2,
+    "Practice guide": 1,
+    "Procurement Pathway document": 483,
+    "Procurement notice": 2,
+    "Procurement process": 9,
+    "Supplier guidance": 1,
+    "Technical guidance": 1,
+    "Template collection": 1,
+    "Worked example": 1
+  },
+  "concepts": 702,
+  "core_reference_pairs": 10,
+  "explorer_revision": "fa0c887ab29d43770c3cc9e329bdf63644bab0eb",
+  "files": {
+    "LICENSE_DECISIONS.md": {
+      "bytes": 1303,
+      "sha256": "81e1e808b0b5931d20ee7ad22a0b23b5a18538b5bbe07815d963daf4d9fd7a66"
+    },
+    "ai-context.md": {
+      "bytes": 14894,
+      "sha256": "3a274be91012ca3f0570c9a15e94a5219fd6f10f492a71b0aebedcab2b8dd4d9"
+    },
+    "core-source-check.json": {
+      "bytes": 150234,
+      "sha256": "5d5060469e08d999bd01a3734c944d5e58fcb84363a20cf51fc6f28c3ccd479e"
+    },
+    "okf-bundle.json": {
+      "bytes": 11669576,
+      "sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c"
+    },
+    "okf-bundle.jsonld": {
+      "bytes": 4966439,
+      "sha256": "b219c37d052f494d7d06e5bbd69f49d93651b24b5c13cd056647b2a68d5a5d97"
+    },
+    "okf-bundle.nq": {
+      "bytes": 16885038,
+      "sha256": "f816c43e8400bea4fc92d2d1f0aaff16531b205f2bd412c2c93e8e5a51e75bea"
+    },
+    "okf-bundle.yamlld": {
+      "bytes": 5009654,
+      "sha256": "a11dc62662054051f5c7cf800b8aefe0110149509fbaff2085d4b010eb1504c6"
+    },
+    "okf-relationships.json": {
+      "bytes": 4621426,
+      "sha256": "8066230d66a01ab917ea907c3daece191288feac53a7e97a3628755177679b35"
+    },
+    "walkthrough.html": {
+      "bytes": 2420,
+      "sha256": "a46804138e5ed550edab62ba0491cfd4bd9130f4ff1cc0768dd4c8077016e1d9"
+    },
+    "walkthrough.md": {
+      "bytes": 2657,
+      "sha256": "138a589c4fbc6a620873db32381e15ffdb63066ff4bdf2e2226f4a1e9f4a784d"
+    }
+  },
+  "markdown_files": 723,
+  "observation_date": "2026-12-03",
+  "okf_version": "0.3",
+  "producer": {
+    "name": "gca-frameworks",
+    "version": "0.1.0"
+  },
+  "profile": "urn:okf:gca-procurement:profile:v1",
+  "rdf_sha256": "f816c43e8400bea4fc92d2d1f0aaff16531b205f2bd412c2c93e8e5a51e75bea",
+  "rdf_statements": 69873,
+  "schema": "gca-procurement-okfplus-manifest.v1",
+  "semantic_assertions": 2062,
+  "snapshot": "279e8c4c919ddcd548ecc0a05d1a0c11e1a3b4026736829bd1b56561b0a7cd47"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "gca-procurement-public-preview.v1",
+  "source_commit": "731a772657333fcb2090f4eb9392d42ec8f7304c",
+  "snapshot": "279e8c4c919ddcd548ecc0a05d1a0c11e1a3b4026736829bd1b56561b0a7cd47",
+  "explorer_revision": "fa0c887ab29d43770c3cc9e329bdf63644bab0eb",
+  "manifest_sha256": "3a5325417ef4d0f72a144067e83f4b6de0340547c01c77bc4cbf86d854c0e6bc",
+  "archive_sha256": "57c354db9c042db4def8d259c7a0dbab98a4a5659dc39414690796db2b3e6dc1",
+  "reader_sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c",
+  "markdown_concepts": 702
+}
