@@ -1,16 +1,16 @@
 # GCA procurement OKF+
 
-An independent Open Knowledge Format 0.3 bundle with a YAML-LD graph for the UK public procurement lifecycle and five recent Government Commercial Agency frameworks. It uses GCA terminology, Cabinet Office technical guidance, the Government Commercial Function's Procurement Pathway and source-linked Find a Tender evidence. Snapshot observed 3 December 2026.
+An independent Open Knowledge Format 0.3 bundle with a YAML-LD graph for the UK public procurement lifecycle and the Government Commercial Agency (GCA) framework inventory. It uses GCA terminology, Cabinet Office technical guidance, the Government Commercial Function's Procurement Pathway and source-linked Find a Tender evidence. Snapshot observed 3 December 2026.
 
 - [Start with the procurement index](source/index.md).
-- [Explore the recent framework sample](source/frameworks/index.md).
+- [Browse the framework inventory](source/frameworks/index.md) and its [facet indexes](source/frameworks/facets/index.md).
 - [Work through the Marketplace example](source/walkthrough.md).
 - [Read the ontology research](research/ontology.md), [the controlled vocabulary](research/vocabulary.yaml) and [coverage by source](research/coverage.md).
 - [Read the semantic profile](research/semantic-profile.md), [local validation](docs/validation.md) and [producer handover](docs/resume-work.md).
 
-A local build writes the generated package under `generated/`. Load `generated/okf-bundle.json` with the **File** control in [OKF Explorer](https://chris-page-gov.github.io/okf-explorer/explore/). Its Markdown source and YAML-LD, JSON-LD and N-Quads are in `generated/gca-procurement-okfplus.zip`.
+A local build writes the generated package under `generated/`. Open `generated/framework-catalogue.html` to search and combine facets. Use `generated/framework-facets.json` for the same memberships in scripts. Load `generated/okf-bundle.json` with the **File** control in [OKF Explorer](https://chris-page-gov.github.io/okf-explorer/explore/). The portable ZIP includes the Markdown source, catalogue and semantic projections.
 
-The generated preview has a separate publication and verification record from the source. The sample covers the complete lifecycle conceptually. Its framework, notice and document evidence has explicit boundaries in the coverage report. Check current guidance and the applicable agreement when making a procurement decision.
+The coverage report records the bounds of the public framework inventory, the historic sources and the five agreements with reviewed document indexes. Check current guidance and the applicable agreement when making a procurement decision. The published Pages preview is version 0.1.0. This branch prepares version 0.2.0 for a separate publication decision.
 
 ## Rebuild locally
 
@@ -23,3 +23,5 @@ uv run --locked python "$gca_producer/scripts/build_bundle.py" --explorer "$PWD"
 ```
 
 Update inventory-derived metadata in `research/` and run the materialiser to refresh the corresponding Markdown. The bundle builder reads the Markdown and writes the projections. The [central standards and bundle catalogue register](https://github.com/chris-page-gov/okf-explorer/blob/main/docs/okf-standards.md) and its [machine register](https://raw.githubusercontent.com/chris-page-gov/okf-explorer/main/registry/okf-standards.json) identify the core and historical profiles.
+
+The optional research capture commands `scripts/capture_framework_catalogue.py` and `scripts/capture_agreement_changes.py` each take an output JSON path. They read public sources. Run them into new dated files when collecting fresh evidence and review the results before changing the offline build inputs.

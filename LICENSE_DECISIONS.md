@@ -9,3 +9,5 @@ For attributed Crown material, the bundle contains public information from the G
 - [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 
 The semantic assertion schema is a byte-for-byte copy from the pinned OKF Explorer dependency. Its source, revision and digest are recorded in the [consumer lock](research/consumer-lock.json).
+
+The expanded local candidate retains catalogue identifiers, titles, dates, classifications, lot titles and links. It leaves the raw search payloads, workbook copies, full agreement files, supplier contact data and commercial narrative at source. The GOV.UK historical workbook and named official corroborating publications have separate source records. The expanded candidate awaits its own publication decision.

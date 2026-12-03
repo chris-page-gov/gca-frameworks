@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Build the 0.2.0 framework inventory from the full public GCA search, pipeline workbook, older CCS listing, monthly changes and corroborating official sources.
+- Add seven controlled facets to the Markdown and YAML-LD profile, with a filterable catalogue and a machine-readable facet index.
 - Prepared the 3 December 2026 source snapshot for public GitHub access, with producer CI and a sole-maintainer pull-request policy.
 - Added a verifier for the exact public preview assets and their pinned Markdown sources.
 

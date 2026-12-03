@@ -18,7 +18,7 @@
     {
       "id": "procurement-snapshot",
       "label": "3 December 2026 procurement snapshot",
-      "description": "Locally authored Markdown and public procurement metadata with explicit source coverage.",
+      "description": "Locally authored Markdown and public procurement metadata from the GCA search, pipeline and selected historical and delivery partner sources.",
       "kind": "markdown-tree",
       "paths": [
         "source/**",
@@ -57,7 +57,7 @@
         "network_access": "prohibited",
         "command_ids": [],
         "limitations": [
-          "The current build reads the frozen source inventory without network access."
+          "The build reads dated local evidence without network access. Manual research capture is separate from builds and CI."
         ]
       },
       "invalidates": [
@@ -127,6 +127,22 @@
       },
       {
         "path": "scripts/materialise_source.py",
+        "role": "generator"
+      },
+      {
+        "path": "scripts/framework_catalogue.py",
+        "role": "generator"
+      },
+      {
+        "path": "scripts/framework_catalogue_page.html",
+        "role": "generator"
+      },
+      {
+        "path": "scripts/capture_framework_catalogue.py",
+        "role": "generator"
+      },
+      {
+        "path": "scripts/capture_agreement_changes.py",
         "role": "generator"
       },
       {
@@ -248,6 +264,22 @@
         ]
       },
       {
+        "path": "generated/framework-catalogue.html",
+        "role": "site",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": ["build-local-bundle"],
+        "check_command_ids": ["check-local-bundle"]
+      },
+      {
+        "path": "generated/framework-facets.json",
+        "role": "other",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": ["build-local-bundle"],
+        "check_command_ids": ["check-local-bundle"]
+      },
+      {
         "path": "generated/ai-context.md",
         "role": "other",
         "plane": "semantic",
@@ -295,7 +327,10 @@
         "okf.publication.json",
         "research/**",
         "profiles/**",
-        "scripts/materialise_source.py"
+        "scripts/materialise_source.py",
+        "scripts/framework_catalogue.py",
+        "scripts/capture_framework_catalogue.py",
+        "scripts/capture_agreement_changes.py"
       ],
       "command_ids": [
         "check-git-diff"
@@ -327,6 +362,7 @@
       "paths": [
         "generated/**",
         "scripts/build_bundle.py",
+        "scripts/framework_catalogue_page.html",
         "scripts/check_public_preview.py",
         "LICENSE_DECISIONS.md"
       ],
@@ -407,6 +443,10 @@
       "profiles/**",
       "scripts/build_bundle.py",
       "scripts/materialise_source.py",
+      "scripts/framework_catalogue.py",
+      "scripts/framework_catalogue_page.html",
+      "scripts/capture_framework_catalogue.py",
+      "scripts/capture_agreement_changes.py",
       "scripts/check_public_preview.py",
       "LICENSE_DECISIONS.md"
     ],

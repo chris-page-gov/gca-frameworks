@@ -1,17 +1,20 @@
 # Resume producer work
 
-The GCA source bundle is a public research sample observed on 3 December 2026. Start with the [repository status](../REPOSITORY_STATUS.md) and [coverage report](../research/coverage.md). Read the [changelog](../CHANGELOG.md) for the working branch changes.
+The 0.2.0 local candidate extends the public research sample with a reconciled framework inventory observed on 3 December 2026. Start with the [repository status](../REPOSITORY_STATUS.md) and [coverage report](../research/coverage.md). Read the [changelog](../CHANGELOG.md) for changes.
 
-## Use the sample
+<a name="use-the-sample"></a>
+
+## Use the bundle
 
 - [Procurement bundle entry point](../source/index.md)
 - [Framework walkthrough](../source/walkthrough.md)
+- [Framework inventory](../source/frameworks/index.md) and [facets](../source/frameworks/facets/index.md)
 - [Source inventory and uncovered areas](../research/coverage.md)
 - [Domain warm-up](../research/ontology.md)
 - [Build and check instructions](../README.md)
 
-The local package contains the generated Explorer JSON, YAML-LD, JSON-LD and N-Quads, a checksummed manifest, the worked example and a compact context packet. The generated package has a separate acceptance record from the public source repository.
+The local package contains the generated Reader and graph projections, a filterable catalogue, a checksummed manifest, the worked example and a compact evidence packet.
 
 ## Open coverage work
 
-Reconcile the GCA archive entries and missing later notice histories where source access allows. Record actual downstream call-off evidence separately when such records are available. Keep each procurement regime, jurisdiction and source date visible. Any public release needs separate rights, local-to-public URL, exact-candidate and independent consumer acceptance.
+Seek corroboration for the unclassified historical records and any further delivery partner portfolios. Extend notice histories and call-off evidence where available. Keep jurisdiction, regimes and source dates visible. A public release needs separate rights, exact-candidate and live consumer checks.

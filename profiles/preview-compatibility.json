@@ -4,7 +4,7 @@
   "purpose": "Check the bundle producer binds the exact file formats required by GitHub preview and the portable readers.",
   "producer": {
     "name": "gca-frameworks",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "schemas": [
     {
@@ -44,6 +44,8 @@
       "okf-bundle.nq",
       "core-source-check.json",
       "okf-relationships.json",
+      "framework-facets.json",
+      "framework-catalogue.html",
       "walkthrough.html",
       "walkthrough.md",
       "ai-context.md"

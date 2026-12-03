@@ -1,6 +1,6 @@
 # Repository status
 
-The repository contains the first GCA procurement OKF+ sample as at 3 December 2026. The independent Markdown core is OKF 0.3. The semantic output uses YAML-LD with shared Explorer assertion fields. The source snapshot is authorised for public GitHub access as an independent research sample. Pull requests run the source and graph checks. Public distribution of the generated package has a separate acceptance record.
+The public Pages site serves the five-framework 0.1.0 research preview. The 0.2.0 local candidate adds the dated GCA framework inventory and facets. The independent Markdown core remains OKF 0.3. The semantic output uses YAML-LD with shared Explorer assertion fields. Public release of the expanded candidate requires its own decision and deployed verification.
 
 - [Coverage and acquisition evidence](research/coverage.md)
 - [Domain warm-up and vocabulary](research/ontology.md)

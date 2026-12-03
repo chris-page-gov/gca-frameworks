@@ -31,6 +31,29 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_catalogue(directory, reader):
+    facets = json.loads((directory / "framework-facets.json").read_bytes())
+    require(facets["schema"] == "gca-framework-facets.v1", "Unexpected framework facet schema")
+    rows = {row["route"]: row for row in facets["records"]}
+    expected = {route for route, node in reader["nodes"].items() if "x-gca-facets" in node["frontmatter"]}
+    require(rows.keys() == expected and len(rows) == len(facets["records"]), "Catalogue routes differ from the Reader")
+    references = [row["reference"].casefold() for row in rows.values() if row["reference"]]
+    require(len(references) == len(set(references)), "Catalogue contains a duplicate published agreement reference")
+    for route, row in rows.items():
+        node = reader["nodes"][route]
+        require(row["framework"] == (node["type"] == "GCA framework"), f"Wrong scope: {route}")
+        require(row["reference"] == node["frontmatter"]["x-gca-record"].get("agreement_id"), f"Wrong reference: {route}")
+        require(row["reference"] != "TBC", f"Placeholder used as an agreement identity: {route}")
+        for dimension, field in node["frontmatter"]["x-gca-facets"].items():
+            terms = field if isinstance(field, list) else [field]
+            require(row["facets"][dimension] == [term["id"] for term in terms], f"Facet membership differs: {route}")
+            for term in terms:
+                require(facets["values"][dimension][term["id"]] == term["label"], f"Facet label differs: {route}")
+    page = (directory / "framework-catalogue.html").read_text()
+    payload = re.search(r'<script id="catalogue-data" type="application/json">(.*?)</script>', page, re.DOTALL)
+    require(payload is not None and json.loads(payload[1]) == facets, "Browser and machine-readable facets differ")
+
+
 def inspect(directory, source_commit):
     manifest_data = (directory / "manifest.json").read_bytes()
     manifest = json.loads(manifest_data)
@@ -55,6 +78,9 @@ def inspect(directory, source_commit):
     require(any(edge["source"] == "frameworks/rm6369.md" and edge["target"] == "process/buy-under-framework.md"
                 and edge.get("predicate", "").endswith(":supportsRoute") for edge in reader["edges"]),
             "The evidenced framework-to-procedure route is missing")
+    if any("x-gca-facets" in node["frontmatter"] for node in reader["nodes"].values()):
+        require({"framework-facets.json", "framework-catalogue.html"} <= shapes.keys(), "Catalogue assets are missing")
+        verify_catalogue(directory, reader)
     with ZipFile(directory / ARCHIVE) as archive:
         require(archive.testzip() is None, "The portable package is damaged")
         require(archive.read("manifest.json") == manifest_data, "The portable manifest differs")
@@ -86,6 +112,10 @@ def stage(directory, destination, seal, files):
     (destination / "preview.json").write_text(json.dumps(seal, indent=2) + "\n")
     reader_url = EXPLORER + "?" + urlencode({"bundle": PAGES + "okf-bundle.json"}) + "#walkthrough.md"
     source_url = REPOSITORY + "/tree/" + seal["source_commit"] + "/source"
+    catalogue_link = ""
+    if "framework-catalogue.html" in files:
+        catalogue_link = '<li><a href="framework-catalogue.html">Browse and filter the framework catalogue</a></li>'
+    scope = "the framework catalogue" if catalogue_link else "five recent framework records"
     (destination / "index.html").write_text(f"""<!doctype html>
 <html lang="en-GB">
 <meta charset="utf-8">
@@ -101,9 +131,10 @@ a:focus-visible {{ outline: .2rem solid #a65400; outline-offset: .2rem; }}
 </style>
 <main>
   <h1>GCA procurement OKF+</h1>
-  <p>Independent research preview. Follow the procurement lifecycle, explore five recent framework records and inspect their official sources.</p>
+  <p>Independent research preview. Follow the procurement lifecycle, explore {scope} and inspect the official sources.</p>
   <ul>
     <li><a href="{escape(reader_url, quote=True)}">Open in OKF Explorer</a></li>
+    {catalogue_link}
     <li><a href="walkthrough.html">Read the Marketplace worked example</a></li>
     <li><a href="{ARCHIVE}">Download the source, evidence and graph</a></li>
     <li><a href="okf-bundle.yamlld">Read the YAML-LD graph</a></li>

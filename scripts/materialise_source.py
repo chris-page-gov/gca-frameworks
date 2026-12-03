@@ -6,10 +6,13 @@ from datetime import date
 from io import StringIO
 import json
 from pathlib import Path
+from posixpath import relpath
 import re
 from urllib.parse import urlsplit
 
 from ruamel.yaml import YAML
+
+from framework_catalogue import facet_counts, reconcile
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
@@ -22,6 +25,21 @@ RIGHTS = {
     "gov": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
 }
 STAGES = ("plan", "define", "procure", "manage")
+FRAMEWORK_CAPTURE = "framework-catalogue-2026-12-03.json"
+FIELD_LABELS = {
+    "rm_number": "Agreement reference", "status": "Catalogue status", "regulation_type": "Agreement type",
+    "regulation": "Regulation label", "pillar": "Pillar", "category": "Category", "start_date": "Catalogue start date",
+    "end_date": "Catalogue end date", "expected_live_date": "API expected live date",
+    "expected_award_date": "Expected award date", "tenders_open_date": "Tenders open date",
+    "tenders_close_date": "Tenders close date",
+}
+PIPELINE_LABELS = {
+    "reference": "Published pipeline reference", "year": "Financial year", "type": "Planned agreement type",
+    "pillar": "Business area", "category": "Pipeline category", "strategy": "Commercial strategy",
+    "predecessor_reference": "Existing agreement reference", "estimated_procurement_start": "Estimated procurement start",
+    "estimated_commencement": "Estimated contract commencement", "pa2023": "Procurement Act 2023 (Y/N)",
+    "anticipated_procedure": "Anticipated procurement procedure", "anticipated_cpv": "Anticipated CPV code as published",
+}
 yaml = YAML(typ="safe", pure=True)
 yaml.default_flow_style = False
 yaml.width = 96
@@ -59,6 +77,38 @@ def display_date(value):
     return date.fromisoformat(value).strftime("%-d %B %Y")
 
 
+def table_row(label, value):
+    text = str(value)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        text = display_date(text)
+    return f"| {label} | {text.replace('|', '&#124;')} |\n"
+
+
+def catalogue_metadata(item):
+    current = item.get("search", {})
+    pipeline = item.get("pipeline", {})
+    legacy = item.get("legacy", {})
+    data = {"agreement_id": current.get("rm_number") or pipeline.get("reference") or legacy.get("reference") or item["reference"]}
+    if data["agreement_id"] == "TBC":
+        data.pop("agreement_id")
+    for source, key in (("start_date", "catalogue_start"), ("end_date", "catalogue_end"),
+                        ("regulation", "regime_label"), ("regulation_type", "agreement_type")):
+        if source in current:
+            data[key] = current[source]
+    if current:
+        data["gca_catalogue"] = {key: current[key] for key in FIELD_LABELS if key in current}
+        data["catalogue_lot_titles"] = current["lots"]
+    if pipeline:
+        data["planning_workbook"] = pipeline
+    if legacy:
+        data["historical_workbook"] = legacy
+    if supplement := item.get("supplement"):
+        data["supplementary_source"] = {key: value for key, value in supplement.items() if key != "note"}
+    if events := item.get("events"):
+        data["monthly_changes"] = [{"event": event["event"], "source": event["receipt"]["url"]} for event in events]
+    return data
+
+
 def load_inputs():
     inventory = json.loads((RESEARCH / "inventory.json").read_text())
     return inventory, load_yaml("vocabulary.yaml"), load_yaml("process.yaml")["records"]
@@ -69,6 +119,11 @@ def materialise():
     background = load_yaml("background.yaml")["records"]
     framework_notes = load_yaml("framework-notes.yaml")
     gca_notes = load_yaml("gca-guidance-notes.yaml")
+    facet_profile = load_yaml("framework-facets.yaml")
+    framework_capture = json.loads((RESEARCH / FRAMEWORK_CAPTURE).read_text())
+    monthly_capture = json.loads((RESEARCH / "agreement-changes-2026-12-03.json").read_text())
+    agreements, facet_labels, category_parents = reconcile(framework_capture, facet_profile, framework_notes,
+                                                          load_yaml("legacy-framework-evidence.yaml"), monthly_capture)
     observed_at = inventory["observation_end"]
     receipts = inventory["receipts"]
     files = {}
@@ -100,12 +155,13 @@ def materialise():
     def relation(predicate, target, evidence_id):
         return {"predicate": predicate, "target": target + ".md", "evidence": evidence_id}
 
-    def record(path, title, kind, description, body, sources, tags=(), related=(), data=None, resource=None):
+    def record(path, title, kind, description, body, sources, tags=(), related=(), data=None,
+               resource=None, facets=None, at=None):
         if path in files:
             raise ValueError(f"Source concept collision: {path}")
         metadata = {"type": kind, "title": title, "description": description,
                     "tags": list(tags), "status": "draft",
-                    "generated": {"by": "GCA procurement OKF producer", "at": observed_at},
+                    "generated": {"by": "GCA procurement OKF producer", "at": at or observed_at},
                     "sources": sources, "x-gca-language": "en-GB"}
         if resource:
             metadata["resource"] = resource
@@ -113,6 +169,8 @@ def materialise():
             metadata["x-gca-relationships"] = list(related)
         if data:
             metadata["x-gca-record"] = data
+        if facets:
+            metadata["x-gca-facets"] = facets
         buffer = StringIO()
         yaml.dump(metadata, buffer)
         metadata_text = "\n".join(line.rstrip() for line in buffer.getvalue().splitlines())
@@ -120,6 +178,66 @@ def materialise():
 
     def index(path, title, rows):
         files[path] = f"# {title}\n\n" + "\n".join(f"- {link(label, relative)}" for label, relative in rows) + "\n"
+
+    def catalogue_sources(item):
+        sources = []
+        for name, receipt in item["source_records"].items():
+            default_publisher = "Crown Commercial Service" if name == "legacy" else "Government Commercial Agency"
+            rights = RIGHTS["gov"] if name == "legacy" else RIGHTS["gca"] if "sha256" in receipt else None
+            sources.append(core_source(name, receipt["url"], receipt.get("publisher", default_publisher),
+                                       receipt.get("observed_at"), receipt.get("sha256"), rights))
+        return sources
+
+    def labelled_facets(facets):
+        def term(dimension, key):
+            return {"id": key, "label": facet_labels[dimension][key]}
+
+        return {dimension: [term(dimension, key) for key in value] if isinstance(value, list) else term(dimension, value)
+                for dimension, value in facets.items()}
+
+    def facet_tags(facets):
+        return list(dict.fromkeys(label["label"] for dimension, label in labelled_facets(facets).items()
+                                  if dimension != "evidence"))
+
+    def agreement_evidence_body(item):
+        body = "\n"
+        search = item.get("search", {})
+        pipeline = item.get("pipeline", {})
+        legacy = item.get("legacy", {})
+        if search:
+            body += "\n## GCA catalogue metadata\n\nFields supplied by the agreement search. [^catalogue]\n\n"
+            if url := item["public_agreement_url"]:
+                body += link("Open the GCA agreement page", url) + " [^sitemap]\n\n"
+            body += "| Field | Published value |\n| --- | --- |\n"
+            body += "".join(table_row(label, search[key]) for key, label in FIELD_LABELS.items() if key in search)
+            if search["lots"]:
+                body += "\n### Published lot titles\n\n" + "\n".join(f"- {title}" for title in search["lots"]) + "\n"
+        if pipeline:
+            body += f"\n## GCA pipeline workbook\n\nPlanning information from workbook row {pipeline['row']}. [^pipeline]\n\n"
+            body += "| Field | Published planning value |\n| --- | --- |\n"
+            body += "".join(table_row(label, pipeline[key]) for key, label in PIPELINE_LABELS.items() if key in pipeline)
+        if legacy:
+            body += f"\n## Crown Commercial Service listing\n\nThe 4 June 2018 snapshot lists this agreement at row {legacy['row']}. [^legacy]\n\n"
+            body += "| Field | Published historical value |\n| --- | --- |\n"
+            body += "".join(table_row(label, legacy[key]) for key, label in (
+                ("Reference", "reference"), ("Category", "category"), ("Listed expiry", "listed_expiry"),
+                ("Original locator", "original_url")) if key in legacy)
+        if proof := item.get("historical_proof"):
+            body += "\n" + proof["note"] + " [^historical-proof]\n"
+        if supplement := item.get("supplement"):
+            body += "\n## Corroborating publication\n\n" + supplement["note"] + " [^supplement]"
+            body += " [^partner-portfolio]" if "portfolio" in supplement else ""
+            body += "\n"
+            for key, label in (("partner_start", "Partner's published start"), ("partner_end", "Partner's published end")):
+                if key in supplement:
+                    body += f"\n- {label} · {display_date(supplement[key])}\n"
+        if events := item.get("events"):
+            body += "\n## Monthly GCA change reports\n\n"
+            source_ids = {receipt["url"]: key for key, receipt in item["source_records"].items() if key.startswith("change-")}
+            for event in events:
+                source_id = source_ids[event["receipt"]["url"]]
+                body += f"- {event['event'].capitalize()} in the publisher's change report. [^{source_id}]\n"
+        return body + "\n"
 
     for name, (label, group, definition, alias) in vocabulary["terms"].items():
         source = named_source(alias)
@@ -258,7 +376,7 @@ def materialise():
     index("background/index.md", "Legislation, standards, policy and governance",
           ((item["title"], name+".md") for name,item in background.items()))
 
-    agreement_rows = []
+    sample_rows = []
     for rank, code in enumerate(inventory["ranked_agreements"][:len(framework_notes)], start=1):
         entry = inventory["sample"][code]
         listing = inventory["agreements"][code]
@@ -266,8 +384,11 @@ def materialise():
         kind = entry["fields"]["Agreement type"]
         route = code.lower()
         primary = entry["url"]
+        item = agreements[code]
+        facets = item["facets"]
         refs = [evidence("agreement", primary, "Government Commercial Agency"),
                 evidence("documents", primary+"#documents", "Government Commercial Agency", primary)]
+        refs.extend(catalogue_sources(item))
         for slot, url in note.get("extra_sources", {}).items():
             refs.append(evidence(slot, url, "Government Commercial Agency"))
         related = [relation("usesTerm", "terms/" + slug(kind), "agreement"),
@@ -299,14 +420,83 @@ def materialise():
         for section in entry["document_index"]:
             body += f"### {section['topic']}\n\n" + "\n".join(
                 f"- {link(label, url)}" for url, label in section["links"].items()) + "\n\n"
+        body += agreement_evidence_body(item)
         body += "\n".join(footnote(src["id"],src["resource"]) for src in refs)
         record(f"frameworks/{route}.md", entry["title"], "GCA framework", note["description"], body, refs,
-               [kind, listing["regulation"]], related,
-               {"agreement_id": code, "catalogue_start": listing["start"], "catalogue_end": listing["end"],
+               [kind, listing["regulation"], *facet_tags(facets)], related,
+               {**catalogue_metadata(item), "catalogue_start": listing["start"], "catalogue_end": listing["end"],
                 "catalogue_rank": rank, "regime_label": listing["regulation"], "agreement_type": kind,
-                **{x:note[x] for x in ("expected_buyer_go_live","buyer_launch_reported") if x in note}}, primary)
-        agreement_rows.append((f"{code} {entry['title']}", route+".md"))
-    index("frameworks/index.md", "Recent frameworks by GCA catalogue start date", agreement_rows)
+                **{x:note[x] for x in ("expected_buyer_go_live","buyer_launch_reported") if x in note}},
+               primary, labelled_facets(facets))
+        sample_rows.append((f"{code} {entry['title']}", route+".md"))
+
+    other_rows = []
+    for key, item in agreements.items():
+        if key in framework_notes:
+            continue
+        facets = item["facets"]
+        title = item["title"]
+        search = item.get("search", {})
+        pipeline = item.get("pipeline", {})
+        supplement = item.get("supplement", {})
+        data = catalogue_metadata(item)
+        refs = catalogue_sources(item)
+        type_evidence = "catalogue" if search and search.get("regulation_type") != "TBC" else "pipeline" if pipeline else "supplement"
+        related = []
+        if facets["instrument"] in vocabulary["terms"] and (search or pipeline or supplement):
+            related.append(relation("usesTerm", "terms/" + facets["instrument"], type_evidence))
+        if facets["regime"] in vocabulary["terms"]:
+            regime_evidence = "catalogue" if search else "pipeline" if pipeline else "supplement"
+            related.append(relation("usesTerm", "terms/" + facets["regime"], regime_evidence))
+        kind = "GCA framework" if item["route"].startswith("frameworks/") else "GCA catalogue agreement"
+        description = f"{facet_labels['instrument'][facets['instrument']]}. {facet_labels['lifecycle'][facets['lifecycle']]} in the source evidence."
+        body = agreement_evidence_body(item) + "\n".join(footnote(src["id"], src["resource"]) for src in refs)
+        source = next(iter(item["source_records"].values()))
+        record(item["route"], title, kind, description, body, refs, facet_tags(facets), related, data,
+               item["public_agreement_url"], labelled_facets(facets), source.get("observed_at"))
+        label = f"{data['agreement_id']} {title}" if data.get("agreement_id") else title + " (reference to be confirmed)"
+        if kind != "GCA framework":
+            other_rows.append((label, item["route"].split("/", 1)[1]))
+
+    framework_groups = {
+        "live": ("Live framework listings", {"live", "partner-live"}),
+        "historical": ("Expired and historical frameworks", {"expired", "reported-expired", "historical"}),
+        "planned": ("Upcoming and proposed frameworks", {"future-pipeline", "planned-procurement", "procurement-underway",
+                                                        "recently-awarded", "workbook-only", "partner-upcoming"}),
+    }
+    framework_index = [("Browse by catalogue facet", "facets/index.md"),
+                       ("Other and unclassified catalogue agreements", "../agreements/index.md")]
+    for group, (title, lifecycle) in framework_groups.items():
+        folder = f"frameworks/{group}"
+        entries = []
+        for code, item in agreements.items():
+            if item["route"].startswith("frameworks/") and item["facets"]["lifecycle"] in lifecycle:
+                label = item["title"] if code.startswith("pipeline-") else f"{code} {item['title']}"
+                entries.append((label, relpath(item["route"], folder)))
+        framework_index.append((f"{title} ({len(entries)})", group + "/index.md"))
+        index(folder + "/index.md", title, entries)
+    index("frameworks/index.md", "GCA framework inventory", [*framework_index, *sample_rows])
+    index("agreements/index.md", "Other and unclassified catalogue agreements", other_rows)
+    dimensions = facet_profile["dimensions"]
+    index("frameworks/facets/index.md", "Browse the GCA framework facets",
+          ((label, key + "/index.md") for key, label in dimensions.items()))
+    counts = facet_counts(agreements.values())
+    for dimension, label in dimensions.items():
+        folder = f"frameworks/facets/{dimension}"
+        sections = [f"# {label}", "", "This index includes frameworks, other agreement types and records awaiting classification."]
+        for key, count in sorted(counts[dimension].items(), key=lambda item: facet_labels[dimension][item[0]].casefold()):
+            heading = f"## {facet_labels[dimension][key]} ({count})"
+            if dimension == "category" and key in category_parents:
+                heading += f" · {facet_labels['pillar'][category_parents[key]]}"
+            matches = []
+            for code, item in agreements.items():
+                value = item["facets"][dimension]
+                if key == value or (isinstance(value, list) and key in value):
+                    title = item["title"] if code.startswith("pipeline-") else f"{code} {item['title']}"
+                    matches.append(f"- {link(title, relpath(item['route'], folder))}")
+            sections.extend(["", heading, "", *matches])
+        files[folder + "/index.md"] = "\n".join(sections) + "\n"
+
     index("notices/index.md", "Source-linked procurement notices",
           [(n["label"] + " for " + code, n["id"]+".md") for code, item in framework_notes.items() for n in item.get("notices", [])])
     return files
@@ -317,7 +507,19 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     changed = []
-    for name, content in sorted(materialise().items()):
+    desired = materialise()
+    relocated = []
+    for previous, current in (("frameworks", "agreements"), ("agreements", "frameworks")):
+        for path in (SOURCE / previous).glob("*.md"):
+            name = f"{previous}/{path.name}"
+            if name in desired or f"{current}/{path.name}" not in desired:
+                continue
+            header = path.read_text().split("\n---\n", 1)[0]
+            if "by: GCA procurement OKF producer" not in header:
+                raise ValueError(f"Preserve the authored file at the previous catalogue route: {name}")
+            changed.append(name)
+            relocated.append(path)
+    for name, content in sorted(desired.items()):
         output = SOURCE / name
         if output.exists() and output.read_text() == content:
             continue
@@ -325,6 +527,9 @@ def main():
         if not args.check:
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(content)
+    if not args.check:
+        for path in relocated:
+            path.unlink()
     if args.check and changed:
         raise SystemExit("Markdown differs from inventory-derived source: " + ", ".join(changed[:10]))
     print(f"Inventory-derived Markdown {'checked' if args.check else 'updated'} ({len(changed)} changed)")
