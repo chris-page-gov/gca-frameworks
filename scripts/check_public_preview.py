@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Verify a built procurement preview and optionally stage its immutable Pages tree."""
+
+import argparse
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from urllib.parse import urlencode
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY = "https://github.com/chris-page-gov/gca-frameworks"
+PAGES = "https://chris-page-gov.github.io/gca-frameworks/"
+EXPLORER = "https://chris-page-gov.github.io/okf-explorer/explore/"
+REQUIRED = {"okf-bundle.json", "okf-bundle.yamlld", "okf-bundle.jsonld", "okf-bundle.nq",
+            "core-source-check.json", "walkthrough.html", "walkthrough.md", "ai-context.md",
+            "okf-relationships.json", "LICENSE_DECISIONS.md"}
+ARCHIVE = "gca-procurement-okfplus.zip"
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def inspect(directory, source_commit):
+    manifest_data = (directory / "manifest.json").read_bytes()
+    manifest = json.loads(manifest_data)
+    shapes = manifest["files"]
+    require(REQUIRED <= shapes.keys(), "The bundle is missing a required publication asset")
+    require(shapes == {row["path"]: {"sha256": row["sha256"], "bytes": row["bytes"]}
+                       for row in manifest["artifacts"]}, "Manifest inventories differ")
+    for name, proof in shapes.items():
+        require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]+", name), f"Unsafe asset path {name}")
+        data = (directory / name).read_bytes()
+        require(len(data) == proof["bytes"] and digest(data) == proof["sha256"], f"Asset differs: {name}")
+    reader = json.loads((directory / "okf-bundle.json").read_bytes())
+    require(reader["okf_version"] == manifest["okf_version"] == "0.3", "Expected OKF 0.3")
+    require(reader["snapshot"] == manifest["snapshot"], "Reader and graph snapshot differ")
+    require(digest((directory / "okf-bundle.nq").read_bytes()) == manifest["rdf_sha256"],
+            "Canonical graph digest differs")
+    case = reader["nodes"]["frameworks/rm6369.md"]["frontmatter"]["x-gca-record"]
+    require(case.get("catalogue_start") == "2026-10-01" and case.get("expected_buyer_go_live") == "2027-01-18",
+            "Reader does not retain the two distinct Marketplace dates")
+    require("eligibility" not in case and "call_off_awards" not in case,
+            "The worked example cannot provide individual eligibility or award evidence")
+    require(any(edge["source"] == "frameworks/rm6369.md" and edge["target"] == "process/buy-under-framework.md"
+                and edge.get("predicate", "").endswith(":supportsRoute") for edge in reader["edges"]),
+            "The evidenced framework-to-procedure route is missing")
+    with ZipFile(directory / ARCHIVE) as archive:
+        require(archive.testzip() is None, "The portable package is damaged")
+        require(archive.read("manifest.json") == manifest_data, "The portable manifest differs")
+        for name, proof in shapes.items():
+            require(digest(archive.read(name)) == proof["sha256"], f"Portable asset differs: {name}")
+        wanted = ("index.md", "frameworks/rm6369.md", "frameworks/rm6391.md",
+                  "process/buy-under-framework.md", "walkthrough.md")
+        for path in wanted:
+            authored = subprocess.check_output(["git", "show", f"{source_commit}:source/{path}"], cwd=ROOT)
+            require(archive.read(path) == authored, f"Portable source differs from the pinned commit: {path}")
+
+    return {
+        "schema": "gca-procurement-public-preview.v1",
+        "source_commit": source_commit,
+        "snapshot": manifest["snapshot"],
+        "explorer_revision": manifest["explorer_revision"],
+        "manifest_sha256": digest(manifest_data),
+        "archive_sha256": digest((directory / ARCHIVE).read_bytes()),
+        "reader_sha256": shapes["okf-bundle.json"]["sha256"],
+        "markdown_concepts": manifest["concepts"],
+    }, {*shapes, "manifest.json", ARCHIVE}
+
+
+def stage(directory, destination, seal, files):
+    destination.mkdir(parents=True, exist_ok=False)
+    for name in sorted(files):
+        shutil.copyfile(directory / name, destination / name)
+    (destination / ".nojekyll").touch()
+    (destination / "preview.json").write_text(json.dumps(seal, indent=2) + "\n")
+    reader_url = EXPLORER + "?" + urlencode({"bundle": PAGES + "okf-bundle.json"}) + "#walkthrough.md"
+    source_url = REPOSITORY + "/tree/" + seal["source_commit"] + "/source"
+    (destination / "index.html").write_text(f"""<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GCA procurement OKF+</title>
+<style>
+html {{ background: #eef3f5; color: #122830; font: 1.1rem/1.55 system-ui, sans-serif; }}
+main {{ box-sizing: border-box; max-width: 48rem; margin: 3.5rem auto; padding: 0 1.2rem 3rem; }}
+h1 {{ line-height: 1.1; font-size: clamp(2.3rem, 7vw, 3.5rem); margin: .45rem 0 1rem; }}
+a {{ color: #075b66; text-underline-offset: .15em; }}
+a:focus-visible {{ outline: .2rem solid #a65400; outline-offset: .2rem; }}
+</style>
+<main>
+  <h1>GCA procurement OKF+</h1>
+  <p>Independent research preview. Follow the procurement lifecycle, explore five recent framework records and inspect their official sources.</p>
+  <ul>
+    <li><a href="{escape(reader_url, quote=True)}">Open in OKF Explorer</a></li>
+    <li><a href="walkthrough.html">Read the Marketplace worked example</a></li>
+    <li><a href="{ARCHIVE}">Download the source, evidence and graph</a></li>
+    <li><a href="okf-bundle.yamlld">Read the YAML-LD graph</a></li>
+    <li><a href="ai-context.md">Read the portable evidence packet</a></li>
+    <li><a href="{source_url}">Browse the pinned source on GitHub</a></li>
+    <li><a href="preview.json">Check this publication's identity</a></li>
+    <li><a href="LICENSE_DECISIONS.md">Read source attribution and rights</a></li>
+  </ul>
+  <p>Snapshot observed on 3 December 2026. Check current documents and agreement terms for a procurement decision.</p>
+</main>
+""", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", type=Path, default=ROOT / "generated")
+    parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--stage", type=Path)
+    args = parser.parse_args()
+    if not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
+        parser.error("--source-commit must be a full commit SHA")
+    seal, files = inspect(args.directory, args.source_commit)
+    if args.stage:
+        stage(args.directory, args.stage, seal, files)
+    print(json.dumps(seal, indent=2))
+
+
+if __name__ == "__main__":
+    main()

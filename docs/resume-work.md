@@ -1,6 +1,6 @@
 # Resume producer work
 
-The GCA source bundle is a local sample observed on 3 December 2026. Start with the [repository status](../REPOSITORY_STATUS.md) and [coverage report](../research/coverage.md). Read the [changelog](../CHANGELOG.md) for the working branch changes.
+The GCA source bundle is a public research sample observed on 3 December 2026. Start with the [repository status](../REPOSITORY_STATUS.md) and [coverage report](../research/coverage.md). Read the [changelog](../CHANGELOG.md) for the working branch changes.
 
 ## Use the sample
 
@@ -10,7 +10,7 @@ The GCA source bundle is a local sample observed on 3 December 2026. Start with 
 - [Domain warm-up](../research/ontology.md)
 - [Build and check instructions](../README.md)
 
-The local package contains the generated Explorer JSON, YAML-LD, JSON-LD and N-Quads, a checksummed manifest, the worked example and a compact context packet. The shareable package and release process require their own review.
+The local package contains the generated Explorer JSON, YAML-LD, JSON-LD and N-Quads, a checksummed manifest, the worked example and a compact context packet. The generated package has a separate acceptance record from the public source repository.
 
 ## Open coverage work
 

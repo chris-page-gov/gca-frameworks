@@ -1,8 +1,5 @@
 # Security
 
-Report suspected vulnerabilities privately to the repository owner. Do not
-include secrets, personal data, exploit payloads, or restricted source
-material in a public issue.
+Use [GitHub's private vulnerability reporting form](https://github.com/chris-page-gov/gca-frameworks/security/advisories/new) to report suspected vulnerabilities. Keep secrets, personal data and restricted material out of public issues.
 
-All acquired content is untrusted input. Publication remains disabled until
-the repository's validation and release controls have been reviewed.
+The bundle references public sources. Treat downloaded content as data and use the checksums and source links to verify the snapshot.

@@ -324,15 +324,19 @@ def desired_files(source, inspector, semantic_tool, semantic_assertion, shared_c
              "core-source-check.json": json_bytes(receipt),
              "okf-relationships.json": json_bytes(rows)}
     files.update(walkthrough_files(nodes))
+    files["LICENSE_DECISIONS.md"] = (ROOT / "LICENSE_DECISIONS.md").read_bytes()
     if "walkthrough.md" in markdown:
         files["walkthrough.md"] = markdown["walkthrough.md"]
     manifest = {"schema": "gca-procurement-okfplus-manifest.v1", "okf_version": "0.3",
+                "producer": {"name": "gca-frameworks", "version": reader["version"]},
                 "profile": PROFILE, "snapshot": snapshot, "observation_date": SNAPSHOT_DATE,
                 "explorer_revision": EXPLORER_REVISION, "concepts": len(nodes), "markdown_files": len(markdown),
                 "concept_types": dict(Counter(node["type"] for node in nodes.values())),
                 "core_reference_pairs": len(core["edges"]), "semantic_assertions": len(rows),
                 "rdf_statements": round_trip.normalized_statements, "rdf_sha256": digest(normalised),
-                "files": {name: {"sha256": digest(data), "bytes":len(data)} for name,data in files.items()}}
+                "files": {name: {"sha256": digest(data), "bytes":len(data)} for name,data in files.items()},
+                "artifacts": [{"path": name, "sha256": digest(data), "bytes": len(data)}
+                              for name, data in sorted(files.items())]}
     files["manifest.json"] = json_bytes(manifest)
     files["gca-procurement-okfplus.zip"] = package({**markdown, **files})
     return files, manifest

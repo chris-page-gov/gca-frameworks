@@ -1,0 +1,52 @@
+{
+  "schema": "okf-release-evidence-compatibility-profile.v1",
+  "title": "GCA procurement preview manifest compatibility",
+  "purpose": "Check the bundle producer binds the exact file formats required by GitHub preview and the portable readers.",
+  "producer": {
+    "name": "gca-frameworks",
+    "version": "0.1.0"
+  },
+  "schemas": [
+    {
+      "filename": "preview-manifest.schema.json",
+      "sha256": "48b253216d569d33e52d1b9b2fe31c7c21e454db1488c9aed285a2c277cc9d30",
+      "required_schema_values": [
+        {
+          "pointer": "/required",
+          "contains": [
+            "producer",
+            "snapshot",
+            "files",
+            "artifacts",
+            "rdf_sha256"
+          ]
+        }
+      ]
+    }
+  ],
+  "manifest_expectations": {
+    "producer_pointer": "/producer",
+    "artifacts_pointer": "/artifacts",
+    "equals": {
+      "/okf_version": "0.3",
+      "/schema": "gca-procurement-okfplus-manifest.v1",
+      "/profile": "urn:okf:gca-procurement:profile:v1"
+    },
+    "required_non_empty": [
+      "/snapshot",
+      "/explorer_revision",
+      "/rdf_sha256"
+    ],
+    "required_artifact_paths": [
+      "okf-bundle.json",
+      "okf-bundle.yamlld",
+      "okf-bundle.jsonld",
+      "okf-bundle.nq",
+      "core-source-check.json",
+      "okf-relationships.json",
+      "walkthrough.html",
+      "walkthrough.md",
+      "ai-context.md"
+    ]
+  }
+}

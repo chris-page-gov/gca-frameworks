@@ -5,7 +5,7 @@
   "time_zone": "Europe/London",
   "repository": {
     "name": "gca-frameworks",
-    "url": "https://gca-frameworks.example.invalid",
+    "url": "https://github.com/chris-page-gov/gca-frameworks",
     "role": "governed-producer",
     "root_index": "source/index.md",
     "lifecycle": "active"
@@ -132,6 +132,10 @@
       {
         "path": "LICENSE_DECISIONS.md",
         "role": "documentation"
+      },
+      {
+        "path": "scripts/check_public_preview.py",
+        "role": "test"
       }
     ],
     "generated": [
@@ -266,6 +270,18 @@
         "check_command_ids": [
           "check-local-bundle"
         ]
+      },
+      {
+        "path": "generated/LICENSE_DECISIONS.md",
+        "role": "other",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-local-bundle"
+        ],
+        "check_command_ids": [
+          "check-local-bundle"
+        ]
       }
     ]
   },
@@ -310,7 +326,9 @@
       ],
       "paths": [
         "generated/**",
-        "scripts/build_bundle.py"
+        "scripts/build_bundle.py",
+        "scripts/check_public_preview.py",
+        "LICENSE_DECISIONS.md"
       ],
       "command_ids": [
         "build-local-bundle",
@@ -388,7 +406,9 @@
       "research/**",
       "profiles/**",
       "scripts/build_bundle.py",
-      "scripts/materialise_source.py"
+      "scripts/materialise_source.py",
+      "scripts/check_public_preview.py",
+      "LICENSE_DECISIONS.md"
     ],
     "documentation_paths": [
       "README.md",
@@ -402,8 +422,10 @@
     "unknown_path_policy": "fail-closed"
   },
   "ci": {
-    "provider": "none",
-    "workflow_paths": [],
+    "provider": "github-actions",
+    "workflow_paths": [
+      ".github/workflows/okf-ci.yml"
+    ],
     "impact_routing": "not-applicable",
     "parallelism": "not-applicable",
     "unknown_path_policy": "not-applicable",
@@ -425,16 +447,26 @@
     }
   },
   "publication": {
-    "mode": "none",
-    "scope": "unpublished",
+    "mode": "manual",
+    "scope": "bounded-demonstrator",
     "authority": {
-      "decision": "Publication is disabled until repository and domain review.",
+      "decision": "The project owner authorised public GitHub access to the bounded sample on 3 December 2026.",
       "evidence_paths": [
-        "REPOSITORY_STATUS.md"
+        "REPOSITORY_STATUS.md",
+        "LICENSE_DECISIONS.md"
       ]
     },
     "candidate_policy": "promote-exact-assured-bytes-without-rebuild",
-    "targets": []
+    "targets": [
+      {
+        "id": "public-preview",
+        "kind": "github-pages",
+        "workflow_path": ".github/workflows/okf-ci.yml",
+        "public_base_url": "https://chris-page-gov.github.io/gca-frameworks/",
+        "exact_commit_required": true,
+        "promote_without_rebuild": true
+      }
+    ]
   },
   "verification": {
     "required": false,
@@ -446,8 +478,7 @@
     "command_ids": []
   },
   "limitations": [
-    "The repository has no remote. The example.invalid URL reserves the schema field in this local contract.",
-    "CI and public deployment remain disabled. Release and live consumer acceptance require their own review.",
-    "The semantic contract profile link points to the shared Explorer foundation. The GCA domain graph identifies its supplementary profile by URN."
+    "Public source access and generated artefact acceptance are recorded separately.",
+    "The semantic contract profile links to the shared Explorer foundation. The GCA graph identifies its supplementary profile by URN."
   ]
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prepared the 3 December 2026 source snapshot for public GitHub access, with producer CI and a sole-maintainer pull-request policy.
+
 - Modelled the commercial lifecycle, GCA frameworks, buyer call-offs, notice evidence, regulatory transition and contract management.
 - Recorded the 3 December 2026 source inventory, including 49 Cabinet Office guidance documents, the Procurement Pathway and a five-framework GCA sample.
 - Added deterministic OKF 0.3, Explorer JSON and OKF+ semantic projections, with source and graph integrity evidence.

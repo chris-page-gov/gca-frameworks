@@ -1,0 +1,63 @@
+name: GCA procurement OKF checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: okf-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gca-frameworks-ci:
+    name: gca-frameworks-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.13.4"
+          enable-cache: false
+      - name: Verify the producer handoff
+        run: sha256sum --check research/handoff.sha256
+      - name: Check repository tracking
+        env:
+          TRACKING_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$TRACKING_BASE" ]; then
+            uv run --locked --script scripts/check_producer_tracking.py --base "$TRACKING_BASE"
+          else
+            uv run --locked --script scripts/check_producer_tracking.py
+          fi
+      - name: Fetch the pinned Explorer tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          explorer="$RUNNER_TEMP/okf-explorer"
+          revision="$(python3 -c 'import json; print(json.load(open("research/consumer-lock.json"))["explorer_revision"])')"
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          git init -q "$explorer"
+          git -C "$explorer" remote add origin https://github.com/chris-page-gov/okf-explorer.git
+          git -C "$explorer" sparse-checkout set --no-cone '/scripts/' '/profiles/' '/registry/okf-standards.json' '/apps/okf-explorer/pnpm-lock.yaml' '/pyproject.toml' '/uv.lock' '/.python-version' '/OKF-SEMANTIC-GUIDANCE.v1.md' '/OKF-SEMANTIC-GUIDANCE.v2.md'
+          git -C "$explorer" fetch -q --filter=blob:none --depth=1 origin "$revision"
+          git -C "$explorer" checkout -q --detach FETCH_HEAD
+      - name: Validate the source and semantic graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/okf-explorer"
+          uv run --locked python scripts/check_domain_profile.py "$GITHUB_WORKSPACE/research/domain-profile.yaml" --equivalent "$GITHUB_WORKSPACE/research/domain-profile.json" --repository-root "$GITHUB_WORKSPACE"
+          uv run --locked python "$GITHUB_WORKSPACE/scripts/materialise_source.py" --check
+          uv run --locked python "$GITHUB_WORKSPACE/scripts/build_bundle.py" --explorer "$PWD"
+          uv run --locked python scripts/reconcile_okf_repositories.py --repo "$GITHUB_WORKSPACE" --strict --report "$RUNNER_TEMP/gca-semantic-check.json"
+          uv run --locked python scripts/check_release_evidence_compatibility.py --profile "$GITHUB_WORKSPACE/profiles/preview-compatibility.json" --schema-dir "$GITHUB_WORKSPACE/profiles" --manifest "$GITHUB_WORKSPACE/generated/manifest.json"

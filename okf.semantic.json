@@ -51,7 +51,7 @@
     "context_policy": "pinned-local-contexts-no-browser-remote-expansion",
     "identity_policy": "absolute-semantic-iri-plus-validated-local-route",
     "limitations": [
-      "Local snapshot with a bounded framework and notice sample. See research/coverage.md."
+      "Bounded framework and notice sample. See research/coverage.md."
     ]
   },
   "relationship_contract": {

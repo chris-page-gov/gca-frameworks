@@ -1,7 +1,11 @@
 # Licensing decisions
 
-GCA's terms say much of its website content is covered by Crown copyright and published under the Open Government Licence, subject to exclusions and material credited to other rights holders. The bundle carries source links, metadata and locally authored summaries. Agreement schedules, contract templates and supplier attachments are linked at their source. Review rights for a particular file before redistributing it. [GCA terms](https://www.gca.gov.uk/terms-and-conditions)
+The repository publishes independent research and a bounded sample of public procurement metadata. Agreement schedules, contract templates and supplier attachments are linked at their source. Their contents are outside the distribution. The project owner has authorised public GitHub access. A separate redistribution licence for the repository-authored material has yet to be selected.
 
-GOV.UK guidance inherits the publisher's published copyright terms where those apply. The Open Government Licence has exclusions, including personal data, logos and third-party rights. The source links let readers inspect current publisher terms and any file-specific statement. [GOV.UK terms](https://www.gov.uk/help/terms-conditions) · [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+For attributed Crown material, the bundle contains public information from the Government Commercial Agency, Cabinet Office, Government Commercial Function and legislation.gov.uk, licensed under the Open Government Licence v3.0 where the publisher applies it. The source records identify the publisher and relevant document. Source terms and any credits on the material govern exclusions, including personal data, logos and third-party content.
 
-The independent project remains local. The project owner has yet to select a redistribution licence for the repository-authored material.
+- [Government Commercial Agency terms](https://www.gca.gov.uk/terms-and-conditions)
+- [GOV.UK terms](https://www.gov.uk/help/terms-conditions)
+- [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+
+The semantic assertion schema is a byte-for-byte copy from the pinned OKF Explorer dependency. Its source, revision and digest are recorded in the [consumer lock](research/consumer-lock.json).
