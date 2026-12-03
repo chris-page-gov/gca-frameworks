@@ -10,7 +10,7 @@ An independent Open Knowledge Format 0.3 bundle with a YAML-LD graph for the UK 
 
 A local build writes the generated package under `generated/`. Load `generated/okf-bundle.json` with the **File** control in [OKF Explorer](https://chris-page-gov.github.io/okf-explorer/explore/). Its Markdown source and YAML-LD, JSON-LD and N-Quads are in `generated/gca-procurement-okfplus.zip`.
 
-The public source and the generated preview are available separately. The sample covers the complete lifecycle conceptually. Its framework, notice and document evidence has explicit boundaries in the coverage report. Check current guidance and the applicable agreement when making a procurement decision.
+The generated preview has a separate publication and verification record from the source. The sample covers the complete lifecycle conceptually. Its framework, notice and document evidence has explicit boundaries in the coverage report. Check current guidance and the applicable agreement when making a procurement decision.
 
 ## Rebuild locally
 

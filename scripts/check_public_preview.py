@@ -39,7 +39,7 @@ def inspect(directory, source_commit):
     require(shapes == {row["path"]: {"sha256": row["sha256"], "bytes": row["bytes"]}
                        for row in manifest["artifacts"]}, "Manifest inventories differ")
     for name, proof in shapes.items():
-        require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]+", name), f"Unsafe asset path {name}")
+        require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]+", name), f"Unsafe asset path {name}")
         data = (directory / name).read_bytes()
         require(len(data) == proof["bytes"] and digest(data) == proof["sha256"], f"Asset differs: {name}")
     reader = json.loads((directory / "okf-bundle.json").read_bytes())

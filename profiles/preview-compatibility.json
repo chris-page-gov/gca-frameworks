@@ -9,7 +9,7 @@
   "schemas": [
     {
       "filename": "preview-manifest.schema.json",
-      "sha256": "48b253216d569d33e52d1b9b2fe31c7c21e454db1488c9aed285a2c277cc9d30",
+      "sha256": "7c30e627f95261d78c683c5c00c011d6d3ad3014926e0cebb372a84c8114579a",
       "required_schema_values": [
         {
           "pointer": "/required",

@@ -61,3 +61,4 @@ jobs:
           uv run --locked python "$GITHUB_WORKSPACE/scripts/build_bundle.py" --explorer "$PWD"
           uv run --locked python scripts/reconcile_okf_repositories.py --repo "$GITHUB_WORKSPACE" --strict --report "$RUNNER_TEMP/gca-semantic-check.json"
           uv run --locked python scripts/check_release_evidence_compatibility.py --profile "$GITHUB_WORKSPACE/profiles/preview-compatibility.json" --schema-dir "$GITHUB_WORKSPACE/profiles" --manifest "$GITHUB_WORKSPACE/generated/manifest.json"
+          python3 "$GITHUB_WORKSPACE/scripts/check_public_preview.py" --source-commit "$GITHUB_SHA"
