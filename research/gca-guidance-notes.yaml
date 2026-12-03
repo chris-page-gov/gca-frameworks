@@ -1,0 +1,40 @@
+/glossary:
+  title: GCA glossary
+  stage: define
+  description: GCA defines the terminology used across its procurement service and commercial agreements.
+  note: Start with the glossary for the meaning of framework, call-off, schedules and GCA buying routes. The bundle vocabulary links GCA terms to their procurement context and records the terminology used for different legal regimes.
+/how-to-buy/frameworks:
+  title: Buy through framework agreements
+  stage: define
+  description: GCA explains PCR15, closed and open frameworks and the available buying routes.
+  note: Use the agreement's eligible buyer list, lot and current buyer guide to confirm the route. An open framework can involve successive frameworks. GCA identifies separate routes for call-offs under the Procurement Act 2023 and legacy regulations.
+/how-to-buy/frameworks/award-with-competition:
+  title: Buy through award with competition
+  stage: procure
+  description: Explains GCA's framework competition route, from defining the need to notices and award.
+  note: Determine the applicable assessment stages, run the supplier checks and evaluate proposals against the relevant documented criteria. Read the statutory framework guidance alongside GCA's operational terminology. Section 46 competitive selection has its own rules.
+/how-to-buy/frameworks/award-without-competition:
+  title: Buy through award without competition
+  stage: procure
+  description: Explains selecting a supplier under a framework's permitted award-without-competition route.
+  note: Confirm that the buyer's organisation permits the route and that the agreement's buyer guide offers it. Apply the framework's criteria and document the selection. Confirm which transparency obligations apply before entering the contract.
+/how-to-buy/assisted-procurement-service:
+  title: Assisted Procurement Service
+  stage: procure
+  description: GCA explains eligibility for its procurement support, project intake and the work of its procurement leads.
+  note: Check the supported agreements and current service conditions. GCA describes triage, preparation of a procurement strategy, and support with documents, clarifications, evaluation, award and transparency.
+/how-to-supply/find-tender-opportunities:
+  title: Find tender opportunities
+  stage: plan
+  description: GCA's guide to finding pipeline and tender opportunities for suppliers.
+  note: Use upcoming GCA agreement pages for engagement and planned opportunities. The guide also links other routes covering local bodies and the devolved administrations. Confirm the current publication service and relevant jurisdiction before relying on any thresholds.
+/how-to-supply/write-effective-bids:
+  title: How to write an effective tender bid
+  stage: procure
+  description: GCA's supplier guide to preparing, writing, checking and learning from a bid.
+  note: Read the requirements and criteria, use evidence that answers the questions, leave time to review the submission and ask for available feedback after the result.
+/news/procurement-essentials-what-is-a-call-off-ccs:
+  title: What is a call-off and how to get the process right
+  stage: procure
+  description: GCA explains how a buyer uses a framework to enter into a call-off contract.
+  note: Choose the agreement, read its buyer guide and terms, check the buying mechanisms it permits, and complete the contract and applicable transparency steps. Specify deliverables, price and performance measures where relevant.

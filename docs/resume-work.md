@@ -1,10 +1,17 @@
 # Resume producer work
 
-| Task | Where to start |
-| --- | --- |
-| Decide the next action and confirm its evidence | [Repository status](../REPOSITORY_STATUS.md) |
-| Find a change or release decision | [Changelog](../CHANGELOG.md) |
+The GCA source bundle is a local sample observed on 3 December 2026. Start with the [repository status](../REPOSITORY_STATUS.md) and [coverage report](../research/coverage.md). Read the [changelog](../CHANGELOG.md) for the working branch changes.
 
-Record the owner, next action, closure condition and evidence revision in the
-relevant index. Give each open item a stable identifier and retain it when the
-item closes.
+## Use the sample
+
+- [Procurement bundle entry point](../source/index.md)
+- [Framework walkthrough](../source/walkthrough.md)
+- [Source inventory and uncovered areas](../research/coverage.md)
+- [Domain warm-up](../research/ontology.md)
+- [Build and check instructions](../README.md)
+
+The local package contains the generated Explorer JSON, YAML-LD, JSON-LD and N-Quads, a checksummed manifest, the worked example and a compact context packet. The shareable package and release process require their own review.
+
+## Open coverage work
+
+Reconcile the GCA archive entries and missing later notice histories where source access allows. Record actual downstream call-off evidence separately when such records are available. Keep each procurement regime, jurisdiction and source date visible. Any public release needs separate rights, local-to-public URL, exact-candidate and independent consumer acceptance.

@@ -1,0 +1,91 @@
+records:
+  plan:
+    title: Plan the procurement
+    description: Set the commercial strategy, pipeline and governance for the requirement.
+    stage: plan
+    sources: [pathway, govs008]
+    next: define
+    body: |
+      Define the intended outcomes and delivery need, agree accountability and budget, and record the likely timetable and assurance points. Check the existing commercial pipeline, relevant policy, market capability and foreseeable dependencies. Identify which procurement regime and policy obligations might apply, then confirm them as the requirement develops. Consider whether the requirement should be aggregated and whether an existing commercial arrangement already covers it.
+
+      A pipeline notice, a preliminary market engagement notice and a planned procurement notice describe different events. Record the notice type and date alongside the procurement reference where evidenced.
+  define:
+    title: Define the requirement and choose a route
+    description: Test the requirement, assess the market and document the route to market.
+    stage: define
+    sources: [pathway, act, gca-buy]
+    next: procure
+    body: |
+      Confirm the type and estimated value of the requirement, jurisdiction and applicable regime. Establish the specification, outcomes, necessary conditions of participation, award criteria, contract form and proposed lotting. Take proportionate steps to understand and engage the market, manage conflicts of interest and document the route decision.
+
+      The buyer may assess an existing framework or dynamic market, run its own competitive tendering procedure, or consider a statutory direct-award ground where applicable. For a proposed GCA framework check the permitted buyers, goods, services or works, eligible lot, available route, dates and terms against the agreement-specific buyer documents.
+  procure:
+    title: Procure, award and mobilise
+    description: Run the selected procurement procedure, assess suppliers, make the award and prepare delivery.
+    stage: procure
+    sources: [pathway, act, notices]
+    next: manage
+    body: |
+      Finalise the pack and publish what the selected route requires. Handle clarifications consistently and preserve the audit record. Apply the relevant eligibility and exclusion checks and the documented selection and award criteria. Record the award decision, assessment evidence, any required notices, applicable standstill and the date the contract is entered into.
+
+      Mobilise the resulting contract, agree roles and hand over the contract management plan. A notice can evidence a stage or event. The contract and the procurement record carry the terms and supporting decisions.
+  manage:
+    title: Manage delivery and close the contract
+    description: Track obligations, performance, payments, changes, termination and handover.
+    stage: manage
+    sources: [pathway, govs008, act]
+    next: reprocure
+    body: |
+      Keep a contract management plan covering ownership, deliverables, performance measures, financial controls, risks, disputes, supplier relationships and exit. Record delivery and acceptance, invoice and payment events, performance reporting and any required public notices. Check the applicable requirements before modifying, extending or terminating the contract.
+
+      Close with handover, records retention and lessons learned. Consider a new procurement where there is an ongoing need. An agreement's end date and the delivery end date of a properly awarded call-off may differ.
+  reprocure:
+    title: Review and re-procure
+    description: Use delivery and exit evidence to plan the next commercial cycle.
+    stage: reprocure
+    sources: [govs008, pathway]
+    next: plan
+    body: |
+      Review outcomes, expenditure, market options, supplier performance and risks. Confirm the authority to exercise any documented extension option. Where a new procurement is required, build the next pipeline entry and requirement from that evidence.
+  establish-framework:
+    title: Establish a GCA framework
+    description: Establish and administer a commercial agreement through a framework procurement.
+    stage: procure
+    sources: [act-framework, act-open-framework, framework-guide, framework-practice]
+    terms: [framework, open-framework, closed-framework, lot, procurement-act-2023]
+    body: |
+      Set out the subject matter, contracting authorities entitled to use it, the suppliers or how they will be selected, and terms for awarding future contracts. Specify the intended lots, supplier selection and award criteria, and the operating rules for call-offs. Record the establishment process, awards, framework instance or edition, and notice publications independently of any later call-off.
+
+      In a section 49 open framework, a scheme can govern successive framework awards on substantially the same terms. Track each published edition and its timetable when evidenced. Check the applicable maximum term and reopenings against the legislation, guidance and agreement.
+  buy-under-framework:
+    title: Award a contract under a GCA framework
+    description: Verify the agreement, choose the permitted call-off route and record the resulting contract.
+    stage: procure
+    sources: [framework-guide, gca-buy, gca-with, gca-without, transitional]
+    terms: [framework, lot, call-off-contract, buyer, award-with-competition, award-without-competition, pcr-direct-award, further-competition, statutory-direct-award]
+    body: |
+      Start from the agreement's current buyer guide and contract documents. Check the buyer is eligible, the requirement fits the agreement and lot, the agreement is usable on the intended date, and relevant caps, lot rules and terms are satisfied.
+
+      Under the Procurement Act 2023, use the framework's competitive selection process when required. A single-supplier framework or a multi-supplier framework with an evidenced objective selection mechanism and core terms can permit award without competition, subject to the agreement and statutory conditions. Use the approved call-off form and schedules, record the decision and check the applicable notice, timing and standstill rules for this award.
+
+      Apply transitional and saving provisions before choosing a route. A legacy framework can carry its earlier regime forward into its call-offs and their management. GCA uses terms such as further competition and direct award on PCR15 agreement guidance. Check the specific framework and regulation before applying those terms.
+  supply-through-gca:
+    title: Supply through GCA
+    description: Find opportunities, qualify and tender under the appropriate commercial tool.
+    stage: procure
+    sources: [gca-supply, agreements, fts]
+    terms: [supplier, tender, framework, dynamic-market, dynamic-purchasing-system]
+    body: |
+      Follow the publisher's pipeline and procurement notices. Register or submit information through the named platform where required. Read the tender pack, dates, lot rules and eligibility criteria. Submit and maintain supplier information as instructed, and respond to a particular framework or call-off competition when eligible.
+
+      Admission to a framework, participation in a marketplace supply chain and admission to a dynamic market have different effects. Check the relevant GCA and notice documents before assuming a supplier can join an existing arrangement or win work under it.
+  publish-notices:
+    title: Publish and trace procurement notices
+    description: Connect publication evidence to the correct procurement process and stage.
+    stage: procure
+    sources: [act, regulations, notices, fts]
+    terms: [notice, contracting-process, award, contract, call-off-contract]
+    body: |
+      Check which notices apply to the regime, procedure, contract and event. Use Find a Tender's public notice ID, the procurement OCID and the OCDS release ID in their native scopes. Keep planned milestones, award decisions, notice publications and contracts entered as distinct dates.
+
+      For Procurement Act 2023 contracts, a UK6 contract award notice and a UK7 contract details notice correspond to different events. Notice requirements depend on the contract and route and can have exceptions. To trace framework and call-off evidence, check the identifiers and relationship declared in the actual notices.

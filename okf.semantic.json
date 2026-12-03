@@ -1,32 +1,63 @@
 {
   "schema": "okf-repository-semantic-contract.v2",
   "repository": {
-    "name": "okf-bundle",
+    "name": "gca-frameworks",
     "role": "governed-producer",
-    "root_index": "README.md"
+    "root_index": "source/index.md"
   },
   "okf_core": {
     "version": "0.3",
     "specification": "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md",
-    "status": "migration"
+    "status": "conformant"
   },
   "semantic_layer": {
-    "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
-    "state": "migration",
+    "profile": "urn:okf:gca-procurement:profile:v1",
+    "state": "generated-yaml-ld-assertion-graph",
     "authoritative_inputs": [
       "source/"
     ],
-    "outputs": [],
+    "outputs": [
+      {
+        "path": "generated/okf-bundle.yamlld",
+        "role": "semantic-yaml-ld",
+        "required": true,
+        "generated": true
+      },
+      {
+        "path": "generated/okf-bundle.jsonld",
+        "role": "semantic-json-ld",
+        "required": true,
+        "generated": true
+      },
+      {
+        "path": "generated/okf-bundle.json",
+        "role": "explorer-runtime",
+        "required": true,
+        "generated": true
+      },
+      {
+        "path": "generated/okf-relationships.json",
+        "role": "relationship-runtime",
+        "required": true,
+        "generated": true
+      },
+      {
+        "path": "profiles/semantic-assertion.schema.json",
+        "role": "relationship-schema",
+        "required": true,
+        "generated": false
+      }
+    ],
     "context_policy": "pinned-local-contexts-no-browser-remote-expansion",
     "identity_policy": "absolute-semantic-iri-plus-validated-local-route",
     "limitations": [
-      "The bootstrap declares a migration boundary only; no semantic corpus or assertion has been reviewed."
+      "Local snapshot with a bounded framework and notice sample. See research/coverage.md."
     ]
   },
   "relationship_contract": {
     "schema": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v1/semantic-assertion.schema.json",
-    "authoring": "runtime-assertion-migration",
-    "direct_triple_policy": "migration-pending",
+    "authoring": "authored-markdown-reference-graph-with-rich-generated-assertions",
+    "direct_triple_policy": "required-with-reification",
     "predicate_policy": "absolute-iri",
     "required_fields": [
       "id",
@@ -54,7 +85,7 @@
   },
   "reader": {
     "consumer": "https://chris-page-gov.github.io/okf-explorer/",
-    "delivery": "yaml-ld-small-graph",
+    "delivery": "json-small-bundle-projection",
     "preserves": [
       "direction",
       "semantic-identities",

@@ -1,0 +1,37 @@
+RM6382:
+  description: Buy standard, converted and specialist vehicles for public sector use.
+  note: GCA identifies this as an open framework. Its catalogue dates describe the published agreement entry. The agreement description discusses successive framework terms. The Fleet Portal separately advertised a customer launch on 29 November 2026.
+  extra_sources:
+    fleet-portal: https://fleetportal.gca.gov.uk/home.mth
+  notices:
+    - id: 000024-2026
+      identifier: 2026/S 000-000024
+      ocid: ocds-h6vhtk-05047c
+      type: UK2
+      label: Preliminary market engagement notice
+      published: "2026-01-02"
+      evidence: https://www.find-tender.service.gov.uk/Notice/000024-2026/PDF#page=1
+      evidence_note: A historical edition of the notice identifies RM6382.
+RM6383:
+  description: Buy commercial card and disbursement services, including prepaid cards, vouchers and cash disbursements.
+  note: The agreement page says bespoke solutions require award with competition. Check the relevant lot and buyer guide for other routes.
+  notices:
+    - id: 020158-2026
+      identifier: 2026/S 000-020158
+      ocid: ocds-h6vhtk-0503d7
+      type: UK1
+      label: Pipeline notice
+      published: "2026-03-05"
+      evidence: https://www.find-tender.service.gov.uk/Notice/020158-2026/PDF#page=1
+      evidence_note: The pipeline notice identifies RM6383. A later tender may use a distinct procurement identifier.
+RM6369:
+  description: Buy a range of low-complexity goods and services from a central digital marketplace.
+  note: The Description section says buyer go-live is due on 18 January 2027 and that implementation may change that date. The catalogue and agreement overview give a start date of 1 October 2026. Use the intended purchase date and verify current buyer access with GCA.
+  expected_buyer_go_live: "2027-01-18"
+RM6391:
+  description: Buy mobile voice, data, devices and related support.
+  note: GCA's 24 September update says the agreement launched on 17 September 2026. Check the buyer guide, lot and eligible call-off route for a particular purchase.
+  buyer_launch_reported: "2026-09-17"
+RM6378:
+  description: Buy facilities management and security services, including guarding, maintenance and cleaning.
+  note: GCA identifies this as an open framework and provides a buyer guide, order form, terms, schedules and templates. Select the documents for the intended purchase and lot with the buyer guide.

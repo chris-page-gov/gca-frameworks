@@ -1,0 +1,94 @@
+version: "1"
+language: en-GB
+namespace: "urn:okf:gca-procurement:"
+sources:
+  act: https://www.legislation.gov.uk/ukpga/2023/54/contents
+  act-direct: https://www.legislation.gov.uk/ukpga/2023/54/part/3/chapter/3
+  act-framework: https://www.legislation.gov.uk/ukpga/2023/54/section/45
+  act-open-framework: https://www.legislation.gov.uk/ukpga/2023/54/section/49
+  act-competition: https://www.legislation.gov.uk/ukpga/2023/54/section/20
+  act-market: https://www.legislation.gov.uk/ukpga/2023/54/section/35
+  regulations: https://www.legislation.gov.uk/uksi/2024/692/contents
+  pcr: https://www.legislation.gov.uk/uksi/2015/102/contents
+  transitional: https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-transitional-and-saving-arrangements-html
+  pathway: https://www.procurementpathway.civilservice.gov.uk/lifecycle/
+  govs008: https://www.gov.uk/government/publications/government-functional-standard-govs-008-commercial-and-commercial-continuous-improvement-assessment-framework
+  glossary: https://www.gca.gov.uk/glossary
+  agreements: https://www.gca.gov.uk/agreements
+  framework-guide: https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html
+  framework-practice: https://www.gov.uk/government/publications/the-framework-practice-guide/the-framework-practice-guide
+  gca-buy: https://www.gca.gov.uk/how-to-buy/frameworks
+  gca-supply: https://www.gca.gov.uk/how-to-supply
+  gca-with: https://www.gca.gov.uk/how-to-buy/frameworks/award-with-competition
+  gca-without: https://www.gca.gov.uk/how-to-buy/frameworks/award-without-competition
+  gca-direct: https://www.gca.gov.uk/how-to-buy/frameworks/direct-award
+  gca-further: https://www.gca.gov.uk/how-to-buy/frameworks/further-competition
+  notices: https://www.gov.uk/government/publications/the-official-procurement-act-2023-e-learning/module-2-transparency
+  fts: https://www.gov.uk/government/publications/open-contracting
+  ocds: https://standard.open-contracting.org/1.1/en/schema/reference/
+  cpv: https://single-market-economy.ec.europa.eu/single-market/public-procurement/digital-procurement/common-procurement-vocabulary_en
+terms:
+  plan:
+    [Plan, stage, "Connect commercial plans, market strategy and the pipeline to organisational objectives.", pathway]
+  define:
+    [Define, stage, "Identify the need, assess the market and choose an appropriate sourcing strategy.", pathway]
+  procure:
+    [Procure, stage, "Prepare and publish the procurement, engage and evaluate suppliers, award and mobilise.", pathway]
+  manage:
+    [Manage, stage, "Monitor performance, manage payment and changes, and plan exit or renewal.", pathway]
+  reprocure:
+    [Re-procure, stage, "Feed continuing requirements and delivery evidence into the next commercial cycle.", govs008]
+  contracting-process:
+    [Contracting process, entity, "A source-scoped process spanning recorded planning, tender, award, contract and implementation events.", ocds]
+  contracting-authority:
+    [Contracting authority, role, "An organisation acting as a contracting authority under the applicable procurement regime. Section 2 sets the Act's definition.", act]
+  framework-provider:
+    [Framework provider, role, "The organisation responsible for establishing and managing a commercial framework.", framework-practice]
+  buyer:
+    [Buyer, role, "The organisation seeking goods, services or works and considering or making a call-off.", gca-buy]
+  supplier:
+    [Supplier, role, "An organisation offering goods, services or works. Record its role against a particular agreement, lot, award or contract.", gca-supply]
+  commercial-agreement:
+    [Commercial agreement, entity, "The GCA catalogue label covering multiple commercial tools, including frameworks and dynamic routes.", agreements]
+  framework:
+    [Framework, entity, "An agreement that provides for future contract awards by identified contracting authorities. This term represents the agreement itself.", act-framework]
+  open-framework:
+    [Open framework, entity, "A scheme providing for successive frameworks on substantially the same terms under section 49.", act-open-framework]
+  closed-framework:
+    [Closed framework, entity, "GCA's label for a framework that does not reopen to admit further suppliers during its term.", gca-buy]
+  lot:
+    [Lot, entity, "A part of a procurement or framework with a defined scope. Use the lot identifier within its agreement or procedure.", act]
+  call-off-contract:
+    [Call-off contract, entity, "The contract awarded to a supplier under a framework by a buyer applying the framework's terms.", framework-guide]
+  dynamic-market:
+    [Dynamic market, entity, "An arrangement of suppliers meeting membership conditions that contracting authorities can use in competitive procurement under the Act.", act-market]
+  dynamic-purchasing-system:
+    [Dynamic Purchasing System, entity, "An electronic legacy purchasing arrangement governed by the applicable earlier legislation and transitional rules.", transitional]
+  notice:
+    [Procurement notice, entity, "A published transparency record with its own identifier, notice type and publication time.", fts]
+  tender:
+    [Tender, entity, "A submission made by a supplier in a procurement process.", act]
+  award:
+    [Award decision, entity, "The decision to award to a supplier. Record contract entry and notice publication as separate events.", act]
+  contract:
+    [Contract, entity, "The entered agreement for delivery. Record management events against the resulting contract.", ocds]
+  award-with-competition:
+    [Award with competition, route, "Competitive selection for a call-off using the relevant framework's terms and criteria under the Act.", gca-with]
+  award-without-competition:
+    [Award without competition, route, "A call-off route available where permitted by the applicable framework and relevant statutory conditions.", gca-without]
+  pcr-direct-award:
+    [Direct award under a PCR15 framework, route, "GCA's legacy label for a framework call-off made without reopening competition where its terms permit.", gca-direct]
+  further-competition:
+    [Further competition, route, "GCA's label for reopening competition under a legacy framework where the agreement and regulation permit.", gca-further]
+  statutory-direct-award:
+    [Direct award under the Procurement Act 2023, route, "A statutory route relying on a relevant provision and its conditions, including transparency where applicable.", act-direct]
+  open-procedure:
+    [Open procedure, route, "A single-stage competitive tendering procedure under the Procurement Act 2023 in which any interested supplier may submit a tender.", act-competition]
+  competitive-flexible-procedure:
+    [Competitive flexible procedure, route, "A competitive tendering procedure structured by the contracting authority subject to the Act.", act-competition]
+  procurement-act-2023:
+    [Procurement Act 2023, regime, "The legal regime governing covered procurement where applicable. Confirm commencement, transition and jurisdiction for the particular case.", act]
+  public-contracts-regulations-2015:
+    [Public Contracts Regulations 2015, regime, "An earlier set of public procurement regulations that may continue to govern a framework and its call-offs under transitional provisions.", transitional]
+  cpv:
+    [Common Procurement Vocabulary, classification, "A scheme for classifying the subject matter of a procurement. Retain the notice's CPV codes where evidenced.", cpv]

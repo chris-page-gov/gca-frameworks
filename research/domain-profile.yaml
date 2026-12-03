@@ -1,0 +1,1245 @@
+$schema:
+  https://chris-page-gov.github.io/okf-explorer/profile/authoring/v2/domain-profile.schema.json
+architecture:
+  bundle_shape: small-markdown
+  canonical_authoring: markdown-yaml-ld
+  generated_representations:
+  - okf-small-bundle
+  - yaml-ld
+  - json-ld
+  - rdf-canonical-digest
+  - release-archive
+  namespace_strategy: Repository-controlled namespace pending a permanent domain.
+  profile_level: governed-semantic
+  refresh_strategy: Immutable source snapshots with explicit later refresh attempts.
+  scale_assumptions: The bounded sample uses a static small-bundle projection.
+authority_model:
+  decision_authorities:
+  - The project owner reviews releases and a buyer determines any actual route using official
+    documents.
+  operational_authorities:
+  - The local producer owns the transformation and output hashes.
+  semantic_authorities:
+  - Legislation governs legal meanings. GCA supplies operational labels and agreement data.
+  source_authorities:
+  - GCA controls its catalogue. Cabinet Office and Government Commercial Function control their
+    guidance.
+build_recommendation:
+  acceptance_gates:
+  - Domain profile validates and its digest is recorded.
+  - Consumer inventory and lock are pinned, and every dependency edge resolves to an impact and
+    validation closure.
+  - The two-stage tiny fixture passes twice with byte-identical producer output and successful
+    actual-consumer execution.
+  - Both producer-to-consumer compatibility directions pass or degrade exactly as declared.
+  - Per-plane digest roots permit only evidence-backed selective reruns.
+  - The complete bundle reconciles to the declared input population.
+  - The frozen release reproduces and post-deploy overview, record, query and filter deep links
+    restore exact state.
+  blocking_decision_ids: []
+  canonical_fixture: Use two stages—first build and validate one normal record, one
+    missing-metadata record, one conflict, one unsafe-link case and one digest mismatch; then
+    execute every required locked consumer against those exact bytes.
+  deferred_features:
+  - Exhaustive historical catalogue, verified notice trails and independent public release
+    acceptance.
+  required_features:
+  - Dated GCA identifiers, lifecycle navigation, provenance and YAML-LD graph.
+claims:
+- authority: Government Commercial Agency agreement page
+  claim_status: hypothesis
+  confidence:
+    basis:
+    - EV-MARKET
+    calibrated: false
+    level: unknown
+    limitations:
+    - The buyer go-live date is explicitly provisional.
+    method: Reviewed agreement overview and Description separately.
+    score: null
+  decision_refs: []
+  derivation: expert-asserted
+  evidence_refs:
+  - EV-MARKET
+  gap_refs:
+  - GAP-001
+  id: CLAIM-001
+  statement: The Marketplace has distinct published catalogue and expected buyer go-live dates.
+  workflow_status: proposed
+collection_profile:
+  date_ranges: []
+  document_families:
+  - Framework catalogue records, buyer guidance, technical guidance, legislation and procurement
+    notices
+  duplicate_policy: Preserve originals; identify exact and near duplicates without silently
+    deleting them.
+  extraction_constraints:
+  - Direct GCA requests returned HTTP 403 for part of the guidance archive.
+  formats:
+  - Public HTML
+  - GOV.UK Content API JSON
+  - Linked PDF and office documents
+  languages:
+  - en-GB
+  representation_relationships:
+  - Cabinet Office HTML and PDF formats share a phase and catalogue title.
+  sensitivity_findings:
+  - Access is limited to public sources and no supplier directory profiles are copied.
+constraints: []
+decisions:
+- alternatives:
+  - Retain the signed-off snapshot denominator.
+  blocking_for_build: false
+  consequences:
+  - The decision governs the published scope and freshness expectations.
+  due_point: Before production freshness claims.
+  evidence_refs:
+  - EV-001
+  id: DEC-001
+  owner: Project owner
+  question: What source coverage should a later release require?
+  recommended_default: Agree a bounded GCA background denominator and reconcile missing URLs.
+  status: open
+description: Local OKF+ authoring handoff for procurement lifecycle guidance and the first GCA
+  framework sample.
+enrichment:
+  authority_boundary: Generated assertions never become official source statements.
+  budget: No paid model calls are authorised by this profile.
+  enabled: false
+  evidence_requirement: Every non-source-native assertion identifies its inputs and derivation.
+  independent_review: Deterministic validation plus a separate domain review for material semantic
+    claims.
+  permitted_derivations:
+  - source-native
+  - normalized
+  purpose: No model enrichment is justified by the current evidence.
+evaluation:
+  baselines:
+  - Direct inspection of the declared source snapshot.
+  challenge_policy: Run two disjoint held-out passes and require no new critical category in the
+    second.
+  citation_policy: Every answer proposition names an immutable or precisely observed source.
+  competency_questions:
+  - expected_evidence: The catalogue start, expected buyer go-live and GCA agreement page.
+    id: CQ-001
+    near_miss_rule: Treating the catalogue start as proof of buyer access is a failure.
+    question: Can a council use The Marketplace on 3 December 2026 given its two dates?
+    task_refs:
+    - TASK-001
+    verification_status: candidate
+  hard_failures:
+  - A result cannot resolve its source evidence.
+  independent_verification: Candidate questions and expected answers require separate evidence
+    review.
+  metrics:
+  - Retrieval success
+  - Resolvable citation rate
+  strata:
+  - Normal record discovery
+  - Missing metadata
+  - Conflicting source evidence
+  thresholds:
+  - Zero hard failures
+evidence:
+- access_state: verified-working
+  authority: GCA, Cabinet Office and Government Commercial Function
+  contradicts: []
+  evidence_type: Local inventory
+  id: EV-001
+  location: research/inventory.json
+  locator: Complete inventory and its request receipts
+  observed_at: '2026-12-03T09:31:53Z'
+  retrieved_at: '2026-12-03T09:31:53Z'
+  rights_ref: RIGHT-001
+  sha256: de4767b0ff3eb23342362470a10065c120f100501fb86e0d5109893dc793c6f3
+  supports:
+  - Frozen public acquisition inventory
+  title: Frozen public acquisition inventory
+  verification: locator-checked
+- access_state: verified-working
+  authority: Government Commercial Agency
+  contradicts: []
+  evidence_type: Local inventory
+  id: EV-MARKET
+  location: https://www.gca.gov.uk/agreements/RM6369
+  locator: Agreement overview and Description
+  observed_at: '2026-12-03T09:31:53Z'
+  retrieved_at: '2026-12-03T09:31:53Z'
+  rights_ref: RIGHT-001
+  sha256: ccf8b010ea8461978e276cd73e144cf36478cd702abfad555471061e1c3b38a8
+  supports:
+  - The Marketplace catalogue and Description
+  title: The Marketplace catalogue and Description
+  verification: locator-checked
+- access_state: verified-working
+  authority: Independent project author
+  contradicts: []
+  evidence_type: Local inventory
+  id: EV-ONTOLOGY
+  location: research/ontology.md
+  locator: Source authority and alternatives assessed
+  observed_at: '2026-12-03T09:31:53Z'
+  retrieved_at: '2026-12-03T09:31:53Z'
+  rights_ref: RIGHT-001
+  sha256: 00bfe68c79bc68c39dc136b05921e8b22202028460a206c136f38a5e1c0a47e8
+  supports:
+  - Procurement ontology comparison
+  title: Procurement ontology comparison
+  verification: locator-checked
+- access_state: verified-working
+  authority: Open Knowledge Format specification repository
+  contradicts: []
+  evidence_type: Local inventory
+  id: EV-OKF-001
+  location:
+    https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+  locator: Pinned core specification
+  observed_at: '2026-12-03T09:31:53Z'
+  retrieved_at: '2026-12-03T09:31:53Z'
+  rights_ref: RIGHT-001
+  sha256: a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1
+  supports:
+  - Open Knowledge Format 0.3 specification
+  title: Open Knowledge Format 0.3 specification
+  verification: locator-checked
+exploratory_publication:
+  banner:
+    feedback_url: https://github.com/chris-page-gov/okf-explorer
+    label: Exploratory
+    message: This is an incomplete research view, not an authoritative service or released data
+      product. Content and links may change. Check the cited official source before making a
+      decision.
+    preserve_route: true
+  descriptor_schema: okf-exploratory-publication.v1
+  enabled: false
+  indexing_policy: noindex
+  invalid_contract_policy: explicit-warning-and-noindex
+  limitations:
+  - The source inventory contains bounded coverage and guidance-access gaps.
+  permitted_claims:
+  - The named snapshot is available for bounded research and feedback.
+  plane_root_bound: true
+  prohibited_claims:
+  - Do not claim production approval, completeness, official endorsement or release conformance.
+  promotion_rule: Owner review creates a fresh candidate; exploratory bytes are never silently
+    relabelled as a release candidate.
+  publication_state: exploratory
+  publisher:
+    authority_status: independent-research
+    name: Independent GCA procurement OKF research
+    url: https://github.com/chris-page-gov
+  snapshot_bound: true
+  snapshot_policy: Every shared iteration receives an immutable snapshot identifier and retains
+    the applicable plane roots.
+gaps:
+- blocking: false
+  description: Part of the GCA archive and later notice histories remain unverified.
+  id: GAP-001
+  impact: A complete estate or notice-coverage claim is unsupported.
+  next_action: Reconcile missing official pages and notice identities as public routes allow.
+  owner: Project owner
+input_snapshot:
+  byte_count: 1081762
+  exclusions:
+  - Historic agreements outside the observed catalogue, authenticated sources, and procurement
+    records without source evidence.
+  inventory_sha256: de4767b0ff3eb23342362470a10065c120f100501fb86e0d5109893dc793c6f3
+  item_count: null
+  locations:
+  - https://www.gca.gov.uk/agreements
+  - https://www.gca.gov.uk/sitemap.xml
+  - https://www.procurementpathway.civilservice.gov.uk/lifecycle/
+  - https://www.gov.uk/government/collections/procurement-act-2023-guidance-documents
+  sampling_method: Enumerate the 94 catalogue entries. Read the five most recent framework pages,
+    the four technical guidance indexes and all 17 Pathway activity pages.
+  snapshot_id: gca-procurement-2026-12-03
+intent:
+  desired_outcomes:
+  - Trace the commercial lifecycle and its guidance.
+  - Find recent frameworks and distinguish published start from buyer go-live.
+  non_goals:
+  - Determine legal eligibility for an individual procurement or replace official documents.
+  problem: Help buyers and suppliers identify the relevant process, agreement conditions and
+    official evidence.
+  risk_level: moderate
+  target_okf_version: '0.3'
+prepared_at: '2026-12-03T09:31:53Z'
+presentation_contract:
+  citizen_checks:
+  - No default label in Reader, Graph, Links, Facets, Type, Timeline, Resources, Map or Narrative
+    may expose a configured opaque identifier pattern.
+  - A novice must be able to answer each selected competency question without interpreting
+    internal repository vocabulary.
+  compact_label_index:
+    descriptor_entrypoint: endpoint_labels
+    integrity_bound: true
+    manifest_index: endpoint_labels
+    missing_label_display: Missing label
+    path: data/labels/index.json
+    schema: okf-explorer-endpoint-label-index.v1
+    snapshot_bound: true
+  default_language: en-GB
+  domain_facets:
+    acceptance_cases:
+    - expected_record_ids:
+      - frameworks/rm6378.md
+      - frameworks/rm6382.md
+      key: framework-type
+      kind: single-value
+      selection:
+        agreement_type:
+        - Open Framework
+    - expected_record_ids:
+      - frameworks/rm6369.md
+      - frameworks/rm6378.md
+      - frameworks/rm6382.md
+      - frameworks/rm6383.md
+      - frameworks/rm6391.md
+      key: frameworks
+      kind: or-within-facet
+      selection:
+        agreement_type:
+        - Open Framework
+        - Closed Framework
+    - expected_record_ids:
+      - frameworks/rm6369.md
+      - frameworks/rm6383.md
+      - frameworks/rm6391.md
+      key: framework-procure
+      kind: and-across-facets
+      selection:
+        agreement_type:
+        - Closed Framework
+        procurement_stage:
+        - Procure
+    - expected_record_ids: []
+      key: framework-manage-empty
+      kind: no-match
+      selection:
+        agreement_type:
+        - Open Framework
+        procurement_stage:
+        - Manage
+    browser_checks:
+    - labelled-values-and-counts
+    - keep-and-reset
+    - empty-state
+    - reload-restores-selection
+    consumer_adapter: explorer-small-learning-v1
+    consumer_ref: CONSUMER-001
+    counts_path:
+    - facets
+    declaration_path:
+    - meta
+    - learning_presentation
+    - facets
+    definitions:
+    - allowed_values:
+      - Open Framework
+      - Closed Framework
+      - Not recorded
+      cardinality: multiple
+      description: What kind of framework is it?
+      examples:
+      - Open Framework
+      - Closed Framework
+      key: agreement_type
+      label: Agreement type
+      missing_value: Not recorded
+      task_refs:
+      - TASK-001
+      user_question: What kind of framework is it?
+      value_path:
+      - learning_facets
+      - agreement_type
+      vocabulary: closed
+    - allowed_values:
+      - Plan
+      - Define
+      - Procure
+      - Manage
+      - Re-procure
+      - Not recorded
+      cardinality: multiple
+      description: Which stage does this record discuss?
+      examples:
+      - Plan
+      - Define
+      key: procurement_stage
+      label: Lifecycle stage
+      missing_value: Not recorded
+      task_refs:
+      - TASK-001
+      user_question: Which stage does this record discuss?
+      value_path:
+      - learning_facets
+      - procurement_stage
+      vocabulary: closed
+    emitted_counts_required: false
+    record_path:
+    - nodes
+    validation_refs:
+    - VAL-FACETS-001
+  graph_reachable_label_rule: Every graph-reachable entity must have a concise human label,
+    language and label authority available without full-record hydration.
+  identifier_fallback: debug-only
+  label_priority:
+  - Reviewed source-native preferred label
+  - Reviewed domain-profile preferred label
+  - Deterministic editorial display label with explicit derivation
+  - Visible missing-label defect; expose the identifier only through inspection
+  relationship_display_rule: Predicates must read naturally in context and semantic/compatibility
+    projections must not create unexplained duplicate edges.
+profile_id: urn:okf-domain-profile:gca-procurement:v2
+repository_lifecycle:
+  bootstrap_evidence:
+  - REPOSITORY_STATUS.md
+  bootstrap_status: committed
+  ci_state: disabled-pending-validation
+  classification: empty-new
+  default_branch: main
+  feature_branch_policy: Perform acquisition, domain and build work on a feature branch and merge
+    it through a reviewed pull request.
+  generated_paths:
+  - generated/
+  handoff: Record a clean commit SHA and owner before adopting concurrent or imported work.
+  initial_commit_policy: The default branch starts with one reviewed initialisation-only commit
+    containing governance and source/generated boundaries, never the corpus, generated bundle or
+    release evidence.
+  remote_policy: Bootstrap tooling never creates remotes, pushes or publishes; those actions
+    require separate explicit authority.
+  required_checks:
+  - Domain profile and repository bootstrap validation
+  - Deterministic build and actual-consumer acceptance
+  - Release evidence closure
+  source_paths:
+  - source/
+  - research/
+research_cutoff: '2026-12-03'
+rights_access_privacy:
+- access_constraint: Do not infer permission from accessibility.
+  attribution: ''
+  basis: The GCA terms describe Crown copyright and OGL coverage subject to exclusions.
+  evidence_refs:
+  - EV-001
+  id: RIGHT-001
+  layer: Source metadata and document content
+  licence: Underlying source terms apply. Local authored material awaits a release decision.
+  mitigation: Retain metadata and links for contract documents and third-party material.
+  operation: Capture public metadata and authored summaries with source links.
+  owner: Project owner
+  status: unknown
+  third_party_terms: Publisher-specific and attachment-specific exclusions may apply.
+schema: okf-domain-profile.v2
+scope:
+  boundary_status: partial
+  denominators: []
+  excluded:
+  - Actual downstream buyer call-off records and private contract material.
+  included:
+  - Complete lifecycle navigation and named public indexes.
+  - Five selected GCA framework records.
+  record_definition: One identified procurement concept, record, document or publisher index item.
+  snapshot_policy: snapshot-bounded
+  unexplained_omissions:
+  - GCA archive pagination stops at page 38 with HTTP 403.
+semantic_linking:
+  eligible_entity_denominators:
+  - candidate_ids: &id001
+    - RM6369
+    - RM6378
+    - RM6382
+    - RM6383
+    - RM6391
+    candidate_list_sha256: 2f61fa8ce25395ab639aac557cfa1ea89bc7b34ab45522535097afe073391aef
+    eligibility_rule: Each of the five sampled catalogue agreements.
+    eligible_count: 5
+    entity_type: TYPE-001
+    evidence_refs:
+    - EV-001
+    exclusions: []
+    id: DENOM-001
+    minimum_coverage_percent: 100
+    source_snapshot_id: gca-procurement-2026-12-03
+  external_link_policy: Reuse persistent official identifiers and IRIs where eligibility,
+    authority and mapping strength are evidenced.
+  link_sets:
+  - authority: The GCA agreement page explicitly gives the RM identifier.
+    coverage_result:
+      achieved_coverage_percent: 100
+      conflicting_candidate_ids: []
+      conflicting_count: 0
+      dereference:
+        attempted_count: 5
+        failed_count: 0
+        method: Bounded ordinary HTTPS retrieval resolved every admitted GCA agreement page.
+        results:
+        - assertion_ref: LINK-RM6369
+          evidence_refs:
+          - EV-001
+          http_status: 200
+          observed_status: HTTP 200 in the dated inventory
+          outcome: succeeded
+          terminal_kind: http-status
+        - assertion_ref: LINK-RM6378
+          evidence_refs:
+          - EV-001
+          http_status: 200
+          observed_status: HTTP 200 in the dated inventory
+          outcome: succeeded
+          terminal_kind: http-status
+        - assertion_ref: LINK-RM6382
+          evidence_refs:
+          - EV-001
+          http_status: 200
+          observed_status: HTTP 200 in the dated inventory
+          outcome: succeeded
+          terminal_kind: http-status
+        - assertion_ref: LINK-RM6383
+          evidence_refs:
+          - EV-001
+          http_status: 200
+          observed_status: HTTP 200 in the dated inventory
+          outcome: succeeded
+          terminal_kind: http-status
+        - assertion_ref: LINK-RM6391
+          evidence_refs:
+          - EV-001
+          http_status: 200
+          observed_status: HTTP 200 in the dated inventory
+          outcome: succeeded
+          terminal_kind: http-status
+        succeeded_count: 5
+      eligible_count: 5
+      evidence_refs:
+      - EV-001
+      excluded_count: 0
+      exclusion_results: []
+      freshness_policy:
+        clock: profile-prepared-at
+        maximum_age_days: 30
+        stale_result_action: fail-closed
+      freshness_status: current
+      link_assertions:
+      - candidate_id: RM6369
+        evidence_refs:
+        - EV-001
+        id: LINK-RM6369
+        target_iri: https://www.gca.gov.uk/agreements/RM6369
+      - candidate_id: RM6378
+        evidence_refs:
+        - EV-001
+        id: LINK-RM6378
+        target_iri: https://www.gca.gov.uk/agreements/RM6378
+      - candidate_id: RM6382
+        evidence_refs:
+        - EV-001
+        id: LINK-RM6382
+        target_iri: https://www.gca.gov.uk/agreements/RM6382
+      - candidate_id: RM6383
+        evidence_refs:
+        - EV-001
+        id: LINK-RM6383
+        target_iri: https://www.gca.gov.uk/agreements/RM6383
+      - candidate_id: RM6391
+        evidence_refs:
+        - EV-001
+        id: LINK-RM6391
+        target_iri: https://www.gca.gov.uk/agreements/RM6391
+      linked_assertion_count: 5
+      linked_candidate_ids: *id001
+      linked_count: 5
+      observed_at: '2026-12-03T09:31:53Z'
+      unresolved_candidate_ids: []
+      unresolved_count: 0
+    coverage_result_sha256: 3893d7da8bc6b110bf3014510760436aa8aa5e87ce6e8d32eae81eae4e281836
+    denominator_ref: DENOM-001
+    evidence_rule: Retain the acquired source URL, observation time and content digest.
+    id: LINKSET-001
+    label: Sample agreement to GCA catalogue page
+    mapping_relation: domain-relationship
+    predicate_iri: http://purl.org/dc/terms/source
+    target_namespace: https://www.gca.gov.uk/agreements/
+    task_refs:
+    - TASK-001
+  local_iri_policy: Give every graph-reachable entity a stable repository-controlled IRI and
+    preserve every source-native identifier separately.
+  mapping_policy: Use qualified SKOS or domain relationships; reserve owl:sameAs for independently
+    evidenced identity.
+  objective: Maximise evidenced links that answer declared user tasks, not the raw number of
+    triples.
+  prohibited_shortcuts:
+  - Do not infer identity or a semantic link from matching labels, URLs, hierarchy, co-occurrence
+    or embedding similarity alone.
+  - Do not count duplicated delivery projections as additional semantic coverage.
+semantic_model:
+  entity_types:
+  - evidence_refs:
+    - EV-MARKET
+    examples: []
+    excluded_conflations:
+    - Agreement and call-off.
+    - Catalogue date and customer availability.
+    id: TYPE-001
+    identity_key: GCA RM identifier within its publisher catalogue.
+    label: GCA framework
+    optional_properties: []
+    proposed_class: urn:okf:gca-procurement:class:gca-framework
+    required_properties:
+    - Publisher URL, observed catalogue dates, native identifier and regulation label.
+    source_native_type: Commercial agreement
+    task_refs:
+    - TASK-001
+    version_key: Source-defined framework instance or edition where evidenced.
+  equivalence_policy: Do not assert identity from label, URL, hierarchy or embedding similarity.
+  identifier_policy:
+    collision_rule: Fail closed on two source identities mapping to one local identifier.
+    iri_rule: Use a repository-controlled namespace until a permanent domain is approved.
+    native_identifier_rule: Preserve source identifiers verbatim alongside normalised routes.
+    redirect_rule: Publish explicit moved descriptors or redirects; never rely on guessed paths.
+    route_rule: Create deterministic route-safe local identifiers and record collisions.
+  identifier_schemes:
+  - collision_policy: Fail closed and report every collision.
+    equivalence_policy: Identifier similarity does not establish entity identity.
+    evidence_refs:
+    - EV-001
+    id: IDSCHEME-001
+    issuer: Government Commercial Agency
+    normalization: Preserve the native value and add, never replace it with, a local route.
+    persistence: Retain all native version components and published links.
+    scope: GCA catalogue agreement
+    syntax: RM followed by digits, with a dotted edition where published.
+    uri_policy: Use a repository-controlled namespace until a permanent domain is approved.
+  prohibited_inferences:
+  - Do not infer absence from missing metadata.
+  - Do not infer authority from model confidence.
+  - Do not use owl:sameAs without authoritative identity evidence.
+  relationship_types: []
+  temporal_model:
+    distinctions:
+    - Catalogue start, catalogue end, expected buyer go-live, notice publication and acquisition.
+    freshness_semantics: Freshness is measured against a declared source observation and policy.
+    version_semantics: Preserve source-native version semantics; otherwise record them as unknown.
+sources:
+- access_methods:
+  - Public read-only retrieval
+  access_status: verified-working
+  access_tested_at: '2026-12-03T09:31:53Z'
+  acquisition_method: Record URL, HTTP result and SHA-256 for retrieved evidence.
+  authority_role: authoritative
+  coverage: See the article-level inventory and coverage report.
+  evidence_refs:
+  - EV-001
+  formats:
+  - HTML
+  freshness_policy: Record source observation time; do not infer currency.
+  id: GCA
+  identifier_model: GCA RM identifier and publisher start and end dates
+  known_omissions:
+  - An observed index is bounded to the dated snapshot.
+  owner: Government Commercial Agency
+  rights_ref: RIGHT-001
+  schemas: []
+  source_families:
+  - GCA commercial agreement catalogue
+  title: GCA commercial agreement catalogue
+  update_cadence: Unknown until researched.
+  url: https://www.gca.gov.uk/agreements
+  version_model: Unknown until researched.
+- access_methods:
+  - Public read-only retrieval
+  access_status: verified-working
+  access_tested_at: '2026-12-03T09:31:53Z'
+  acquisition_method: Record URL, HTTP result and SHA-256 for retrieved evidence.
+  authority_role: authoritative
+  coverage: See the article-level inventory and coverage report.
+  evidence_refs:
+  - EV-001
+  formats:
+  - Content API JSON and linked HTML/PDF
+  freshness_policy: Record source observation time; do not infer currency.
+  id: CABINET
+  identifier_model: GOV.UK content and attachment identifiers
+  known_omissions:
+  - An observed index is bounded to the dated snapshot.
+  owner: Cabinet Office
+  rights_ref: RIGHT-001
+  schemas: []
+  source_families:
+  - Procurement Act 2023 technical guidance
+  title: Procurement Act 2023 technical guidance
+  update_cadence: Unknown until researched.
+  url: https://www.gov.uk/government/collections/procurement-act-2023-guidance-documents
+  version_model: Unknown until researched.
+- access_methods:
+  - Public read-only retrieval
+  access_status: verified-working
+  access_tested_at: '2026-12-03T09:31:53Z'
+  acquisition_method: Record URL, HTTP result and SHA-256 for retrieved evidence.
+  authority_role: authoritative
+  coverage: See the article-level inventory and coverage report.
+  evidence_refs:
+  - EV-001
+  formats:
+  - HTML
+  freshness_policy: Record source observation time; do not infer currency.
+  id: PATHWAY
+  identifier_model: Activity URL and document category plus publisher slug
+  known_omissions:
+  - An observed index is bounded to the dated snapshot.
+  owner: Government Commercial Function
+  rights_ref: RIGHT-001
+  schemas: []
+  source_families:
+  - Procurement Pathway lifecycle
+  title: Procurement Pathway lifecycle
+  update_cadence: Unknown until researched.
+  url: https://www.procurementpathway.civilservice.gov.uk/lifecycle/
+  version_model: Unknown until researched.
+standards:
+- applicability: normative
+  canonical_url:
+    https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+  conformance_artifact: An OKF 0.3 Markdown tree.
+  evidence_refs:
+  - EV-OKF-001
+  id: STD-OKF-03
+  licence: See the upstream repository.
+  mappings: []
+  publication_status: Repository specification
+  retrieved_at: '2026-12-03T09:31:53Z'
+  scope: Portable Markdown bundle core.
+  semantic_conflicts: []
+  supported_source_fields:
+  - Source-native identifiers and metadata are preserved in additive fields.
+  terms_adopted:
+  - type
+  - generated
+  - sources
+  - verified
+  - status
+  - stale_after
+  title: Open Knowledge Format
+  unmet_requirements: []
+  validation: Validate reserved files and every non-reserved concept against OKF 0.3.
+  version: 0.3 at commit 527e81aff55992be21507e97004286789126f88c
+- applicability: projection
+  canonical_url: https://www.w3.org/TR/2026/WD-yaml-ld-10-20261129/
+  conformance_artifact: See the selected applicability.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: STD-WORKING-DRAFT
+  licence: See the upstream repository.
+  mappings: []
+  publication_status: Source-identified standard or draft
+  retrieved_at: '2026-12-03T09:31:53Z'
+  scope: See research/ontology.md for source authority and applicability.
+  semantic_conflicts: []
+  supported_source_fields: []
+  terms_adopted: []
+  title: YAML-LD
+  unmet_requirements: []
+  validation: Preserve the version and applicability boundary.
+  version: 1.0 Working Draft, 29 November 2026
+- applicability: source-native
+  canonical_url: https://www.gov.uk/government/publications/open-contracting
+  conformance_artifact: See the selected applicability.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: STD-OCDS
+  licence: See the upstream repository.
+  mappings: []
+  publication_status: Source-identified standard or draft
+  retrieved_at: '2026-12-03T09:31:53Z'
+  scope: See research/ontology.md for source authority and applicability.
+  semantic_conflicts: []
+  supported_source_fields: []
+  terms_adopted: []
+  title: Open Contracting Data Standard
+  unmet_requirements: []
+  validation: Preserve the version and applicability boundary.
+  version: 1.1.5
+- applicability: source-native
+  canonical_url:
+    https://single-market-economy.ec.europa.eu/single-market/public-procurement/digital-procurement/common-procurement-vocabulary_en
+  conformance_artifact: See the selected applicability.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: STD-CPV
+  licence: See the upstream repository.
+  mappings: []
+  publication_status: Source-identified standard or draft
+  retrieved_at: '2026-12-03T09:31:53Z'
+  scope: See research/ontology.md for source authority and applicability.
+  semantic_conflicts: []
+  supported_source_fields: []
+  terms_adopted: []
+  title: Common Procurement Vocabulary
+  unmet_requirements: []
+  validation: Preserve the version and applicability boundary.
+  version: 2008 revision
+- applicability: reference-only
+  canonical_url: https://docs.ted.europa.eu/epo-home/index.html
+  conformance_artifact: See the selected applicability.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: STD-EPO
+  licence: See the upstream repository.
+  mappings: []
+  publication_status: Source-identified standard or draft
+  retrieved_at: '2026-12-03T09:31:53Z'
+  scope: See research/ontology.md for source authority and applicability.
+  semantic_conflicts: []
+  supported_source_fields: []
+  terms_adopted: []
+  title: eProcurement Ontology
+  unmet_requirements: []
+  validation: Preserve the version and applicability boundary.
+  version: EU reference, assessed 3 December 2026
+status: draft
+tasks:
+- authority_requirement: Source evidence must remain inspectable.
+  consequences_of_error:
+  - A user may rely on an unsupported classification.
+  context: A buyer is comparing listings and checking an agreement.
+  freshness_tolerance: Unknown until the owner decides.
+  goal: Find a framework and the correct current evidence for using it.
+  hard_failures:
+  - A generated assertion is presented as source-native.
+  id: TASK-001
+  likely_confusions:
+  - A catalogue start date and the service go-live can differ.
+  required_evidence:
+  - Publisher agreement page, controlled terms and applicable regulatory regime.
+  success: The record and applicable source are findable with the date conflict visible.
+  user_ids:
+  - USER-001
+terminology:
+- confusable_terms: []
+  definition: Connect commercial plans, market strategy and the pipeline to organisational
+    objectives.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-PLAN
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Plan
+  source_scope: https://www.procurementpathway.civilservice.gov.uk/lifecycle/
+  variants: []
+- confusable_terms: []
+  definition: Identify the need, assess the market and choose an appropriate sourcing strategy.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-DEFINE
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Define
+  source_scope: https://www.procurementpathway.civilservice.gov.uk/lifecycle/
+  variants: []
+- confusable_terms: []
+  definition: Prepare and publish the procurement, engage and evaluate suppliers, award and
+    mobilise.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-PROCURE
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Procure
+  source_scope: https://www.procurementpathway.civilservice.gov.uk/lifecycle/
+  variants: []
+- confusable_terms: []
+  definition: Monitor performance, manage payment and changes, and plan exit or renewal.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-MANAGE
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Manage
+  source_scope: https://www.procurementpathway.civilservice.gov.uk/lifecycle/
+  variants: []
+- confusable_terms: []
+  definition: Feed continuing requirements and delivery evidence into the next commercial cycle.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-REPROCURE
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Re-procure
+  source_scope:
+    https://www.gov.uk/government/publications/government-functional-standard-govs-008-commercial-and-commercial-continuous-improvement-assessment-framework
+  variants: []
+- confusable_terms: []
+  definition: A source-scoped process spanning recorded planning, tender, award, contract and
+    implementation events.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-CONTRACTING-PROCESS
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Contracting process
+  source_scope: https://standard.open-contracting.org/1.1/en/schema/reference/
+  variants: []
+- confusable_terms: []
+  definition: An organisation acting as a contracting authority under the applicable procurement
+    regime. Section 2 sets the Act's definition.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-CONTRACTING-AUTHORITY
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Contracting authority
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/contents
+  variants: []
+- confusable_terms: []
+  definition: The organisation responsible for establishing and managing a commercial framework.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-FRAMEWORK-PROVIDER
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Framework provider
+  source_scope:
+    https://www.gov.uk/government/publications/the-framework-practice-guide/the-framework-practice-guide
+  variants: []
+- confusable_terms: []
+  definition: The organisation seeking goods, services or works and considering or making a
+    call-off.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-BUYER
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Buyer
+  source_scope: https://www.gca.gov.uk/how-to-buy/frameworks
+  variants: []
+- confusable_terms: []
+  definition: An organisation offering goods, services or works. Record its role against a
+    particular agreement, lot, award or contract.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-SUPPLIER
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Supplier
+  source_scope: https://www.gca.gov.uk/how-to-supply
+  variants: []
+- confusable_terms: []
+  definition: The GCA catalogue label covering multiple commercial tools, including frameworks and
+    dynamic routes.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-COMMERCIAL-AGREEMENT
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Commercial agreement
+  source_scope: https://www.gca.gov.uk/agreements
+  variants: []
+- confusable_terms: []
+  definition: An agreement that provides for future contract awards by identified contracting
+    authorities. This term represents the agreement itself.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-FRAMEWORK
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Framework
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/section/45
+  variants: []
+- confusable_terms: []
+  definition: A scheme providing for successive frameworks on substantially the same terms under
+    section 49.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-OPEN-FRAMEWORK
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Open framework
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/section/49
+  variants: []
+- confusable_terms: []
+  definition: GCA's label for a framework that does not reopen to admit further suppliers during
+    its term.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-CLOSED-FRAMEWORK
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Closed framework
+  source_scope: https://www.gca.gov.uk/how-to-buy/frameworks
+  variants: []
+- confusable_terms: []
+  definition: A part of a procurement or framework with a defined scope. Use the lot identifier
+    within its agreement or procedure.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-LOT
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Lot
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/contents
+  variants: []
+- confusable_terms: []
+  definition: The contract awarded to a supplier under a framework by a buyer applying the
+    framework's terms.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-CALL-OFF-CONTRACT
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Call-off contract
+  source_scope:
+    https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html
+  variants: []
+- confusable_terms: []
+  definition: An arrangement of suppliers meeting membership conditions that contracting
+    authorities can use in competitive procurement under the Act.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-DYNAMIC-MARKET
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Dynamic market
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/section/35
+  variants: []
+- confusable_terms: []
+  definition: An electronic legacy purchasing arrangement governed by the applicable earlier
+    legislation and transitional rules.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-DYNAMIC-PURCHASING-SYSTEM
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Dynamic Purchasing System
+  source_scope:
+    https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-transitional-and-saving-arrangements-html
+  variants: []
+- confusable_terms: []
+  definition: A published transparency record with its own identifier, notice type and publication
+    time.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-NOTICE
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Procurement notice
+  source_scope: https://www.gov.uk/government/publications/open-contracting
+  variants: []
+- confusable_terms: []
+  definition: A submission made by a supplier in a procurement process.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-TENDER
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Tender
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/contents
+  variants: []
+- confusable_terms: []
+  definition: The decision to award to a supplier. Record contract entry and notice publication as
+    separate events.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-AWARD
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Award decision
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/contents
+  variants: []
+- confusable_terms: []
+  definition: The entered agreement for delivery. Record management events against the resulting
+    contract.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-CONTRACT
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Contract
+  source_scope: https://standard.open-contracting.org/1.1/en/schema/reference/
+  variants: []
+- confusable_terms: []
+  definition: Competitive selection for a call-off using the relevant framework's terms and
+    criteria under the Act.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-AWARD-WITH-COMPETITION
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Award with competition
+  source_scope: https://www.gca.gov.uk/how-to-buy/frameworks/award-with-competition
+  variants: []
+- confusable_terms: []
+  definition: A call-off route available where permitted by the applicable framework and relevant
+    statutory conditions.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-AWARD-WITHOUT-COMPETITION
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Award without competition
+  source_scope: https://www.gca.gov.uk/how-to-buy/frameworks/award-without-competition
+  variants: []
+- confusable_terms: []
+  definition: GCA's legacy label for a framework call-off made without reopening competition where
+    its terms permit.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-PCR-DIRECT-AWARD
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Direct award under a PCR15 framework
+  source_scope: https://www.gca.gov.uk/how-to-buy/frameworks/direct-award
+  variants: []
+- confusable_terms: []
+  definition: GCA's label for reopening competition under a legacy framework where the agreement
+    and regulation permit.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-FURTHER-COMPETITION
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Further competition
+  source_scope: https://www.gca.gov.uk/how-to-buy/frameworks/further-competition
+  variants: []
+- confusable_terms: []
+  definition: A statutory route relying on a relevant provision and its conditions, including
+    transparency where applicable.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-STATUTORY-DIRECT-AWARD
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Direct award under the Procurement Act 2023
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/part/3/chapter/3
+  variants: []
+- confusable_terms: []
+  definition: A single-stage competitive tendering procedure under the Procurement Act 2023 in
+    which any interested supplier may submit a tender.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-OPEN-PROCEDURE
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Open procedure
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/section/20
+  variants: []
+- confusable_terms: []
+  definition: A competitive tendering procedure structured by the contracting authority subject to
+    the Act.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-COMPETITIVE-FLEXIBLE-PROCEDURE
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Competitive flexible procedure
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/section/20
+  variants: []
+- confusable_terms: []
+  definition: The legal regime governing covered procurement where applicable. Confirm
+    commencement, transition and jurisdiction for the particular case.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-PROCUREMENT-ACT-2023
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Procurement Act 2023
+  source_scope: https://www.legislation.gov.uk/ukpga/2023/54/contents
+  variants: []
+- confusable_terms: []
+  definition: An earlier set of public procurement regulations that may continue to govern a
+    framework and its call-offs under transitional provisions.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-PUBLIC-CONTRACTS-REGULATIONS-2015
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Public Contracts Regulations 2015
+  source_scope:
+    https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-transitional-and-saving-arrangements-html
+  variants: []
+- confusable_terms: []
+  definition: A scheme for classifying the subject matter of a procurement. Retain the notice's
+    CPV codes where evidenced.
+  evidence_refs:
+  - EV-ONTOLOGY
+  id: TERM-CPV
+  language: en-GB
+  mapping_status: source-native-only
+  owner: Source publisher and local vocabulary editor
+  preferred_label: Common Procurement Vocabulary
+  source_scope:
+    https://single-market-economy.ec.europa.eu/single-market/public-procurement/digital-procurement/common-procurement-vocabulary_en
+  variants: []
+title: Government Commercial Agency procurement
+traceability:
+- evidence_refs:
+  - EV-001
+  id: TRACE-001
+  intent_or_requirement: People can find relevant documents and inspect their source evidence.
+  planned_artifacts:
+  - source/index.md
+  - generated/okf-bundle.json
+  - generated/manifest.json
+  status: proposed
+  task_refs:
+  - TASK-001
+  validation_refs:
+  - VAL-001
+users:
+- accessibility_language_needs: []
+  authority_requirement: Results must distinguish source statements from generated metadata.
+  context: Assess the route to market and supporting evidence.
+  evidence_refs:
+  - EV-001
+  id: USER-001
+  needs:
+  - Find records and inspect their provenance.
+  risks:
+  - Mistaking generated metadata for an authoritative source statement.
+  role: Public sector buyer
+validation:
+- id: VAL-001
+  method: Parse every reserved and concept file and apply core conformance rules.
+  receipt: generated/core-source-check.json
+  release_gate: true
+  severity: error
+  target: OKF 0.3 Markdown tree
+  validator: Pinned Explorer check_okf_03_source.py
+- id: VAL-FACETS-001
+  method: Check five sample frameworks against the declared acceptance cases.
+  receipt: validation/facets.json
+  release_gate: true
+  severity: error
+  target: Domain facets in the Reader projection
+  validator: Pinned check_foundry_facets.py and actual-consumer browser harness
+version: '1'

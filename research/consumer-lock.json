@@ -1,0 +1,45 @@
+{
+  "schema": "gca-procurement-consumer-lock.v1",
+  "explorer_repository": "https://github.com/chris-page-gov/okf-explorer",
+  "explorer_revision": "fa0c887ab29d43770c3cc9e329bdf63644bab0eb",
+  "tools": {
+    "pyproject.toml": {
+      "sha256": "3e46f46695ebcf3adea8207f019206392c9bea4c27432eaba45d362091c3b9ca"
+    },
+    "uv.lock": {
+      "sha256": "178013482695c4462e2c80c9986c62043eecb8ea3c159aadfd0facd934ae7f79"
+    },
+    "scripts/check_okf_03_source.py": {
+      "sha256": "4324bdbf5dfb633433f09bdb51f496dc050bc93c76f652315f31bbd21db5d6ef"
+    },
+    "scripts/import_okf_directory.py": {
+      "sha256": "5d776a9d3e6c1f026baf0d154668fe6d4e0f1e033b0f1ff3946a5c6638d573ec"
+    },
+    "scripts/okf_semantic.py": {
+      "sha256": "7e55827c0ea9590cad6743ed18eb317b961b24dc746d1a792cebe6614511e55f"
+    },
+    "scripts/build_okf_bundle.py": {
+      "sha256": "23ca7ca8c6a90bcb0fcb6f888708aeed4eab96f77ae8dab1407c1227b6caa878"
+    },
+    "scripts/check_domain_profile.py": {
+      "sha256": "ff64805f0b954cd0fd227f2bcca590f3b24b925c9c25259c177ac616f15aed2a"
+    },
+    "scripts/reconcile_okf_repositories.py": {
+      "sha256": "5889baa87fdbdb4c643839f5b94ba9b5aea558a92e881874040a1a5563b4f434"
+    },
+    "profiles/bundle-wiki/v1/semantic-context.jsonld": {
+      "sha256": "4529e4ffe6acc53bff2746282525ef20eebfddbd205172d8a2a5f398fc1cc25b"
+    },
+    "profiles/bundle-wiki/v1/semantic-assertion.schema.json": {
+      "sha256": "f69480328db4b64d678d9c50b6534d808000f7fb50a30e8cc9e3bf2facbcb8bc"
+    },
+    "apps/okf-explorer/pnpm-lock.yaml": {
+      "sha256": "3b7d5610daef8d4773c2f65e3130cf23aa9c9e067e7a3cfe425d004d0d32140d"
+    }
+  },
+  "execution": {
+    "core": "pinned Explorer independent source validator",
+    "graph": "pinned Explorer YAML-LD and shared assertion schema with RDF graph reconciliation",
+    "reader": "local pinned Explorer instance with the static JSON projection"
+  }
+}

@@ -1,0 +1,96 @@
+---
+description: An entry in the Government Commercial Function's Procurement Pathway.
+generated:
+  at: '2026-12-03T09:31:53Z'
+  by: GCA procurement OKF producer
+resource:
+  https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/assess-the-market
+sources:
+- author: Government Commercial Function
+  id: route-1
+  resource:
+    https://www.procurementpathway.civilservice.gov.uk/lifecycle/define/assess-the-market/
+  x-gca-observed-at: '2026-12-03T09:28:52Z'
+  x-gca-response-sha256: 60a200ae8adb1693051ae4bf0af39d607edad6c25745e397943af2ab90102373
+  x-gca-rights: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- author: Government Commercial Function
+  id: route-2
+  resource:
+    https://www.procurementpathway.civilservice.gov.uk/lifecycle/define/market-consultation-and-engagement/
+  x-gca-observed-at: '2026-12-03T09:28:52Z'
+  x-gca-response-sha256: 9d17fb20b22967198565c28a13f306001db916baf5499d51b9adcce5c4408b1b
+  x-gca-rights: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- author: Government Commercial Function
+  id: route-3
+  resource:
+    https://www.procurementpathway.civilservice.gov.uk/lifecycle/manage/manage-and-monitor/
+  x-gca-observed-at: '2026-12-03T09:28:53Z'
+  x-gca-response-sha256: fd5e10775c15a78cd8a9cfa50fc8f169e7a11bc6165deecc2476a978155950fd
+  x-gca-rights: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- author: Government Commercial Function
+  id: route-4
+  resource: https://www.procurementpathway.civilservice.gov.uk/lifecycle/plan/strategy-and-plan/
+  x-gca-observed-at: '2026-12-03T09:28:54Z'
+  x-gca-response-sha256: ccbdf964830d00c01bcdde20a8b68cdb0dc27c4935a70b5866c06a706bb88089
+  x-gca-rights: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+status: draft
+tags:
+- best-practice
+- define
+- manage
+- plan
+title: Market, supplier & supply chain engagement in construction
+type: Procurement Pathway document
+x-gca-language: en-GB
+x-gca-record:
+  access: publisher-index-only
+  activity_routes:
+  - activity_url:
+      https://www.procurementpathway.civilservice.gov.uk/lifecycle/define/assess-the-market/
+    stage: define
+    url:
+      https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/assess-the-market
+  - activity_url:
+      https://www.procurementpathway.civilservice.gov.uk/lifecycle/define/market-consultation-and-engagement/
+    stage: define
+    url:
+      https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/market-consultation-and-engagement
+  - activity_url:
+      https://www.procurementpathway.civilservice.gov.uk/lifecycle/manage/manage-and-monitor/
+    stage: manage
+    url:
+      https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/manage-and-monitor
+  - activity_url:
+      https://www.procurementpathway.civilservice.gov.uk/lifecycle/plan/strategy-and-plan/
+    stage: plan
+    url:
+      https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/strategy-and-plan
+  category: best-practice
+x-gca-relationships:
+- evidence: route-1
+  predicate: guidanceFor
+  target: pathway/activities/assess-the-market.md
+- evidence: route-2
+  predicate: guidanceFor
+  target: pathway/activities/market-consultation-and-engagement.md
+- evidence: route-3
+  predicate: guidanceFor
+  target: pathway/activities/manage-and-monitor.md
+- evidence: route-4
+  predicate: guidanceFor
+  target: pathway/activities/strategy-and-plan.md
+---
+
+# Market, supplier & supply chain engagement in construction
+
+Public Procurement Pathway catalogue entry with links for each listed activity.
+
+- [Assess the market](<https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/assess-the-market>) [^route-1]
+- [Market consultation and engagement](<https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/market-consultation-and-engagement>) [^route-2]
+- [Manage and monitor](<https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/manage-and-monitor>) [^route-3]
+- [Strategy and plan](<https://www.procurementpathway.civilservice.gov.uk/documents/best-practice/market-supplier-supply-chain-engagement-in-construction-construction-playbook/strategy-and-plan>) [^route-4]
+
+[^route-1]: <https://www.procurementpathway.civilservice.gov.uk/lifecycle/define/assess-the-market/>
+[^route-2]: <https://www.procurementpathway.civilservice.gov.uk/lifecycle/define/market-consultation-and-engagement/>
+[^route-3]: <https://www.procurementpathway.civilservice.gov.uk/lifecycle/manage/manage-and-monitor/>
+[^route-4]: <https://www.procurementpathway.civilservice.gov.uk/lifecycle/plan/strategy-and-plan/>

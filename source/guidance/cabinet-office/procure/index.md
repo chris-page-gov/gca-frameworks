@@ -1,0 +1,17 @@
+# Cabinet Office guidance for procure
+
+- [Guidance: Modifying a Competitive Procurement](<modifying-a-competitive-procurement.md>)
+- [Guidance: Time Periods](<time-periods.md>)
+- [Guidance: Assessing Competitive Tenders](<assessing-competitive-tenders.md>)
+- [Guidance: Conditions of Participation](<guidance-conditions-of-participation.md>)
+- [Guidance: Procurement Termination Notices](<guidance-procurement-termination-notices.md>)
+- [Guidance: Exclusions](<guidance-exclusions.md>)
+- [Guidance: Debarment](<guidance-debarment.md>)
+- [Guidance: Remedies](<guidance-remedies.md>)
+- [Guidance: Assessment Summaries](<guidance-assessment-summaries.md>)
+- [Guidance: Contract Award Notices and Standstill](<guidance-contract-award-notices-and-standstill.md>)
+- [Guidance: Procurement Oversight](<guidance-procurement-oversight.md>)
+- [Guidance: Contract Details Notices](<guidance-contract-details-notices.md>)
+- [Guidance: Electronic Communications](<guidance-electronic-communications.md>)
+- [Guidance: Central Digital Platform and Publication of Information](<guidance-central-digital-platform-and-publication-of-information.md>)
+- [Guidance: Exclusions Annex 2: National Security Grounds](<guidance-exclusions-annex-2-national-security-grounds.md>)

@@ -1,0 +1,79 @@
+records:
+  procurement-act-2023:
+    title: Procurement Act 2023
+    publisher: UK Parliament
+    url: https://www.legislation.gov.uk/ukpga/2023/54/contents
+    type: Legislation
+    description: Legal definitions, objectives, public contract routes, award, management, oversight and remedies.
+  procurement-regulations-2024:
+    title: The Procurement Regulations 2024
+    publisher: UK statutory instruments
+    url: https://www.legislation.gov.uk/uksi/2024/692/contents
+    type: Legislation
+    description: Supplementary requirements including information and notice publication on the central digital platform.
+  public-contracts-regulations-2015:
+    title: The Public Contracts Regulations 2015
+    publisher: UK statutory instruments
+    url: https://www.legislation.gov.uk/uksi/2015/102/contents
+    type: Legislation
+    description: Principal legacy public contract regulations relevant to frameworks and call-offs covered by the transition.
+  commercial-functional-standard:
+    title: Government Functional Standard GovS 008 Commercial
+    publisher: Cabinet Office
+    url: https://www.gov.uk/government/publications/government-functional-standard-govs-008-commercial-and-commercial-continuous-improvement-assessment-framework
+    type: Functional standard
+    description: Central government commercial governance, practice and the Define, Procure and Manage lifecycle.
+  framework-practice-guide:
+    title: The Framework Practice Guide
+    publisher: Cabinet Office
+    url: https://www.gov.uk/government/publications/the-framework-practice-guide/the-framework-practice-guide
+    type: Practice guide
+    description: Practice for establishing and managing frameworks and for buying under them, including transition between regimes.
+  agency-governance-framework:
+    title: Framework agreement between the Cabinet Office and Government Commercial Agency
+    publisher: Cabinet Office
+    url: https://www.gov.uk/government/publications/framework-agreement-between-the-cabinet-office-and-government-commercial-agency/framework-agreement-between-the-cabinet-office-and-government-commercial-agency
+    type: Governance document
+    description: The GCA sponsorship, roles and accountability document published on 5 November 2026. It describes the agency's relationship with the Cabinet Office.
+  agency-role:
+    title: About the Government Commercial Agency
+    publisher: Government Commercial Agency
+    url: https://www.gov.uk/government/organisations/government-commercial-agency/about
+    type: Governance document
+    description: GCA's remit, commercial services and role as an executive agency and trading fund.
+  procurement-policy-statement:
+    title: National Procurement Policy Statement
+    publisher: Cabinet Office
+    url: https://www.gov.uk/government/publications/national-procurement-policy-statement
+    type: Policy
+    description: Strategic priorities for public procurement and the context for the relevant duties and exceptions under the Act.
+  commercial-playbooks:
+    title: PPN 011 The Commercial Playbooks
+    publisher: Cabinet Office
+    url: https://www.gov.uk/government/publications/ppn-011-the-commercial-playbooks
+    type: Policy
+    description: Sets expectations for in-scope organisations using Cabinet Office commercial playbooks.
+  standard-contracts:
+    title: Government Standard Contracts for Procurement
+    publisher: Cabinet Office
+    url: https://www.gov.uk/government/collections/government-standard-contracts-for-procurement
+    type: Template collection
+    description: Provides model contracts and guidance for relevant procurement routes and circumstances.
+  notice-data:
+    title: Open Contracting Data Standard data on Find a Tender and Contracts Finder
+    publisher: Cabinet Office
+    url: https://www.gov.uk/government/publications/open-contracting
+    type: Technical guidance
+    description: Public notice data, OCDS representation and identifier scopes.
+  gca-supplier-obligations:
+    title: Government Commercial Agency suppliers what you need to know
+    publisher: Government Commercial Agency
+    url: https://www.gov.uk/guidance/government-commercial-agency-suppliers-what-you-need-to-know
+    type: Supplier guidance
+    description: Responsibilities and practical requirements for suppliers on a GCA agreement.
+  funding-and-payment:
+    title: Commercial lifecycle and finance
+    publisher: Government Commercial Function
+    url: https://www.procurementpathway.civilservice.gov.uk/lifecycle/manage/receive-goods-services-and-issue-payments/
+    type: Activity guide
+    description: Routes to the guidance, contract controls and legislation for accepting delivery and issuing payment.
