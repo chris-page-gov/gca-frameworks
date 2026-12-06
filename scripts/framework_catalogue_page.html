@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCA framework catalogue</title>
+<style>
+  :root { font: 1rem/1.5 system-ui, sans-serif; color: #142b32; background: #f2f6f6; }
+  main { max-width: 66rem; margin: 2rem auto; padding: 0 1rem; }
+  a { color: #07566a; text-underline-offset: .17em; }
+  h1 { margin: .3em 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: .85rem; }
+  label { display: grid; align-content: start; gap: .25rem; font-weight: 650; }
+  input, select, button { color: #142b32; border: 1px solid #62777b; background: #fff; font: inherit; padding: .45em; }
+  select { max-width: 100%; width: 100%; }
+  :focus-visible { outline: .2rem solid #8c5415; outline-offset: .15rem; }
+  form, article { background: #fff; border: 1px solid #c4d3d6; padding: 1rem; margin: 1rem 0; }
+  form { border-top: .25rem solid #07566a; }
+  button { margin-top: .9rem; }
+  h2, article p { margin: .2em 0; }
+  h2 { font-size: 1.13rem; }
+  .summary { min-height: 1.5rem; }
+</style>
+<main>
+  <h1>GCA framework catalogue</h1>
+  <p>Snapshot observed <time id="observed"></time>. Check the agreement to establish current buyer access.</p>
+  <form id="search">
+    <div class="filters" id="filters">
+      <label for="query">Title or reference <input id="query" type="search"></label>
+      <label for="scope">Show <select id="scope"><option value="frameworks">Frameworks</option><option value="all">All catalogue agreements</option></select></label>
+    </div>
+    <button id="clear" type="reset">Clear filters</button>
+  </form>
+  <p class="summary" id="summary" role="status"></p>
+  <div id="results"></div>
+  <noscript><p>Enable JavaScript to filter the catalogue, or open the Markdown facet indexes in the bundle.</p></noscript>
+</main>
+<script id="catalogue-data" type="application/json">__CATALOGUE_DATA__</script>
+<script>
+  'use strict';
+  const catalogue = JSON.parse(document.querySelector('#catalogue-data').textContent);
+  const observed = document.querySelector('#observed');
+  observed.dateTime = catalogue.observed_at;
+  observed.textContent = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Europe/London' })
+    .format(new Date(catalogue.observed_at));
+  const filters = document.querySelector('#filters');
+  const selects = new Map();
+  const query = document.querySelector('#query');
+  const scope = document.querySelector('#scope');
+  const results = document.querySelector('#results');
+  const collator = new Intl.Collator('en-GB', { numeric: true, sensitivity: 'base' });
+  const records = [...catalogue.records].sort((a, b) => collator.compare(a.title, b.title));
+
+  for (const [dimension, label] of Object.entries(catalogue.dimensions)) {
+    const wrapper = document.createElement('label');
+    const select = document.createElement('select');
+    select.id = dimension;
+    wrapper.htmlFor = dimension;
+    wrapper.append(label, select);
+    select.add(new Option('Any', ''));
+    const terms = Object.entries(catalogue.values[dimension]).sort((a, b) => collator.compare(a[1], b[1]));
+    for (const [code, term] of terms) select.add(new Option(term, code));
+    filters.append(wrapper);
+    selects.set(dimension, select);
+  }
+
+  function show(record) {
+    const item = document.createElement('article');
+    const heading = document.createElement('h2');
+    const link = document.createElement('a');
+    link.href = record.source;
+    link.textContent = record.reference ? `${record.reference} · ${record.title}` : record.title;
+    heading.append(link);
+    const properties = document.createElement('p');
+    properties.textContent = ['lifecycle', 'instrument', 'category'].map((dimension) =>
+      catalogue.values[dimension][record.facets[dimension][0]]).join(' · ');
+    item.append(heading, properties);
+    return item;
+  }
+
+  function render() {
+    const text = query.value.trim().toLocaleLowerCase('en-GB');
+    const rows = records.filter(record =>
+      (scope.value === 'all' || record.framework) &&
+      `${record.reference || ''} ${record.title}`.toLocaleLowerCase('en-GB').includes(text) &&
+      [...selects].every(([dimension, select]) => !select.value || record.facets[dimension].includes(select.value)));
+    document.querySelector('#summary').textContent = `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`;
+    results.replaceChildren(...rows.map(show));
+  }
+
+  document.querySelector('#search').addEventListener('submit', event => { event.preventDefault(); render(); });
+  document.querySelector('#search').addEventListener('reset', () => window.requestAnimationFrame(render));
+  filters.addEventListener('input', render);
+  render();
+</script>
+</html>

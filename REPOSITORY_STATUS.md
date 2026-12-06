@@ -1,6 +1,6 @@
 # Repository status
 
-The repository contains the first GCA procurement OKF+ sample as at 3 December 2026. The independent Markdown core is OKF 0.3. The semantic output uses YAML-LD with shared Explorer assertion fields. The source snapshot is authorised for public GitHub access as an independent research sample. Pull requests run the source and graph checks. Public distribution of the generated package has a separate acceptance record.
+The 0.2.0 release expands the five-framework 0.1.0 preview with the dated GCA framework inventory, facets and procurement personas. The Markdown core uses OKF 0.3 and the semantic output uses YAML-LD with shared Explorer assertion fields. The owner authorised the 0.2.0 merge and public release on 6 December 2026. Check the [Pages publication identity](https://chris-page-gov.github.io/gca-frameworks/preview.json) for the exact deployed revision.
 
 - [Coverage and acquisition evidence](research/coverage.md)
 - [Domain warm-up and vocabulary](research/ontology.md)

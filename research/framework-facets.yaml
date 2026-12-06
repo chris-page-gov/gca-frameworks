@@ -1,0 +1,90 @@
+schema: gca-framework-facet-profile.v1
+language: en-GB
+dimensions:
+  lifecycle: Catalogue lifecycle
+  instrument: Agreement type
+  regime: Procurement regime
+  pillar: GCA pillar
+  category: GCA category
+  admission_model: Supplier admission model
+  evidence: Evidence coverage
+values:
+  lifecycle:
+    live: Listed as live
+    expired: Listed as expired
+    future-pipeline: Future pipeline
+    planned-procurement: Planned procurement
+    procurement-underway: Procurement in progress
+    recently-awarded: Recently awarded
+    workbook-only: Workbook planning entry
+    historical: Historical listing
+    partner-live: Listed as live by a delivery partner
+    partner-upcoming: Listed as upcoming by a delivery partner
+    reported-expired: Expiry reported in a GCA change notice
+  instrument:
+    open-framework: Open framework
+    closed-framework: Closed framework
+    pcr2015-framework: Framework under PCR 2015
+    pcr2006-framework: Framework under PCR 2006
+    framework-planned-type-unstated: Planned framework, subtype unstated
+    framework-subtype-unstated: Framework, subtype unstated
+    historical-framework: Historical framework, subtype unstated
+    dynamic-purchasing-system: Dynamic purchasing system
+    dynamic-market: Dynamic market
+    instrument-unclassified: Type to be confirmed
+  regime:
+    procurement-act-2023: Procurement Act 2023
+    public-contracts-regulations-2015: Public Contracts Regulations 2015
+    public-contracts-regulations-2006: Public Contracts Regulations 2006
+    regime-unstated: Regime unstated
+  admission_model:
+    successive-frameworks: Successive frameworks under an open scheme
+    fixed-framework-membership: Fixed framework membership
+    ongoing-qualification: Ongoing qualification under a dynamic instrument
+    admission-unstated: Admission model unstated
+  evidence:
+    gca-search: GCA search response
+    gca-agreement-page: GCA sitemap points to an agreement page
+    gca-pipeline: GCA commercial pipeline workbook
+    legacy-ccs: Legacy Crown Commercial Service listing
+    corroborated-historical-type: Historical instrument corroborated by an official source
+    gca-monthly-changes: GCA monthly agreement changes
+    delivery-partner: Public framework record from a GCA delivery partner
+    reviewed-documents: Agreement documents indexed in the worked sample
+status_labels:
+  Live: live
+  Expired: expired
+  Expired - Data Still Received: expired
+  Expired - Data No Longer Received: expired
+  Future (Pipeline): future-pipeline
+  Planned (Pipeline): planned-procurement
+  Underway (Pipeline): procurement-underway
+  Awarded (Pipeline): recently-awarded
+type_labels:
+  Open Framework: open-framework
+  Closed Framework: closed-framework
+  PCR15 Framework: pcr2015-framework
+  PCR06 Framework: pcr2006-framework
+  Dynamic Purchasing System: dynamic-purchasing-system
+  Dynamic Market: dynamic-market
+  TBC: instrument-unclassified
+workbook_type_labels:
+  Framework: framework-planned-type-unstated
+  Open Framework: open-framework
+  Dynamic Market: dynamic-market
+regime_labels:
+  PA2023: procurement-act-2023
+  PCR2015: public-contracts-regulations-2015
+  PCR2006: public-contracts-regulations-2006
+admission_models:
+  open-framework: successive-frameworks
+  closed-framework: fixed-framework-membership
+  pcr2015-framework: fixed-framework-membership
+  pcr2006-framework: fixed-framework-membership
+  dynamic-market: ongoing-qualification
+  dynamic-purchasing-system: ongoing-qualification
+publisher_aliases:
+  pillar:
+    General Common: General Common Goods and Services
+  category:
+    Professional And Business Services: Professional and Business Services

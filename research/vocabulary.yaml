@@ -1,4 +1,4 @@
-version: "1"
+version: "2"
 language: en-GB
 namespace: "urn:okf:gca-procurement:"
 sources:
@@ -10,11 +10,15 @@ sources:
   act-market: https://www.legislation.gov.uk/ukpga/2023/54/section/35
   regulations: https://www.legislation.gov.uk/uksi/2024/692/contents
   pcr: https://www.legislation.gov.uk/uksi/2015/102/contents
+  pcr-framework: https://www.legislation.gov.uk/uksi/2015/102/regulation/33
+  pcr2006: https://www.legislation.gov.uk/uksi/2006/5/contents
+  pcr2006-framework: https://www.legislation.gov.uk/uksi/2006/5/regulation/19
   transitional: https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-transitional-and-saving-arrangements-html
   pathway: https://www.procurementpathway.civilservice.gov.uk/lifecycle/
   govs008: https://www.gov.uk/government/publications/government-functional-standard-govs-008-commercial-and-commercial-continuous-improvement-assessment-framework
   glossary: https://www.gca.gov.uk/glossary
   agreements: https://www.gca.gov.uk/agreements
+  upcoming: https://www.gca.gov.uk/agreements/upcoming
   framework-guide: https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html
   framework-practice: https://www.gov.uk/government/publications/the-framework-practice-guide/the-framework-practice-guide
   gca-buy: https://www.gca.gov.uk/how-to-buy/frameworks
@@ -56,6 +60,24 @@ terms:
     [Open framework, entity, "A scheme providing for successive frameworks on substantially the same terms under section 49.", act-open-framework]
   closed-framework:
     [Closed framework, entity, "GCA's label for a framework that does not reopen to admit further suppliers during its term.", gca-buy]
+  pcr2015-framework:
+    [Framework under PCR 2015, entity, "A framework agreement under regulation 33. GCA labels these PCR15 Framework and describes their legacy call-off routes separately from Procurement Act frameworks.", pcr-framework]
+  pcr2006-framework:
+    [Framework under PCR 2006, entity, "A historical framework agreement under regulation 19. GCA exposes retained entries under its Expired filter.", pcr2006-framework]
+  framework-planned-type-unstated:
+    [Planned framework with subtype unstated, entity, "A pipeline row labelled Framework where the source available to this bundle does not identify the eventual subtype. A planning classification can change.", upcoming]
+  listed-live:
+    [Listed as live, catalogue-status, "Present in the publisher's Live search results at observation. Buyer go-live, permitted lots and current access require separate evidence.", agreements]
+  listed-expired:
+    [Listed as expired, catalogue-status, "Present in the publisher's Expired search results at observation. Preserve the native status and distinguish agreement expiry from an existing call-off's term.", agreements]
+  future-pipeline:
+    [Future pipeline, catalogue-status, "An upcoming agreement GCA places in its future pipeline. The dates and route may be provisional.", upcoming]
+  planned-procurement:
+    [Planned procurement, catalogue-status, "An upcoming agreement GCA places in its planned procurement group.", upcoming]
+  procurement-underway:
+    [Procurement in progress, catalogue-status, "An upcoming agreement GCA reports as underway. This is an agreement-level catalogue observation.", upcoming]
+  recently-awarded:
+    [Recently awarded, catalogue-status, "An upcoming agreement GCA reports as recently awarded. An award observation alone does not establish buyer access.", upcoming]
   lot:
     [Lot, entity, "A part of a procurement or framework with a defined scope. Use the lot identifier within its agreement or procedure.", act]
   call-off-contract:
@@ -90,5 +112,7 @@ terms:
     [Procurement Act 2023, regime, "The legal regime governing covered procurement where applicable. Confirm commencement, transition and jurisdiction for the particular case.", act]
   public-contracts-regulations-2015:
     [Public Contracts Regulations 2015, regime, "An earlier set of public procurement regulations that may continue to govern a framework and its call-offs under transitional provisions.", transitional]
+  public-contracts-regulations-2006:
+    [Public Contracts Regulations 2006, regime, "An earlier procurement regime retained in GCA's archive labels for some historical frameworks.", pcr2006]
   cpv:
     [Common Procurement Vocabulary, classification, "A scheme for classifying the subject matter of a procurement. Retain the notice's CPV codes where evidenced.", cpv]

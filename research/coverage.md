@@ -2,11 +2,28 @@
 
 | Collection | Declared denominator | Included in this snapshot |
 | --- | --- | --- |
-| GCA current agreement search | 94 entries across five default, unfiltered, numbered catalogue pages | Start and end dates and regulation labels for all 94. Typed framework records for the first five ranked catalogue entries. |
+| GCA agreement search | 94 live, 160 expired and 26 upcoming entries across 15 numbered search responses | All 280 source identities. The 149 agreement detail routes in the GCA sitemap were all matched. |
+| GCA commercial pipeline workbook | 84 data rows in the 30 November 2026 issue | 32 RM references and 52 planning entries whose reference is to be confirmed. Twenty-five RM references also appear in the search. |
+| Crown Commercial Service agreement summary | 78 rows in the 4 June 2018 GOV.UK attachment | All rows. Twenty-eight are outside the GCA search and pipeline union. Twenty-three older instruments were independently corroborated as frameworks. |
+| GCA monthly agreement changes | 40 posts discovered from 37 accessible archive index pages | 239 explicit award, extension and expiry observations covering 152 references. Six references were absent from the search and workbooks. |
+| NHS Workforce Alliance | Ten references in its public framework portfolio | All ten matched by reference. Three required additional records. The portfolio includes a dynamic purchasing system already classified by GCA. |
 | Cabinet Office Procurement Act 2023 technical guidance | 49 documents across Plan, Define, Procure and Manage | 49 OKF records, 98 official format links and the topic headings from the 49 HTML versions. |
 | Government Commercial Function Procurement Pathway | 17 activity pages listed by the sitemap | 17 activity records and 483 distinct catalogue entries across 1,931 document links from those pages. |
 | GCA public process and background | The relevant sitemap sections and a topic selection from 197 discoverable archive and sitemap article URLs | 41 process and background entries and 50 procurement guide entries. Where a page could not be opened, its publisher index or sitemap locates the source. |
-| Agreement documents and notices | Document accordions exposed by the five sampled agreement pages, with separately evidenced notices | 229 document links and two Find a Tender notices matched to their published RM numbers. |
+| Agreement documents and notices | Document accordions on the five worked agreements, with separately evidenced notices | 229 document links and two Find a Tender notices matched to their RM numbers. Other agreements retain available catalogue metadata and lot titles. |
+
+## Reconciled framework inventory
+
+The catalogue contains 375 records. Of these, 325 are frameworks or proposed frameworks, 45 are dynamic purchasing systems or dynamic markets, and five are legacy or change-report records whose type remains unclassified. The framework records comprise 73 shown as live by GCA or a joint delivery partner, 153 expired or reported expired, 23 older frameworks with no current catalogue status and 76 planned or upcoming records. Some plans have a provisional title or reference.
+
+Agreement references are matched case-insensitively, retaining their source form. Dots, Roman suffixes and published lot-like references remain distinct. Fifty-two pipeline rows share the literal placeholder `TBC`. Each receives a separate local plan route keyed by financial year and title. Three such titles also match earlier agreements whose replacement or reopening is described separately in the workbook.
+
+Public sources establish the denominator of each observed collection. The GCA Expired filter and the withdrawn CCS snapshot each retain a historical selection. A lifetime GCA and CCS inventory remains unproven. The 2018 source describes a rolling list then available, and older editions had expired records removed. The earlier archive traversal stopped at HTTP 403 on page 38. The change-report pass reads actual award, extension and expiry sections with explicit RM references at the start of an entry. It excludes prospective dates and has no full notice-history claim.
+
+- [GCA agreement search](https://www.gca.gov.uk/agreements) and [upcoming agreements with the pipeline workbook](https://www.gca.gov.uk/agreements/upcoming)
+- [GOV.UK CCS historical listing](https://www.gov.uk/government/publications/crown-commercial-service-agreements) and [GCA archive index](https://www.gca.gov.uk/news)
+- [NHS Workforce Alliance portfolio](https://www.workforcealliance.nhs.uk/frameworks/)
+- [Frozen search, pipeline and CCS evidence](framework-catalogue-2026-12-03.json), [monthly change observations](agreement-changes-2026-12-03.json) and [reviewed historical and supplementary evidence](legacy-framework-evidence.yaml)
 
 ## Sample selection
 
@@ -32,4 +49,4 @@ Use the two accessible Find a Tender PDF editions as notice evidence. Later noti
 
 ## Rebuild and update boundary
 
-The source inventory freezes this observation. `scripts/materialise_source.py` recreates or checks the inventory-derived Markdown. `scripts/build_bundle.py` builds the Reader projection, graph and package from Markdown and applies the independent core check. Replay uses only local inputs. A later recapture should produce a newly dated inventory with records for sources that changed or could not be retrieved.
+The dated evidence freezes each observation. `scripts/materialise_source.py` recreates or checks the inventory-derived Markdown. `scripts/build_bundle.py` builds the Reader projection, catalogue facets, graph and package from Markdown and applies the independent core check. Replay uses only local inputs. A later recapture should produce newly dated evidence with records for sources that changed or could not be retrieved.

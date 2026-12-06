@@ -16,7 +16,7 @@ from urllib.parse import quote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from jsonschema import Draft202012Validator, FormatChecker
-from rdflib import Dataset, RDF, URIRef
+from rdflib import Dataset, Literal, RDF, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "source"
@@ -25,6 +25,7 @@ OUTPUT = ROOT / "generated"
 EXPLORER_REVISION = "fa0c887ab29d43770c3cc9e329bdf63644bab0eb"
 NAMESPACE = "urn:okf:gca-procurement:"
 PROFILE = NAMESPACE + "profile:v1"
+VERSION = "0.2.0"
 PROVENANCE = "http://www.w3.org/ns/prov#"
 OKF_NS = "https://chris-page-gov.github.io/okf-explorer/ns#"
 SNAPSHOT_DATE = "2026-12-03"
@@ -62,6 +63,9 @@ CONTEXT = {
     "route": "gca:markdownPath",
     "nativeIdentifier": "dc:identifier",
     "regimeLabel": "gca:regimeLabel",
+    "facetDimension": "gca:facetDimension",
+    "facetCode": "gca:facetCode",
+    "catalogueFacet": "gca:catalogueFacet",
     "ocid": "gca:procurementIdentifier",
     "noticeCode": "gca:noticeCode",
     "published": {"@id": "dc:issued", "@type": "xsd:date"},
@@ -97,7 +101,41 @@ def reference_iri(resource, origin, nodes):
     return record_id(target)
 
 
-def make_graph(nodes, observed_at, shared_context, semantic_assertion):
+def catalogue_facets(nodes, dimensions, observed_at):
+    records = []
+    values = {key: {} for key in dimensions}
+    for route, node in nodes.items():
+        frontmatter = node["frontmatter"]
+        source_facets = frontmatter.get("x-gca-facets")
+        if source_facets is None:
+            continue
+        if source_facets.keys() != dimensions.keys():
+            raise ValueError(f"Catalogue facet dimensions differ on {route}")
+        memberships = {}
+        for dimension, field in source_facets.items():
+            terms = field if isinstance(field, list) else [field]
+            codes = []
+            for term in terms:
+                key, label = term["id"], term["label"]
+                if values[dimension].setdefault(key, label) != label:
+                    raise ValueError(f"Conflicting {dimension} label for {key}")
+                codes.append(key)
+            if not codes or len(codes) != len(set(codes)):
+                raise ValueError(f"Empty or repeated {dimension} facet on {route}")
+            memberships[dimension] = codes
+        data = frontmatter["x-gca-record"]
+        source = frontmatter.get("resource") or frontmatter["sources"][0]["resource"]
+        if not source.startswith("https://"):
+            raise ValueError(f"Catalogue action needs a public source URL on {route}")
+        records.append({"route": route, "title": node["title"], "reference": data.get("agreement_id"),
+                        "framework": node["type"] == "GCA framework", "facets": memberships, "source": source})
+    if not records:
+        return None
+    return {"schema": "gca-framework-facets.v1", "observed_at": observed_at,
+            "dimensions": dimensions, "values": values, "records": records}
+
+
+def make_graph(nodes, observed_at, shared_context, semantic_assertion, facets=None):
     scheme = NAMESPACE + "vocabulary"
     graph = [{"@id": scheme, "@type": "skos:ConceptScheme", "label": "GCA procurement vocabulary"}]
     rows = []
@@ -110,6 +148,13 @@ def make_graph(nodes, observed_at, shared_context, semantic_assertion):
     graph.extend({"@id": iri, "@type": "rdfs:Class", "label": name} for name, iri in types.items())
     graph.extend({"@id": NAMESPACE + kind, "@type": "rdf:Property", "label": labels[0]}
                  for kind, labels in RELATIONS.items())
+    catalogue_terms = {}
+    if facets:
+        catalogue_terms = {record["route"]: record["facets"] for record in facets["records"]}
+        for dimension, values in facets["values"].items():
+            for code, label in values.items():
+                graph.append({"@id": NAMESPACE + f"facet:{dimension}:{code}", "@type": "skos:Concept",
+                              "preferredLabel": label, "facetDimension": dimension, "facetCode": code, "scheme": scheme})
 
     for route, node in nodes.items():
         frontmatter = node["frontmatter"]
@@ -127,9 +172,13 @@ def make_graph(nodes, observed_at, shared_context, semantic_assertion):
             semantic.update(preferredLabel=node["title"], definition=node["description"], scheme=scheme)
         if frontmatter.get("resource"):
             semantic["resource"] = reference_iri(frontmatter["resource"], route, nodes)
-        if node["type"] == "GCA framework":
-            semantic.update(nativeIdentifier=data["agreement_id"], regimeLabel=data["regime_label"])
+        if node["type"] in {"GCA framework", "GCA catalogue agreement"}:
+            semantic.update({target: data[key] for key, target in (("agreement_id", "nativeIdentifier"),
+                              ("regime_label", "regimeLabel")) if key in data})
             semantic.update({field: data[field] for field in DATE_FIELDS if field in data})
+        if route in catalogue_terms:
+            semantic["catalogueFacet"] = [f"{dimension}:{code}" for dimension, codes in catalogue_terms[route].items()
+                                          for code in codes]
         if node["type"] == "Procurement notice":
             semantic.update(nativeIdentifier=data["identifier"], ocid=data["ocid"],
                             noticeCode=data["type"], published=data["published"])
@@ -191,7 +240,7 @@ def make_graph(nodes, observed_at, shared_context, semantic_assertion):
 
 
 
-def assert_graph_parity(normalised, rows, nodes):
+def assert_graph_parity(normalised, rows, nodes, facets):
     dataset = Dataset().parse(data=normalised.decode(), format="nquads")
     rdf_assertions = {s for s, _, _, _ in dataset.quads((None, RDF.type, RDF.Statement, None))}
     if len(rdf_assertions) != len(rows):
@@ -214,6 +263,17 @@ def assert_graph_parity(normalised, rows, nodes):
     for route in nodes:
         if not any(dataset.quads((URIRef(record_id(route)), URIRef(CONTEXT["rdfs"] + "label"), None, None))):
             raise ValueError(f"No human-readable label in the semantic graph for {route}")
+    if facets:
+        expected_memberships = {
+            (URIRef(record_id(record["route"])), Literal(f"{dimension}:{code}"))
+            for record in facets["records"]
+            for dimension, codes in record["facets"].items()
+            for code in codes
+        }
+        actual_memberships = {(subject, value) for subject, _, value, _ in dataset.quads(
+            (None, URIRef(NAMESPACE + "catalogueFacet"), None, None))}
+        if actual_memberships != expected_memberships:
+            raise ValueError("RDF catalogue facet memberships differ from the Reader")
 
 
 def package(files):
@@ -299,7 +359,8 @@ def desired_files(source, inspector, semantic_tool, semantic_assertion, shared_c
     nodes = core["nodes"]
     snapshot_data = core["meta"]["frontmatter"]
     observed_at = snapshot_data.get("x-gca-snapshot-observed-at", SNAPSHOT_DATE + "T00:00:00Z")
-    doc, rows, assertions = make_graph(nodes, observed_at, shared_context, semantic_assertion)
+    facets = catalogue_facets(nodes, snapshot_data.get("x-gca-facet-dimensions", {}), observed_at)
+    doc, rows, assertions = make_graph(nodes, observed_at, shared_context, semantic_assertion, facets)
     validator = Draft202012Validator(json.loads(ASSERTION_SCHEMA.read_text()), format_checker=FormatChecker())
     for assertion in assertions:
         error = next(validator.iter_errors(assertion), None)
@@ -312,17 +373,25 @@ def desired_files(source, inspector, semantic_tool, semantic_assertion, shared_c
     normalised = semantic_tool.normalize_json_ld(json.loads(round_trip.json_ld))
     if round_trip.normalized_graph_sha256 != digest(normalised):
         raise ValueError("YAML-LD and JSON-LD RDF digests differ")
-    assert_graph_parity(normalised, rows, nodes)
+    assert_graph_parity(normalised, rows, nodes, facets)
 
     markdown = {path.relative_to(source).as_posix(): path.read_bytes() for path in source.rglob("*.md")}
     snapshot = digest(json_bytes({path:digest(data) for path,data in sorted(markdown.items())}))
     semantic_pairs = {(row["source"], row["target"]) for row in rows}
-    reader = {**core, "bundle_id": "gca-procurement", "version": "0.1.0", "snapshot": snapshot,
+    reader = {**core, "bundle_id": "gca-procurement", "version": VERSION, "snapshot": snapshot,
               "edges": rows + [r for r in core["edges"] if (r["source"], r["target"]) not in semantic_pairs]}
-    files = {"okf-bundle.json": json_bytes(reader), "okf-bundle.yamlld": yaml_ld.encode(),
+    reader_json = (json.dumps(reader, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
+    if len(reader_json) > 16 * 1024 * 1024:
+        raise ValueError("Reader descriptor exceeds Explorer's 16 MiB import limit")
+    files = {"okf-bundle.json": reader_json, "okf-bundle.yamlld": yaml_ld.encode(),
              "okf-bundle.jsonld": round_trip.json_ld.encode(), "okf-bundle.nq": normalised,
              "core-source-check.json": json_bytes(receipt),
              "okf-relationships.json": json_bytes(rows)}
+    if facets:
+        files["framework-facets.json"] = json_bytes(facets)
+        template = (ROOT / "scripts/framework_catalogue_page.html").read_text()
+        payload = json.dumps(facets, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        files["framework-catalogue.html"] = template.replace("__CATALOGUE_DATA__", payload).encode()
     files.update(walkthrough_files(nodes))
     files["LICENSE_DECISIONS.md"] = (ROOT / "LICENSE_DECISIONS.md").read_bytes()
     if "walkthrough.md" in markdown:

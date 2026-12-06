@@ -1,0 +1,146 @@
+observed_on: "2026-12-03"
+agreements:
+  RM1034:
+    publisher: London Borough of Haringey
+    url: https://www.minutes.haringey.gov.uk/ieDecisionDetails.aspx?Id=1823
+    note: The award decision names the Wider Public Sector Travel Management Services Framework and gives RM1034.
+  RM1056:
+    publisher: Public Contracts Scotland
+    url: https://www.publiccontractsscotland.gov.uk/Contracts/Contracts_View.aspx?id=457589
+    note: The award identifies the pan-government collaborative GCA predecessor framework RM1056.
+  RM1062:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM1062%20Schedule%20of%20services%20framework%20agreement%20schedule%202%20v1.pdf
+    note: Schedule 2 names the vehicle hire services framework agreement RM1062.
+  RM1070:
+    publisher: Contracts Finder
+    url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ec2e5407-86c3-4c31-a4f8-e2b124ce6bf6
+    note: The published contract attachment names the vehicle purchase framework agreement RM1070.
+  RM1075:
+    publisher: Foreign and Commonwealth Office
+    url: https://assets.publishing.service.gov.uk/media/5b7ec9aeed915d14f1077ad1/FOI_0082-18_Letter.pdf
+    note: The disclosure identifies the electricity supply framework as RM1075.
+  RM1076:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM1075-Utilities-fuels-brochure-v1.pdf
+    note: The CCS utilities brochure identifies RM1076 as its single-supplier natural gas framework.
+  RM1095:
+    publisher: eTendersNI
+    url: https://etendersni.gov.uk/cpms/contractsearch/viewPublicContractInfo.do?groupId=52&id=2962
+    note: The public contract record identifies the ePurchasing Card Solution framework RM1095.
+  RM1557IX:
+    publisher: Crown Commercial Service
+    url: https://www.gov.uk/government/publications/g-cloud-9-framework-agreement/g-cloud-9-framework-agreement--2
+    note: The published agreement explicitly identifies G-Cloud 9 as a framework.
+  RM3704:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM3704-Framework-tc-V2.0.pdf
+    note: The published Employee Benefits terms identify framework agreement RM3704.
+  RM3708:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM3708-Framework-schedule-2-part-A-Specification-v1.pdf
+    note: Schedule 2 identifies the Media Monitoring and Evaluation framework agreement RM3708.
+  RM3719:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/Corporate%20Finance%20Services%20Framework%20Agreement.pdf
+    note: The published Corporate Finance Services framework agreement gives reference RM3719.
+  RM3727:
+    publisher: Crown Commercial Service
+    url: https://www.gov.uk/government/publications/crown-commercial-service-update-december-2017/crown-commercial-service-customer-update-december-2017
+    note: The customer update lists the Media Audit Service agreement RM3727 under framework extensions.
+  RM3747:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM3747_Framework_tc_v11.pdf
+    note: The Building Materials and Associated Services terms identify framework agreement RM3747.
+  RM3763:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM3763_Framework_tc_v11.pdf
+    note: The Personal Protective Equipment terms identify framework agreement RM3763.
+  RM3764II:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM3764ii-Customer-Guidance-4-10-2019-v2.pdf
+    note: CCS uses framework in its customer guidance. The admission model and subtype are left unstated.
+  RM3772:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/4506-16-Linen-and-laundry-Guidance-Notes-RM3772-2-1.pdf
+    note: CCS buyer guidance identifies the specialist laundry framework agreement RM3772.
+  RM3790:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM3790-Framework-specification-v2-1.pdf
+    note: The agreement specification identifies the water and wastewater framework RM3790.
+  RM3791:
+    publisher: Crown Commercial Service
+    url: https://www.gov.uk/government/publications/crown-commercial-service-update-august-2017/crown-commercial-service-update-august-2017
+    note: The publisher names electricity supply framework RM3791 and describes its launch.
+  RM3792:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/Attachment%209%20-%20Framework%20Schedule%202%20Part%20A%20Services%20Version%201.0.pdf
+    note: The services schedule names RM3792 as the Demand Side Response framework procurement.
+  RM3801:
+    publisher: Crown Commercial Service
+    url: https://www.gca.gov.uk/news/changes-to-our-frameworks-in-may
+    note: The publisher names the National Fuels framework RM3801 and identifies RM6177 as its replacement.
+  RM6001:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM6001%20Customer%20guidance.pdf
+    note: The buyer guidance identifies Supplier Early Payment Solutions as framework agreement RM6001.
+  RM6004:
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/RM6004-Framework-Agreement-Terms.pdf
+    note: The published terms identify the Behavioural Insights framework agreement RM6004.
+  RM960:
+    publisher: HM Treasury
+    url: https://assets.publishing.service.gov.uk/media/5a82d8e6ed915d74e3403de3/FOI2017_10777_Contingent_labour_contracts_for_disclosure_log.pdf
+    note: The disclosure names the Contingent Labour One framework and gives RM960.
+supplementary_agreements:
+  RM6011:
+    title: Supply of Energy and Ancillary Services
+    instrument: historical-framework
+    publisher: Crown Commercial Service
+    url: https://assets.crowncommercial.gov.uk/wp-content/uploads/6209-19-Energy-RM6011-A5-v2a.pdf
+    note: The CCS guide identifies RM6011 and explains its framework agreement and customer contracts.
+  RM6071:
+    title: Print Marketplace
+    instrument: historical-framework
+    publisher: Sell2Wales
+    url: https://www.sell2wales.gov.wales/search/show/search_view.aspx?ID=JUL338068
+    note: The published award notice identifies the CCS framework and its partnership with YPO.
+  RM6120:
+    title: Leasing and Loan Finance DPS
+    instrument: dynamic-purchasing-system
+    publisher: Find a Tender
+    url: https://www.find-tender.service.gov.uk/Notice/006902-2023/PDF
+    note: The CCS notice refers to RM6120 as a dynamic purchasing system supporting its separate asset finance framework.
+  RM6146:
+    title: Leasing Advisory Services
+    instrument: historical-framework
+    publisher: Find a Tender
+    url: https://www.find-tender.service.gov.uk/Notice/006902-2023/PDF
+    note: The CCS replacement procurement notice calls RM6146 the existing Leasing Advisory Services framework.
+  RM6386:
+    title: Occupational Health, Employee Assistance Programmes and Eye Care Services
+    instrument: framework-subtype-unstated
+    lifecycle: partner-live
+    publisher: NHS Workforce Alliance
+    url: https://www.workforcealliance.nhs.uk/frameworks/occupational-health-employee-assistance-programmes-and-eye-care-services/
+    partner_start: "2025-04-14"
+    partner_end: "2027-04-13"
+    note: The Alliance lists this GCA co-delivered agreement as a live framework and publishes four lots.
+  RM6387:
+    title: Workforce Technology Systems
+    instrument: open-framework
+    lifecycle: partner-live
+    regime: procurement-act-2023
+    publisher: NHS Workforce Alliance
+    url: https://www.workforcealliance.nhs.uk/frameworks/nhs-workforce-alliance-workforce-technology-systems-framework/
+    partner_start: "2025-11-03"
+    partner_end: "2033-11-03"
+    note: The Alliance lists a live open framework delivered with GCA, annual supplier admission and regulation PA23.
+  RM6395:
+    title: Insourced Services to support the Provision of Healthcare Services
+    instrument: framework-planned-type-unstated
+    lifecycle: partner-upcoming
+    publisher: NHS Workforce Alliance
+    url: https://www.workforcealliance.nhs.uk/frameworks/insourced-services-to-support-the-provision-of-healthcare-services/
+    portfolio: https://www.workforcealliance.nhs.uk/frameworks/
+    note: The Alliance portfolio lists the replacement for RM6276 as upcoming. A separate iteration description identifies the proposed framework.

@@ -1,0 +1,2018 @@
+{
+  "schema": "gca-monthly-agreement-observations.v1",
+  "archive_indexes": [
+    {
+      "url": "https://www.gca.gov.uk/news",
+      "final_url": "https://www.gca.gov.uk/news",
+      "http_status": 200,
+      "bytes": 121193,
+      "sha256": "ef205da51c2f7622a0aecd952323ce9c82b9c2042f07fdf26cd94a514f75245b",
+      "observed_at": "2026-12-03T15:08:35Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/2",
+      "final_url": "https://www.gca.gov.uk/news/2",
+      "http_status": 200,
+      "bytes": 121427,
+      "sha256": "c511a662b2f4f75f6110fca74f4d6f4a37a62aeac0c2b0e09495fceeb20787be",
+      "observed_at": "2026-12-03T15:08:35Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/3",
+      "final_url": "https://www.gca.gov.uk/news/3",
+      "http_status": 200,
+      "bytes": 121625,
+      "sha256": "e0830c623427d9a1af89dae1c852ea4e2e5b2acb3ea572d84aff469e8b438b89",
+      "observed_at": "2026-12-03T15:08:35Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/4",
+      "final_url": "https://www.gca.gov.uk/news/4",
+      "http_status": 200,
+      "bytes": 121280,
+      "sha256": "6f6bdfb7bcd2630f6bf7184f59bd367138e34d7dfced3b4a5aa6013f0610ffc0",
+      "observed_at": "2026-12-03T15:08:36Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/5",
+      "final_url": "https://www.gca.gov.uk/news/5",
+      "http_status": 200,
+      "bytes": 121648,
+      "sha256": "29806c94ce141233861346896f4c190ad0b8524026378cb1f1532806a648adc3",
+      "observed_at": "2026-12-03T15:08:36Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/6",
+      "final_url": "https://www.gca.gov.uk/news/6",
+      "http_status": 200,
+      "bytes": 121702,
+      "sha256": "799d7ea20d58e58b8a05a8b2060d6ca516769c82f8e2168310acfd5e156f1dd5",
+      "observed_at": "2026-12-03T15:08:36Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/7",
+      "final_url": "https://www.gca.gov.uk/news/7",
+      "http_status": 200,
+      "bytes": 121902,
+      "sha256": "5ed7765d02bce6bd8a67e6454d5d00c551437dc25df64635e30c6734bfbd472d",
+      "observed_at": "2026-12-03T15:08:37Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/8",
+      "final_url": "https://www.gca.gov.uk/news/8",
+      "http_status": 200,
+      "bytes": 121685,
+      "sha256": "5e2897a36f41e8dfde78c95fcd16d6bc5c258cfea556338382db157fd473422d",
+      "observed_at": "2026-12-03T15:08:38Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/9",
+      "final_url": "https://www.gca.gov.uk/news/9",
+      "http_status": 200,
+      "bytes": 121878,
+      "sha256": "8562a10c3d99b920075a8fc5b62886928cf2459d665064f8137a1c1526eb88f8",
+      "observed_at": "2026-12-03T15:08:38Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/10",
+      "final_url": "https://www.gca.gov.uk/news/10",
+      "http_status": 200,
+      "bytes": 121878,
+      "sha256": "bcd5403c4a771efe213f319d6997022eba5e15252284d1e8b3ea406473ff4498",
+      "observed_at": "2026-12-03T15:08:38Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/11",
+      "final_url": "https://www.gca.gov.uk/news/11",
+      "http_status": 200,
+      "bytes": 121796,
+      "sha256": "15cc39b0ce99f3cf6a4b1914686b08fd26756897e7caa1ecb3122b7f62af789f",
+      "observed_at": "2026-12-03T15:08:38Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/12",
+      "final_url": "https://www.gca.gov.uk/news/12",
+      "http_status": 200,
+      "bytes": 121878,
+      "sha256": "904b2ac1447d3ca8af54c5057bc29af7cadd0ff1c376c10823df86c0fe8782b7",
+      "observed_at": "2026-12-03T15:08:39Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/13",
+      "final_url": "https://www.gca.gov.uk/news/13",
+      "http_status": 200,
+      "bytes": 121787,
+      "sha256": "8aca71d6897af340ce1c6feaf04ddaa8f57578251b01d091f04899753093f197",
+      "observed_at": "2026-12-03T15:08:40Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/14",
+      "final_url": "https://www.gca.gov.uk/news/14",
+      "http_status": 200,
+      "bytes": 121723,
+      "sha256": "c5b2bfc66ff135795b8e2bb6e968a0ed801027d855bc93b59d4b99e082401ac4",
+      "observed_at": "2026-12-03T15:08:40Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/15",
+      "final_url": "https://www.gca.gov.uk/news/15",
+      "http_status": 200,
+      "bytes": 121790,
+      "sha256": "0a30459e864f3b2ff2a4a1e57439a3fc0124ba345347e90c70de69b5921438a3",
+      "observed_at": "2026-12-03T15:08:40Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/16",
+      "final_url": "https://www.gca.gov.uk/news/16",
+      "http_status": 200,
+      "bytes": 121793,
+      "sha256": "0c5569fb2aa381c19c6a1b70a4cb159acfb1f78e840a46f745bb5122fbcb7e89",
+      "observed_at": "2026-12-03T15:08:41Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/17",
+      "final_url": "https://www.gca.gov.uk/news/17",
+      "http_status": 200,
+      "bytes": 121820,
+      "sha256": "6be9b5acf88ce7e3ee188b174191afa3b52bddcc4d9e28b51e7516057c30da33",
+      "observed_at": "2026-12-03T15:08:41Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/18",
+      "final_url": "https://www.gca.gov.uk/news/18",
+      "http_status": 200,
+      "bytes": 122050,
+      "sha256": "bf1242cd7de2cf99bb8b315c8ba59fea213c746e1d5b35abce7630172bfbd6d2",
+      "observed_at": "2026-12-03T15:08:41Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/19",
+      "final_url": "https://www.gca.gov.uk/news/19",
+      "http_status": 200,
+      "bytes": 121611,
+      "sha256": "d2bd83420dc469a7983245a6d5b117cbef1c300c80976a98eef04add60508a3c",
+      "observed_at": "2026-12-03T15:08:42Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/20",
+      "final_url": "https://www.gca.gov.uk/news/20",
+      "http_status": 200,
+      "bytes": 121618,
+      "sha256": "2e7c86747beca27e20eac9385a45de9951f157cc48dc07fe7eef96e79248cefe",
+      "observed_at": "2026-12-03T15:08:42Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/21",
+      "final_url": "https://www.gca.gov.uk/news/21",
+      "http_status": 200,
+      "bytes": 121936,
+      "sha256": "61aa099757e04d6f37e1d4eece4dc2336178b12e84eb6b67ed61f4a0babd0d9a",
+      "observed_at": "2026-12-03T15:08:42Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/22",
+      "final_url": "https://www.gca.gov.uk/news/22",
+      "http_status": 200,
+      "bytes": 121654,
+      "sha256": "c11c04b6917b3fcafe3012e1d99e89dc09e064a40944d41e51693888658f6869",
+      "observed_at": "2026-12-03T15:08:43Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/23",
+      "final_url": "https://www.gca.gov.uk/news/23",
+      "http_status": 200,
+      "bytes": 121706,
+      "sha256": "3ce2f5368358328dbe3cef2cb71b46407e32e78e9621efc8882774d589bfbf5c",
+      "observed_at": "2026-12-03T15:08:43Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/24",
+      "final_url": "https://www.gca.gov.uk/news/24",
+      "http_status": 200,
+      "bytes": 121807,
+      "sha256": "d9855d920574f3819ae65afd50241a799a40e45fa241046471c9c0ae6bdd41de",
+      "observed_at": "2026-12-03T15:08:44Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/25",
+      "final_url": "https://www.gca.gov.uk/news/25",
+      "http_status": 200,
+      "bytes": 122085,
+      "sha256": "d5f3e82700f7adb4ef5386ab8482b70b89efc5d20e4aee08f5f3408f78c022a4",
+      "observed_at": "2026-12-03T15:08:44Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/26",
+      "final_url": "https://www.gca.gov.uk/news/26",
+      "http_status": 200,
+      "bytes": 121720,
+      "sha256": "f367d07b2d504513f1a6b1c3ec970dc6e266533499e876b07b3ebf27bd33f93d",
+      "observed_at": "2026-12-03T15:08:45Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/27",
+      "final_url": "https://www.gca.gov.uk/news/27",
+      "http_status": 200,
+      "bytes": 121407,
+      "sha256": "d5545267acb9ee9eb0219019ee74bb4aefbbab1fcf8921a65501aa4d1404a5b1",
+      "observed_at": "2026-12-03T15:08:45Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/28",
+      "final_url": "https://www.gca.gov.uk/news/28",
+      "http_status": 200,
+      "bytes": 121879,
+      "sha256": "185a801d91748fa9171d7654e428909e012bb8ca4045669adf5b64a7239fb35c",
+      "observed_at": "2026-12-03T15:08:46Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/29",
+      "final_url": "https://www.gca.gov.uk/news/29",
+      "http_status": 200,
+      "bytes": 121943,
+      "sha256": "4532f204fb61e5e1341d3bc4d90de8df79baeba0ef826163c28d0e8b8718a599",
+      "observed_at": "2026-12-03T15:08:46Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/30",
+      "final_url": "https://www.gca.gov.uk/news/30",
+      "http_status": 200,
+      "bytes": 121757,
+      "sha256": "ee06eee230c02b3a8982d91afe0ee59a6f9335bc929faa683f871984b397110e",
+      "observed_at": "2026-12-03T15:08:46Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/31",
+      "final_url": "https://www.gca.gov.uk/news/31",
+      "http_status": 200,
+      "bytes": 122166,
+      "sha256": "c22173c6d7c84a95576cb730937d03b45af389094d9b3181a1bc0d7e4c99ae2f",
+      "observed_at": "2026-12-03T15:08:47Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/32",
+      "final_url": "https://www.gca.gov.uk/news/32",
+      "http_status": 200,
+      "bytes": 121834,
+      "sha256": "5cdf82f157c9f7d5981b9af3d3d67d2ef2653057089047e7f40edc934aa865e1",
+      "observed_at": "2026-12-03T15:08:47Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/33",
+      "final_url": "https://www.gca.gov.uk/news/33",
+      "http_status": 200,
+      "bytes": 122113,
+      "sha256": "6ac75bd58c2d3039600ee3b125dc16e63dcca1fc5f87a40d956033086225ac3f",
+      "observed_at": "2026-12-03T15:08:47Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/34",
+      "final_url": "https://www.gca.gov.uk/news/34",
+      "http_status": 200,
+      "bytes": 121939,
+      "sha256": "5278e047044eca8d7a509f38131a5fe2ec37daf1ce1ec336527235f94c631755",
+      "observed_at": "2026-12-03T15:08:48Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/35",
+      "final_url": "https://www.gca.gov.uk/news/35",
+      "http_status": 200,
+      "bytes": 122208,
+      "sha256": "f0ac9e9b4338e2e47b826a7c61d2906f10809936d63017bf13d1bbdda26a07b4",
+      "observed_at": "2026-12-03T15:08:48Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/36",
+      "final_url": "https://www.gca.gov.uk/news/36",
+      "http_status": 200,
+      "bytes": 121731,
+      "sha256": "85767df9382f43222e8d1e509cd3643779b2efeaac673082b7dbf4b67ddf789b",
+      "observed_at": "2026-12-03T15:08:48Z"
+    },
+    {
+      "url": "https://www.gca.gov.uk/news/37",
+      "final_url": "https://www.gca.gov.uk/news/37",
+      "http_status": 200,
+      "bytes": 122051,
+      "sha256": "f71b3c7bde359d2d02ecb6864a789c88dc39be1426df99d8c390752ea5819109",
+      "observed_at": "2026-12-03T15:08:49Z"
+    }
+  ],
+  "articles": [
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-april-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-april-3",
+        "http_status": 200,
+        "bytes": 61622,
+        "sha256": "a33c9a550e2337f6cdc9607aa22bf772ecde128ea2e1fad1e19e8e1b6ed89940",
+        "observed_at": "2026-12-03T15:08:49Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/24",
+      "observations": [
+        {
+          "reference": "RM6299",
+          "title": "Office Solutions",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6161",
+          "title": "Provision of Clinical and Healthcare Staffing",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6059",
+          "title": "Office Supplies",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6143",
+          "title": "Vehicle Telematics Hardware and Software Solutions",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-april-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-april-4",
+        "http_status": 200,
+        "bytes": 61857,
+        "sha256": "4d102d287e055d53ff1544d52091554958270b842d7307dbbc75264afcdc58ae",
+        "observed_at": "2026-12-03T15:08:49Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/14",
+      "observations": [
+        {
+          "reference": "RM6386",
+          "title": "NHS Workforce Alliance Occupational Health, Employee Assistance Programmes and Eye Care Services",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6289",
+          "title": "Provision of Power Purchase Agreement",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6123",
+          "title": "Media Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6333",
+          "title": "International Healthcare Professional Recruitment and Associated Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6279",
+          "title": "Buying Better Food and Drink",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6331",
+          "title": "Healthcare Soft FM",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6241",
+          "title": "Housing Maintenance and Repair",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6264",
+          "title": "Facilities Management and Workplace Services DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6194",
+          "title": "Back Office Software",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-april-5",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-april-5",
+        "http_status": 200,
+        "bytes": 61768,
+        "sha256": "ffba6233111016c3644f8b55ab1b163f21eca13ad0860545317af84ee0761ee1",
+        "observed_at": "2026-12-03T15:08:49Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/5",
+      "observations": [
+        {
+          "reference": "RM6165",
+          "title": "Construction Professional Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6356",
+          "title": "Construction Professional Services 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6376",
+          "title": "Supply Teachers and Education Recruitment",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6257",
+          "title": "Security – Physical, Technical and Support Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-2",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-2",
+        "http_status": 200,
+        "bytes": 63471,
+        "sha256": "1729bda5c2350919669fe3c3d154ce1014a85677d3ff6d50cf4d8003ae482573",
+        "observed_at": "2026-12-03T15:08:50Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/34",
+      "observations": [
+        {
+          "reference": "RM6200",
+          "title": "Artificial Intelligence (AI)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6173",
+          "title": "Automation Marketplace DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6146",
+          "title": "Leasing Advisory Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6099",
+          "title": "Transport Technology and Associated Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6276",
+          "title": "Insourced Services to Support the Provision of Healthcare (including Clinical Insourcing)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM3830",
+          "title": "Facilities Management Marketplace",
+          "event": "expired"
+        },
+        {
+          "reference": "RM3808",
+          "title": "Network Services 2",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6137",
+          "title": "Costs Lawyer Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM3814",
+          "title": "Vehicle Conversions DPS",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6133",
+          "title": "Employee Benefits",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-2025",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-2025",
+        "http_status": 200,
+        "bytes": 61907,
+        "sha256": "7a9fce82b155eb9a73b9fa3e0581a2517afe2d969831616c2c4600b2896abe91",
+        "observed_at": "2026-12-03T15:08:50Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/11",
+      "observations": [
+        {
+          "reference": "RM6232",
+          "title": "Facilities Management and Workplace Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM3764.3",
+          "title": "Cyber Security Services 3",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6313",
+          "title": "Demand Management and Renewables DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6188",
+          "title": "Audit and Assurance Services (A&AS)",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6187",
+          "title": "Management Consultancy Framework Three (MCF3)",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-2026",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-2026",
+        "http_status": 200,
+        "bytes": 62051,
+        "sha256": "32eedb7568851b1eb4570242ea9b331c60518cf3c35e0069eea51b43dbaf8b01",
+        "observed_at": "2026-12-03T15:08:50Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/3",
+      "observations": [
+        {
+          "reference": "RM6394",
+          "title": "Executive & Non-Executive Search 3",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6165",
+          "title": "Construction Professional Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6195",
+          "title": "Big Data and Analytics",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-august-3",
+        "http_status": 200,
+        "bytes": 61924,
+        "sha256": "d1e9195124e36e518b3a40cbc1dd5c9102eef5702b9ad80fe92451eb81b935b8",
+        "observed_at": "2026-12-03T15:08:50Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/22",
+      "observations": [
+        {
+          "reference": "RM6348",
+          "title": "Adult Skills and Learning DPS",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6157",
+          "title": "Building Materials and Equipment",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6261",
+          "title": "Mobile Voice and Data Services",
+          "event": "extended"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-december-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-december-3",
+        "http_status": 200,
+        "bytes": 62678,
+        "sha256": "b70825b06c6fda00c9e8e336440d2dc516ee35124b164a22c2788982d085fa21",
+        "observed_at": "2026-12-03T15:08:50Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/29",
+      "observations": [
+        {
+          "reference": "RM6301",
+          "title": "Open Banking (Data and Digital Payments and Confirmation of Payee Services) DPS",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6325",
+          "title": "Payment Acceptance 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6225",
+          "title": "Audio Visual Technical Consultancy and Commissioning",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6269",
+          "title": "Restructuring and Insolvency Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6229",
+          "title": "Permanent Recruitment 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6290",
+          "title": "Executive and Non-Executive Recruitment Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6120",
+          "title": "Leasing and Loan Finance DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6068",
+          "title": "Technology Products and Associated Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6154",
+          "title": "Linen and Laundry Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM3707",
+          "title": "Front Office Counters Services (FOCS)",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-december-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-december-4",
+        "http_status": 200,
+        "bytes": 62172,
+        "sha256": "b1a8e6012254e5598b1738aa92b574db6e0dbb6876a02d95c64c861b044697d8",
+        "observed_at": "2026-12-03T15:08:50Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/19",
+      "observations": [
+        {
+          "reference": "RM6345",
+          "title": "Digital Capability for Health 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6168",
+          "title": "Estates Management Service",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6171",
+          "title": "Courier and Specialist Movements",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6165",
+          "title": "Construction Professional Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6308",
+          "title": "Furniture and Associated Services 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6217",
+          "title": "Travel and Venue Solutions",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6068",
+          "title": "Technology Products and Associated Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6071",
+          "title": "Print Marketplace",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-december-5",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-december-5",
+        "http_status": 200,
+        "bytes": 63488,
+        "sha256": "190a2d59af374d9e274460b8f912b08b9408b8dd7b61026a737410e7579d8939",
+        "observed_at": "2026-12-03T15:08:51Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/8",
+      "observations": [
+        {
+          "reference": "RM6190",
+          "title": "Technology Services 4",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6226",
+          "title": "Debt Resolution Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6237",
+          "title": "Low Value Purchase System",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6094",
+          "title": "Spark DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6124",
+          "title": "Communications Marketplace",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6193",
+          "title": "Software Design and Implementation Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-february-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-february-3",
+        "http_status": 200,
+        "bytes": 62228,
+        "sha256": "72122e060d80f50a05356a08510d0db753d7afc7c2123c4d29aa32c38a00ef4b",
+        "observed_at": "2026-12-03T15:08:51Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/27",
+      "observations": [
+        {
+          "reference": "RM6237",
+          "title": "Low Value Purchase System",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6020",
+          "title": "Insurance and Related Services 3",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-february-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-february-4",
+        "http_status": 200,
+        "bytes": 61267,
+        "sha256": "6b1406bb60f0439ec3fdb5b6ea7386c55507fe66f240b18f07c3b9c7f966e986",
+        "observed_at": "2026-12-03T15:08:51Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/16",
+      "observations": [
+        {
+          "reference": "RM6285",
+          "title": "Back Office Software 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6170",
+          "title": "Print Management Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6225",
+          "title": "Audio Visual Technical Consultancy and Commissioning",
+          "event": "extended"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-february-5",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-february-5",
+        "http_status": 200,
+        "bytes": 63179,
+        "sha256": "7c2e22a954a541e3cfe560da760500f1009cf479aca915c77b9db0f8fd397096",
+        "observed_at": "2026-12-03T15:08:51Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/7",
+      "observations": [
+        {
+          "reference": "RM6354",
+          "title": "Courier, Distribution, Storage and Specialist Solutions",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6367",
+          "title": "Fuel Cards and Associated Services VI",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6347",
+          "title": "Transport Technology",
+          "event": "extended"
+        },
+        {
+          "reference": "RM1043.8",
+          "title": "Digital Outcomes 6",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6213",
+          "title": "Vehicle Charging Infrastructure Solutions (VCIS)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6269",
+          "title": "Restructuring and Insolvency Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6181",
+          "title": "Outsourced Contact Centre and Business Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6171",
+          "title": "Courier and Specialist Movements",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6282",
+          "title": "Storage, Distribution, Kitting and Associated Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6186",
+          "title": "Fuel Cards and Associated Services VI",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6204",
+          "title": "Rail Legal Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6225",
+          "title": "Audio Visual Technical Consultancy and Commissioning",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-january-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-january-3",
+        "http_status": 200,
+        "bytes": 61989,
+        "sha256": "2e6d2dbbf7c98ede40475bd463c17a26e75c50e077aede979bbece479c452730",
+        "observed_at": "2026-12-03T15:08:51Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/27",
+      "observations": [
+        {
+          "reference": "RM6068",
+          "title": "Technology Products and Associated Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6163",
+          "title": "Workforce Improvement Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM3749",
+          "title": "Public Sector Resourcing",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-january-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-january-4",
+        "http_status": 200,
+        "bytes": 62113,
+        "sha256": "6e417d8a0b4f5953317dc654bb9dd83cae924d60206b1e5bd3d8547d8824559b",
+        "observed_at": "2026-12-03T15:08:51Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/17",
+      "observations": [
+        {
+          "reference": "RM6292",
+          "title": "Cloud Compute 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6278",
+          "title": "Managed Staff Banks",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6170",
+          "title": "Print Management Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6183",
+          "title": "Trade Law Panel",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6181",
+          "title": "Outsourced Contact Centre and Business Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6116",
+          "title": "Network Services 3",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6308",
+          "title": "Furniture and Associated Services 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6167",
+          "title": "PSN Core Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6177",
+          "title": "National Fuels 2",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-january-5",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-january-5",
+        "http_status": 200,
+        "bytes": 63986,
+        "sha256": "525528d4dc948f867484670ebf0f03973a4a4d9e927426bc8d9f312f8bfbae44",
+        "observed_at": "2026-12-03T15:08:51Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/8",
+      "observations": [
+        {
+          "reference": "RM6364",
+          "title": "Media and Creative Services",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6389",
+          "title": "NHS Notify Printed Communications and Related Services",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6343",
+          "title": "Estate Management Services 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6165",
+          "title": "Construction Professional Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6263",
+          "title": "Digital Specialists and Programmes",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6276",
+          "title": "Insourced Services to Support the Provision of Healthcare (including Clinical In)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6088",
+          "title": "Construction Works and Associated Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6267",
+          "title": "Construction Works and Associated Services 2 (CWAS2) / ProCure 23 (P23)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6157",
+          "title": "Building Materials and Equipment",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6168",
+          "title": "Estate Management Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-2",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-2",
+        "http_status": 200,
+        "bytes": 61765,
+        "sha256": "7dc26b5adf765ebf69a7ac1895d0935772df6f42fdd939731c592337ab1aa592",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/36",
+      "observations": [
+        {
+          "reference": "RM6141",
+          "title": "Language Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6116",
+          "title": "Network Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6158",
+          "title": "Flexible Resource Pool – Staff Bank",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6214",
+          "title": "Project Leadership Programme",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6130",
+          "title": "Building Cleaning Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6160",
+          "title": "Non Clinical Temporary and Fixed Term Staff",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-2025",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-2025",
+        "http_status": 200,
+        "bytes": 61888,
+        "sha256": "348c97bb4fb693bb4f574b45fc4737b08aa6988d0efdc054df9874d975d03c30",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/12",
+      "observations": [
+        {
+          "reference": "RM6370",
+          "title": "Space Technology Solutions",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6353",
+          "title": "Tyres, Glass and Telematics",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6310",
+          "title": "Audit and Assurance Services Two (A&AS2)",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM1557.14",
+          "title": "G-Cloud 14",
+          "event": "extended"
+        },
+        {
+          "reference": "RM1557.14L4",
+          "title": "G-Cloud Lot 4",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6221",
+          "title": "Digital Capability for Health",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6142",
+          "title": "Supply of tyres, glass and fast fit solutions",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-2026",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-2026",
+        "http_status": 200,
+        "bytes": 61953,
+        "sha256": "f25e4cdc9960eb050beca877ef9966f93e4f2cf50a0dca2f9b2c1c0dff0524fb",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/4",
+      "observations": [
+        {
+          "reference": "RM6202",
+          "title": "Tail Spend Solution",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6276",
+          "title": "Insourced Services to Support the Provision of Healthcare (including Clinical Insourcing)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6238",
+          "title": "Supply Teachers and Temporary Staffing (STaTS)",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-july-3",
+        "http_status": 200,
+        "bytes": 61298,
+        "sha256": "4c67b7dea3d338796faf86e896d452f9d5170ec4a24fde25aa5eb08937de7fc4",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/22",
+      "observations": [
+        {
+          "reference": "RM6175",
+          "title": "Records Information Management, Digital Solutions and Associated Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6145",
+          "title": "Learning and Development",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-june-2025",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-june-2025",
+        "http_status": 200,
+        "bytes": 61539,
+        "sha256": "14628909fd2e544f13bde4312423e0f574fc910b11e3d09219857bf677a382f9",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/13",
+      "observations": [
+        {
+          "reference": "RM6284",
+          "title": "Costs Lawyer Services 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6184",
+          "title": "Offsite Construction Solutions",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6148",
+          "title": "Quality Assurance and Testing for IT Systems 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6170",
+          "title": "Print Management Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-june-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-june-3",
+        "http_status": 200,
+        "bytes": 61427,
+        "sha256": "1154897f499253d47f551115af13a6dd693594bafcec7d27fb7138b667f22bc3",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/23",
+      "observations": [
+        {
+          "reference": "RM6100",
+          "title": "Technology Services 3",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6168",
+          "title": "Estate Management Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6200",
+          "title": "Artificial Intelligence (AI)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6173",
+          "title": "Automation Marketplace DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6164",
+          "title": "Public Sector Global Travel and Venue Solutions",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6209",
+          "title": "Digital Inclusion and Support DPS",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-june-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-june-4",
+        "http_status": 200,
+        "bytes": 61690,
+        "sha256": "bfc14113f83aa1eeb43441d8c61c4149f7e1526fe51e126ae048f30442a18f47",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/4",
+      "observations": [
+        {
+          "reference": "RM6393",
+          "title": "Tactical Communication Systems",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6165",
+          "title": "Construction Professional Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6310",
+          "title": "Audit and Assurance Services Two (A&AS2)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6184",
+          "title": "Offsite Construction Solutions",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6123",
+          "title": "Media Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM1043.8",
+          "title": "Digital Outcomes 6",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-march-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-march-3",
+        "http_status": 200,
+        "bytes": 62371,
+        "sha256": "2ffab5a31ccca37965c0d83cef3c08743246d4d30f32b3b870dfa49eaa342259",
+        "observed_at": "2026-12-03T15:08:52Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/26",
+      "observations": [
+        {
+          "reference": "RM6170",
+          "title": "Print Management Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6213",
+          "title": "Vehicle Charging Infrastructure Solutions (VCIS)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6238",
+          "title": "Supply Teachers and Temporary Staffing (STaTS)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6195",
+          "title": "Big Data and Analytics",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6098",
+          "title": "Technology Products and Associated Services 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6119",
+          "title": "Furniture and Associated Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6169",
+          "title": "Corporate Finance Services 2",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6155",
+          "title": "Training Estate Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-march-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-march-4",
+        "http_status": 200,
+        "bytes": 60889,
+        "sha256": "1551f0d28223d6d17023994eb999dd7c20adb2b77e6e2799b1c61e9c411bf196",
+        "observed_at": "2026-12-03T15:08:53Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/16",
+      "observations": [
+        {
+          "reference": "RM6182",
+          "title": "Occupational Health, Employee Assistance Programmes and Eye Care Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-march-5",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-march-5",
+        "http_status": 200,
+        "bytes": 62273,
+        "sha256": "cda26171be58dff8aedac936f49046e2adb53b7e556e0ea1b1d872be02729779",
+        "observed_at": "2026-12-03T15:08:53Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/6",
+      "observations": [
+        {
+          "reference": "RM6346",
+          "title": "Records Information Management, Digital Solutions and Associated Services 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6315",
+          "title": "Vehicle Telematics Solutions",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6125",
+          "title": "Campaign Solutions 2",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6100",
+          "title": "Technology Services 3",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6278",
+          "title": "Managed Staff Banks",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6175",
+          "title": "Records Information Management, Digital Solutions and Associated Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6229",
+          "title": "Permanent Recruitment 2",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6163",
+          "title": "Workforce Improvement Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-may-2025",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-may-2025",
+        "http_status": 200,
+        "bytes": 61466,
+        "sha256": "3e470e471fd75066a34f3841241c8971ce0e6efba7eaa12e84f7c97d9a8d07c8",
+        "observed_at": "2026-12-03T15:08:53Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/14",
+      "observations": [
+        {
+          "reference": "RM6302",
+          "title": "Language Services",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6125",
+          "title": "Campaign Solutions 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6235",
+          "title": "Space-Enabled and Geospatial Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6141",
+          "title": "Language Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-may-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-may-3",
+        "http_status": 200,
+        "bytes": 61656,
+        "sha256": "93d41ec7474a736d55e04025bbcba71150c72196ca3af403b1610e7d12d3fc1d",
+        "observed_at": "2026-12-03T15:08:53Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/23",
+      "observations": [
+        {
+          "reference": "RM6145",
+          "title": "Learning and Development",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6147",
+          "title": "Technology Online Purchasing Content",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6068",
+          "title": "Technology Products and Associated Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6248",
+          "title": "Payment Solutions 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6259",
+          "title": "Vertical Application Solutions",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6111",
+          "title": "Cloud Compute",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6134",
+          "title": "Media Monitoring and Associated Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-may-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-may-4",
+        "http_status": 200,
+        "bytes": 61662,
+        "sha256": "300b541a2f82dfdc56cfd635fdece4bbb9a92d806e78e405f3c3bdb861467c3a",
+        "observed_at": "2026-12-03T15:08:53Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/4",
+      "observations": [
+        {
+          "reference": "RM6165",
+          "title": "Construction Professional Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6353",
+          "title": "Tyres, Glass and Telematics",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6263",
+          "title": "Digital Specialists and Programmes",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-november-2",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-november-2",
+        "http_status": 200,
+        "bytes": 62539,
+        "sha256": "ef7c9941df2f39a842fc7121d402f6dbfc246ad960d3d42a26bdce200d731060",
+        "observed_at": "2026-12-03T15:08:53Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/30",
+      "observations": [
+        {
+          "reference": "RM6249",
+          "title": "Digital and IT Professional Services (DIPS)",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6292",
+          "title": "Cloud Compute 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6323",
+          "title": "Insurance and Related Services 4",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6257",
+          "title": "Security – Physical, Technical and Support Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6148",
+          "title": "Quality Assurance and Testing for IT Systems 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6179",
+          "title": "Legal Services Panel",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6204",
+          "title": "Rail Legal Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM3764.3",
+          "title": "Cyber Security Services 3",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6124",
+          "title": "Communications Marketplace",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6126",
+          "title": "Research and Insights",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6017",
+          "title": "Postal Goods, Services and Solutions",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-november-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-november-3",
+        "http_status": 200,
+        "bytes": 63166,
+        "sha256": "5fe605a5fee20d8b012d2349520cefb67ee991916cff99f43302b9d7f62a0012",
+        "observed_at": "2026-12-03T15:08:53Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/19",
+      "observations": [
+        {
+          "reference": "RM6221",
+          "title": "Digital Capability for Health RM6193 Software Design and Implementation Services RM6263 Digital Specialists and Programmes RM6100 Technology Services 3 RM6278 Managed Staff Banks RM1043.8 Digital Outcomes 6 RM6292 Cloud Compute 2 RM6261 Mobile Voice and Data Services RM6308 Furniture and Associated Services 2 RM6219 Learning and Training Services DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6221",
+          "title": "Digital Capability for Health",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6193",
+          "title": "Software Design and Implementation Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6263",
+          "title": "Digital Specialists and Programmes",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6100",
+          "title": "Technology Services 3",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6278",
+          "title": "Managed Staff Banks",
+          "event": "extended"
+        },
+        {
+          "reference": "RM1043.8",
+          "title": "Digital Outcomes 6",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6292",
+          "title": "Cloud Compute 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6261",
+          "title": "Mobile Voice and Data Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6308",
+          "title": "Furniture and Associated Services 2",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6219",
+          "title": "Learning and Training Services DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM1557.13",
+          "title": "G-Cloud 13",
+          "event": "expired"
+        },
+        {
+          "reference": "RM1557.13L4",
+          "title": "G-Cloud 13 Lot 4",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6074",
+          "title": "Logistics and Warehousing",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6147",
+          "title": "Technology Online Purchasing Content",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6146",
+          "title": "Leasing Advisory Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6178",
+          "title": "Water, Wastewater and Ancillary Services 2",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-november-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-november-4",
+        "http_status": 200,
+        "bytes": 62642,
+        "sha256": "6328b0ad8e59b26f32432c85b8b5efd925e11fc7ae785f781f2c9c115731a834",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/9",
+      "observations": [
+        {
+          "reference": "RM6276",
+          "title": "Insourced Services to Support the Provision of Healthcare (including Clinical Insourcing)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6126",
+          "title": "Research and Insights",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6200",
+          "title": "Artificial Intelligence (AI)",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6179",
+          "title": "Legal Services Panel",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2",
+        "http_status": 200,
+        "bytes": 61836,
+        "sha256": "28429054fba3eea6f441e5a0c427cb3b58ff20e2af1a19ab8f37aacd2c8acb9e",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/31",
+      "observations": [
+        {
+          "reference": "RM6098",
+          "title": "Technology Products and Associated Services 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6263",
+          "title": "Digital Specialists and Programmes",
+          "event": "extended"
+        },
+        {
+          "reference": "RM1043.8",
+          "title": "Digital Outcomes 6",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6011",
+          "title": "Supply of Energy and Ancillary Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2025",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2025",
+        "http_status": 200,
+        "bytes": 61914,
+        "sha256": "4c289842d723ce8bfafd3c26f981361fd97d3353dfb37e0af4d43ba33b9f146e",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/10",
+      "observations": [
+        {
+          "reference": "RM6295",
+          "title": "Outsourced Services",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6347",
+          "title": "Transport Technology",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6202",
+          "title": "Tail Spend Solution",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6299",
+          "title": "Office Solutions",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6242",
+          "title": "Construction Professional Services DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6099",
+          "title": "Transport Technology and Associated Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6183",
+          "title": "Trade Law Panel",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2026",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2026",
+        "http_status": 200,
+        "bytes": 62567,
+        "sha256": "1a2bd312840d44a6dc122b38eba9517d7d1b15728b93cda94206d7e48c5020fa",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/2",
+      "observations": [
+        {
+          "reference": "RM6369",
+          "title": "The Marketplace",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6383",
+          "title": "Payment Solutions 3",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM1557.14",
+          "title": "G-Cloud 14",
+          "event": "expired"
+        },
+        {
+          "reference": "RM1557.14L4",
+          "title": "G-Cloud 14 Lot 4",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6248",
+          "title": "Payment Solutions 2",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-3",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-3",
+        "http_status": 200,
+        "bytes": 62962,
+        "sha256": "e3d55a4795041bae30315ebac079a173e0cff102aa501548ce18ae7ab37229b3",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/20",
+      "observations": [
+        {
+          "reference": "RM6305",
+          "title": "National Fuels 3",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6342",
+          "title": "Travel, Transport, Accommodation and Venue Solutions",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM1557.14",
+          "title": "G-Cloud 14",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM1557.14L4",
+          "title": "G-Cloud 14 Lot 4",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6329",
+          "title": "Logistics, Warehousing and Supply Chain Solutions",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6349",
+          "title": "Income Generation from Estates and Assets",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6221",
+          "title": "Digital Capability for Health",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6094",
+          "title": "Spark DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6273",
+          "title": "Employee Benefits and Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6242",
+          "title": "Construction Professional Services DPS",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6102",
+          "title": "Apprenticeship Training Dynamic Marketplace",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6161",
+          "title": "Provision of Clinical and Healthcare Staffing",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2",
+        "http_status": 200,
+        "bytes": 61787,
+        "sha256": "e490c1bb8585d3861d20671e6e305d7aff5faf773cb9ea876aa749d3a0d79195",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/32",
+      "observations": [
+        {
+          "reference": "RM6161",
+          "title": "Provision of Clinical and Healthcare Staffing",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6202",
+          "title": "Tail Spend Solution",
+          "event": "extended"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2025",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2025",
+        "http_status": 200,
+        "bytes": 61554,
+        "sha256": "fed34e61ad163d0ec09236dfba8087af35d46af0ce7b5c9663152c7e154791e0",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/11",
+      "observations": [
+        {
+          "reference": "RM6360",
+          "title": "Legal Panel for government",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6174",
+          "title": "Multifunctional Devices (MFDs), Print and Digital Workflow Software Services and Managed Print Service Provision",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6095",
+          "title": "Gigabit Capable Connectivity DPS",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2026",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2026",
+        "http_status": 200,
+        "bytes": 62447,
+        "sha256": "0d8a8ed58245d722468239d45035a32028bb72edbfbc6e7909ae846b5cee1762",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/2",
+      "observations": [
+        {
+          "reference": "RM6391",
+          "title": "Mobile Voice and Data Services 2",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6290",
+          "title": "Executive & Non-Executive Recruitment Services",
+          "event": "expired"
+        },
+        {
+          "reference": "RM6240",
+          "title": "Public Sector Legal Services",
+          "event": "expired"
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-4",
+        "final_url": "https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-4",
+        "http_status": 200,
+        "bytes": 62273,
+        "sha256": "ebbe6b2fc3abd258b33082b8539ae36d1598bffd44eb300f792721bb9fd24e3b",
+        "observed_at": "2026-12-03T15:08:54Z"
+      },
+      "discovered_at": "https://www.gca.gov.uk/news/21",
+      "observations": [
+        {
+          "reference": "RM6350",
+          "title": "Income Generation from Estates, Assets and IP DPS",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6296",
+          "title": "Occupational Health and Related Services DPS",
+          "event": "awarded"
+        },
+        {
+          "reference": "RM6331",
+          "title": "Healthcare Soft FM",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6235",
+          "title": "Space-Enabled and Geospatial Services",
+          "event": "extended"
+        },
+        {
+          "reference": "RM6172",
+          "title": "Grant Administration Services",
+          "event": "expired"
+        }
+      ]
+    }
+  ]
+}

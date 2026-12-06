@@ -51,7 +51,7 @@
     "context_policy": "pinned-local-contexts-no-browser-remote-expansion",
     "identity_policy": "absolute-semantic-iri-plus-validated-local-route",
     "limitations": [
-      "Bounded framework and notice sample. See research/coverage.md."
+      "Framework coverage is reconciled across dated public sources. Notice histories and individual buying-route evidence remain bounded. See research/coverage.md."
     ]
   },
   "relationship_contract": {

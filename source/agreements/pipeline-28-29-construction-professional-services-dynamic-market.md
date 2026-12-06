@@ -1,0 +1,93 @@
+---
+description: Dynamic market. Workbook planning entry in the source evidence.
+generated:
+  at: '2026-12-03T15:05:31Z'
+  by: GCA procurement OKF producer
+sources:
+- author: Government Commercial Agency
+  id: pipeline
+  resource:
+    https://assets.gca.gov.uk/wp-content/uploads/Government-Commercial-Agency-List-of-Agreements-30.11.2026.ods.xlsx.ods
+  x-gca-observed-at: '2026-12-03T15:05:31Z'
+  x-gca-response-sha256: ecaabbf0b28ae34bc5c18b5f1e8dc03a7b00712dcba4b7a0e38e4e8702f0284b
+  x-gca-rights: https://www.gca.gov.uk/terms-and-conditions
+status: draft
+tags:
+- Workbook planning entry
+- Dynamic market
+- Procurement Act 2023
+- Estates
+- Construction
+- Ongoing qualification under a dynamic instrument
+title: Construction Professional Services Dynamic Market
+type: GCA catalogue agreement
+x-gca-facets:
+  admission_model:
+    id: ongoing-qualification
+    label: Ongoing qualification under a dynamic instrument
+  category:
+    id: construction
+    label: Construction
+  evidence:
+  - id: gca-pipeline
+    label: GCA commercial pipeline workbook
+  instrument:
+    id: dynamic-market
+    label: Dynamic market
+  lifecycle:
+    id: workbook-only
+    label: Workbook planning entry
+  pillar:
+    id: estates
+    label: Estates
+  regime:
+    id: procurement-act-2023
+    label: Procurement Act 2023
+x-gca-language: en-GB
+x-gca-record:
+  planning_workbook:
+    anticipated_cpv: '71000000'
+    anticipated_procedure: TBC
+    category: Construction
+    estimated_commencement: Nov-28
+    estimated_procurement_start: May-28
+    pa2023: Y
+    pillar: Estates
+    predecessor_reference: RM6242
+    reference: TBC
+    row: 46
+    strategy: Replacement for RM6242
+    title: Construction Professional Services Dynamic Market
+    type: Dynamic Market
+    year: 28/29
+x-gca-relationships:
+- evidence: pipeline
+  predicate: usesTerm
+  target: terms/dynamic-market.md
+- evidence: pipeline
+  predicate: usesTerm
+  target: terms/procurement-act-2023.md
+---
+
+# Construction Professional Services Dynamic Market
+
+## GCA pipeline workbook
+
+Planning information from workbook row 46. [^pipeline]
+
+| Field | Published planning value |
+| --- | --- |
+| Published pipeline reference | TBC |
+| Financial year | 28/29 |
+| Planned agreement type | Dynamic Market |
+| Business area | Estates |
+| Pipeline category | Construction |
+| Commercial strategy | Replacement for RM6242 |
+| Existing agreement reference | RM6242 |
+| Estimated procurement start | May-28 |
+| Estimated contract commencement | Nov-28 |
+| Procurement Act 2023 (Y/N) | Y |
+| Anticipated procurement procedure | TBC |
+| Anticipated CPV code as published | 71000000 |
+
+[^pipeline]: <https://assets.gca.gov.uk/wp-content/uploads/Government-Commercial-Agency-List-of-Agreements-30.11.2026.ods.xlsx.ods>
