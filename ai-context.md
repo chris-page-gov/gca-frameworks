@@ -59,13 +59,49 @@ The Description section says buyer go-live is due on 18 January 2027 and that im
 
 - [RM6369 Schedule 5: specification v6](<https://assets.gca.gov.uk/wp-content/uploads/RM6369-The-Marketplace-Schedule-5-Specification-v6.odt>)
 
+
+
+## GCA catalogue metadata
+
+Fields supplied by the agreement search. [^catalogue]
+
+[Open the GCA agreement page](<https://www.gca.gov.uk/agreements/RM6369>) [^sitemap]
+
+| Field | Published value |
+| --- | --- |
+| Agreement reference | RM6369 |
+| Catalogue status | Live |
+| Agreement type | Closed Framework |
+| Regulation label | PA2023 |
+| Pillar | General Common Goods and Services |
+| Category | Low Value |
+| Catalogue start date | 1 October 2026 |
+| Catalogue end date | 30 September 2030 |
+| API expected live date | 1 October 2026 |
+| Tenders open date | 28 November 2025 |
+| Tenders close date | 24 April 2026 |
+
+### Published lot titles
+
+- The Marketplace
+
+## Monthly GCA change reports
+
+- Awarded in the publisher's change report. [^change-1]
+
 [^agreement]: <https://www.gca.gov.uk/agreements/RM6369>
 [^documents]: <https://www.gca.gov.uk/agreements/RM6369#documents>
+[^catalogue]: <https://www.gca.gov.uk/api/frameworks?status%5B%5D=Live&per_page=20&page=5>
+[^sitemap]: <https://www.gca.gov.uk/sitemap.xml>
+[^change-1]: <https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2026>
 
 Source references
 
 - agreement — https://www.gca.gov.uk/agreements/RM6369
 - documents — https://www.gca.gov.uk/agreements/RM6369#documents
+- catalogue — https://www.gca.gov.uk/api/frameworks?status%5B%5D=Live&per_page=20&page=5
+- sitemap — https://www.gca.gov.uk/sitemap.xml
+- change-1 — https://www.gca.gov.uk/news/changes-to-our-agreements-in-october-2026
 
 ## Record: frameworks/rm6391.md
 
@@ -149,13 +185,52 @@ GCA's 24 September update says the agreement launched on 17 September 2026. Chec
 - [RM6391 Framework schedule 8: self-audit certificate](<https://assets.gca.gov.uk/wp-content/uploads/RM6391-Framework-Schedule-8-Self-Audit-Certificate-v1.0.docx>)
 - [RM6391 Framework schedule 9: cyber essentials scheme](<https://assets.gca.gov.uk/wp-content/uploads/RM6391-Framework-Schedule-9-Cyber-Essentials-Scheme-v1.0.docx>)
 
+
+
+## GCA catalogue metadata
+
+Fields supplied by the agreement search. [^catalogue]
+
+[Open the GCA agreement page](<https://www.gca.gov.uk/agreements/RM6391>) [^sitemap]
+
+| Field | Published value |
+| --- | --- |
+| Agreement reference | RM6391 |
+| Catalogue status | Live |
+| Agreement type | Closed Framework |
+| Regulation label | PA2023 |
+| Pillar | Technology |
+| Category | Network Services |
+| Catalogue start date | 17 September 2026 |
+| Catalogue end date | 16 September 2028 |
+| API expected live date | 17 September 2026 |
+| Expected award date | 17 September 2026 |
+| Tenders open date | 6 March 2026 |
+| Tenders close date | 21 April 2026 |
+
+### Published lot titles
+
+- Mobile Catalogue and Optional Services
+- Mobile Solutions
+- Telecommunications Audit and Advisory Services
+
+## Monthly GCA change reports
+
+- Awarded in the publisher's change report. [^change-1]
+
 [^agreement]: <https://www.gca.gov.uk/agreements/RM6391>
 [^documents]: <https://www.gca.gov.uk/agreements/RM6391#documents>
+[^catalogue]: <https://www.gca.gov.uk/api/frameworks?status%5B%5D=Live&per_page=20&page=3>
+[^sitemap]: <https://www.gca.gov.uk/sitemap.xml>
+[^change-1]: <https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2026>
 
 Source references
 
 - agreement — https://www.gca.gov.uk/agreements/RM6391
 - documents — https://www.gca.gov.uk/agreements/RM6391#documents
+- catalogue — https://www.gca.gov.uk/api/frameworks?status%5B%5D=Live&per_page=20&page=3
+- sitemap — https://www.gca.gov.uk/sitemap.xml
+- change-1 — https://www.gca.gov.uk/news/changes-to-our-agreements-in-september-2026
 
 ## Record: process/buy-under-framework.md
 

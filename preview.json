@@ -1,10 +1,80 @@
 {
   "schema": "gca-procurement-public-preview.v1",
-  "source_commit": "731a772657333fcb2090f4eb9392d42ec8f7304c",
-  "snapshot": "279e8c4c919ddcd548ecc0a05d1a0c11e1a3b4026736829bd1b56561b0a7cd47",
+  "source_commit": "32020037567b2be80dc543a0fdb65c19d8f2a4ac",
+  "snapshot": "8b363db76c4189ef0cedae0dd732f389624235b4c4f143aec9d76b58d374b260",
   "explorer_revision": "fa0c887ab29d43770c3cc9e329bdf63644bab0eb",
-  "manifest_sha256": "3a5325417ef4d0f72a144067e83f4b6de0340547c01c77bc4cbf86d854c0e6bc",
-  "archive_sha256": "57c354db9c042db4def8d259c7a0dbab98a4a5659dc39414690796db2b3e6dc1",
-  "reader_sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c",
-  "markdown_concepts": 702
+  "manifest_sha256": "8b7bb1e21086f2dfb87fd3bbef870bf296580e5959299d04443c9d5af208ae94",
+  "archive_sha256": "4e281ad8d55680fc1ec1769c70ae2ad53e099650745aa89e57e021e233545dee",
+  "reader_sha256": "fac909ee6254aed11065080b31239b2a0d1b0677572f6c3eed9341a3a9e3d3c9",
+  "markdown_concepts": 1082,
+  "persona_pages": {
+    "personas/assurance-reviewer.html": {
+      "bytes": 20386,
+      "sha256": "84b03c44bd4b904a6725ab376c82615a2be59e63092450c6bcab026a874c65d2"
+    },
+    "personas/commercial-legal.html": {
+      "bytes": 20031,
+      "sha256": "aa40c99923e6771ea331c5176fbfbd264c3e7ace8a9c4456fa7df6d6f865761b"
+    },
+    "personas/contract-manager.html": {
+      "bytes": 18776,
+      "sha256": "66f83f75384fb58f14921c36faacb61ec6bc7c1b0bc27ad887318095c109fcf8"
+    },
+    "personas/data-analyst.html": {
+      "bytes": 18624,
+      "sha256": "a1c07295d11646ca115cdf5eadc32c7274c84638e73de31578cc77935271e54d"
+    },
+    "personas/finance-approver.html": {
+      "bytes": 18306,
+      "sha256": "175cd7409b4880d534d1ab1e2d84ad716708862715aa0dc3f15ed2ff0660e703"
+    },
+    "personas/first-time-supplier.html": {
+      "bytes": 18504,
+      "sha256": "bd9a16098657e9fdf36ebbd2085b9a398260085337bc819e971167a8e6b9a9c7"
+    },
+    "personas/framework-manager.html": {
+      "bytes": 18602,
+      "sha256": "ce10ef0aeca50e5cad6a69b0aa146302e17227576f3ddc87692a250adc5f2045"
+    },
+    "personas/index.html": {
+      "bytes": 6423,
+      "sha256": "2ea28dc98ebe0432bafe1a08e85d7671b2ce8e3522b5fa28715a9e3f1673997c"
+    },
+    "personas/local-buyer.html": {
+      "bytes": 17970,
+      "sha256": "106fa1468d5f1adb6995dd25a744bd8dccca35f97baa0ad6167dad7e50b3b996"
+    },
+    "personas/notices-officer.html": {
+      "bytes": 19909,
+      "sha256": "98c00362c99805136bd729db3302544448e702fae2fba4f00801bcc57ec64832"
+    },
+    "personas/okf-steward.html": {
+      "bytes": 19188,
+      "sha256": "a7d3201fb9977a3e29facd4243f0ccfb48c310eaee10401994d737db3c9231db"
+    },
+    "personas/procurement-lead.html": {
+      "bytes": 20711,
+      "sha256": "6458c80816b2c130032abcaa5d7c8ba2e58971b2d6937985fccaae88d6bb12b3"
+    },
+    "personas/public-scrutiny.html": {
+      "bytes": 20513,
+      "sha256": "e1ace063693a6d50bc422feb0f04c8689bcb3a5bacb7dd7d96e7452f6178282f"
+    },
+    "personas/research.html": {
+      "bytes": 8315,
+      "sha256": "c101d9e4b097b1f4a8f30e9cbc110351fccd619faf6517c485960b472c556fb7"
+    },
+    "personas/service-owner.html": {
+      "bytes": 19024,
+      "sha256": "55815795cc996ee56bd8df04b770b5b1cfbcad7dc14c0765c5799ed1106afed7"
+    },
+    "personas/social-value-lead.html": {
+      "bytes": 19542,
+      "sha256": "99b7d3f374fdda58ecb927f8bc43f30ba6967d26328c10a3be95ed2ed72c2b2f"
+    },
+    "personas/supplier-bid-lead.html": {
+      "bytes": 19010,
+      "sha256": "88852532b2e0d192fc1b5171a9b1096eccbb3493e8f14b147b4edf087c277b4d"
+    }
+  }
 }

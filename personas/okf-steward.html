@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKF content and evidence steward · GCA procurement OKF+</title>
+<style>html { background: #eef3f5; color: #122830; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { box-sizing: border-box; max-width: 76rem; margin: 2.5rem auto; padding: 0 1.2rem 3rem; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+a { color: #075b66; text-underline-offset: .15em; }
+a:focus-visible { outline: .2rem solid #a65400; outline-offset: .2em; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .55rem .7rem; border: 1px solid #aebfc4; vertical-align: top; }
+th { background: #dce8ec; }
+td:nth-child(3) { min-width: 9em; }
+</style>
+<main>
+<nav aria-label="Breadcrumb"><a href="../">GCA procurement OKF+</a> / <a href="index.html">Personas</a></nav>
+<h1 id="okf-content-and-evidence-steward">OKF content and evidence steward</h1>
+<p>Maintains the authored OKF sources and audits generated projections so readers and agents can reproduce the evidence behind bundle claims. Starts with new publisher evidence, an interpretation issue or a candidate release. Needs to amend the authored source and show how the resulting assertions read across tools.</p>
+<p>Research sources include <a href="https://github.com/chris-page-gov/okf-explorer/blob/main/docs/okf-standards.md">Explorer standards and public bundle catalogue</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/research/semantic-profile.md">GCA OKF+ semantic profile</a>, <a href="https://www.gca.gov.uk/how-to-buy/frameworks">GCA buying through frameworks</a>.</p>
+<p><a href="index.html">Persona index and tool guide</a></p>
+<h2 id="1-handle-a-provisional-framework-reference">1. Handle a provisional framework reference</h2>
+<p><strong>Stage</strong> · Portfolio and evidence</p>
+<p><strong>User story</strong> · I need to ingest a programme row with no confirmed framework reference and keep its route stable until stronger evidence arrives.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Aim</th>
+<th>Tool and reason</th>
+<th>Interaction with the OKF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find the source row</td>
+<td><a href="index.html#tool-guide">Facet JSON</a> · Use exact structured facet fields</td>
+<td>Inspect Marketplace 2 and check its route, framework flag and null reference. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/pipeline-30-31-the-marketplace-2.md">The Marketplace 2</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Compare the authored entries</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Read Marketplace 2 and RM6369 and identify their distinct publisher descriptions, evidence and status. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/pipeline-30-31-the-marketplace-2.md">The Marketplace 2</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Review the controlled admission</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Open the Evidence facet and confirm how programme-only evidence is recorded. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/facets/evidence/index.md">Evidence coverage</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Test identifier separation</td>
+<td><a href="index.html#tool-guide">RDF</a> · Query machine-readable assertions</td>
+<td>Inspect the two concept identifiers and confirm they identify separate records in the projection. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/pipeline-30-31-the-marketplace-2.md">The Marketplace 2</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Confirm before reconciliation</td>
+<td><a href="index.html#tool-guide">Publisher</a> · Verify against the linked primary source</td>
+<td>Follow the cited programme and GCA sources to see whether a published identifier now exists and record the observed evidence. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/pipeline-30-31-the-marketplace-2.md">The Marketplace 2</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done when</strong> · The record preserves its source and provisional identifier, has a documented reconciliation rule and leaves the publisher reference unpopulated pending evidence.</p>
+<h2 id="2-correct-a-date-interpretation-in-an-evidence-packet">2. Correct a date interpretation in an evidence packet</h2>
+<p><strong>Stage</strong> · Portfolio and evidence</p>
+<p><strong>User story</strong> · I need to audit a buyer-access answer so a catalogue date cannot be read as operational access.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Aim</th>
+<th>Tool and reason</th>
+<th>Interaction with the OKF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find the reader's starting point</td>
+<td><a href="index.html#tool-guide">Catalogue</a> · Search and combine filters</td>
+<td>Search RM6369 and capture the lifecycle view from which a reader might infer availability. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Inspect the underlying claims</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Read the Marketplace record and write down the source and label attached to each date. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check the delivered answer context</td>
+<td><a href="index.html#tool-guide">Packet</a> · Replay the worked question and evidence</td>
+<td>Find the dated Marketplace question, evidence boundaries and expected buyer go-live wording in the context packet. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Replay supported evidence retrieval</td>
+<td><a href="index.html#tool-guide">WebMCP</a> · Retrieve evidence through an agent</td>
+<td>Request a new context for the Marketplace access question, read its manifest and cite returned evidence about the two dates. Record hosting or tool gaps if unavailable. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/process/buy-under-framework.md">Award a contract under a GCA framework</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Recheck before changing the source</td>
+<td><a href="index.html#tool-guide">Publisher</a> · Verify against the linked primary source</td>
+<td>Open the official sources from RM6369 and confirm the latest wording before proposing any evidence-qualified update. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done when</strong> · The replay identifies both dates and their meanings, points to the evidence and records any needed correction in the authored content.</p>
+<h2 id="3-admit-a-qualified-notice-relationship">3. Admit a qualified notice relationship</h2>
+<p><strong>Stage</strong> · Portfolio and evidence</p>
+<p><strong>User story</strong> · I need to know what evidence to require for a new framework-to-notice edge so later consumers can replay the link.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Aim</th>
+<th>Tool and reason</th>
+<th>Interaction with the OKF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Inspect comparable concepts</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Read RM6382 and its preliminary market engagement notice and note the independent identifiers for each. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6382.md">RM6382 Purchase of Standard and Specialist Vehicles</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/notices/000024-2026.md">Preliminary market engagement notice for Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Inspect the model assertion</td>
+<td><a href="index.html#tool-guide">Graph</a> · Follow qualified relationships</td>
+<td>Read the known published-notice edge and record how its evidence pointer and scope are expressed. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6382.md">RM6382 Purchase of Standard and Specialist Vehicles</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/notices/000024-2026.md">Preliminary market engagement notice for Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Review discovery constraints</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Read Notice data to determine which fields establish the match and which should be checked separately. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/background/notice-data.md">Open Contracting Data Standard data on Find a Tender and Contracts Finder</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Check the assertion pattern</td>
+<td><a href="index.html#tool-guide">RDF</a> · Query machine-readable assertions</td>
+<td>Inspect the same edge in the RDF projection and confirm the relationship evidence can be retrieved with its exact endpoints. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6382.md">RM6382 Purchase of Standard and Specialist Vehicles</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/notices/000024-2026.md">Preliminary market engagement notice for Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Verify the proposed source match</td>
+<td><a href="index.html#tool-guide">Publisher</a> · Verify against the linked primary source</td>
+<td>Use the current publisher evidence linked from the retained record to identify which exact source fields confirm the relationship. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6382.md">RM6382 Purchase of Standard and Specialist Vehicles</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/notices/000024-2026.md">Preliminary market engagement notice for Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done when</strong> · An admission record names the subject, predicate, object, official evidence, observation time and qualification or decision to hold.</p>
+<h2 id="4-detect-stale-or-incomplete-source-material">4. Detect stale or incomplete source material</h2>
+<p><strong>Stage</strong> · Portfolio and evidence</p>
+<p><strong>User story</strong> · I need to decide whether an apparent change reflects updated publisher evidence, a coverage gap or a classification error.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Aim</th>
+<th>Tool and reason</th>
+<th>Interaction with the OKF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find a coverage example</td>
+<td><a href="index.html#tool-guide">Catalogue</a> · Search and combine filters</td>
+<td>Use the Evidence facet to find programme and historical records and inspect the different labels applied. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/facets/evidence/index.md">Evidence coverage</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6244.md">RM6244 Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Inspect the record source</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Open RM6244 and capture the publisher evidence and source observation relevant to its current categorisation. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6244.md">RM6244 Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check the affected machine fields</td>
+<td><a href="index.html#tool-guide">Facet JSON</a> · Use exact structured facet fields</td>
+<td>Read the row's route, source and facet values and identify projections the proposed source change would affect. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6244.md">RM6244 Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Check the terminology contract</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Read the lifecycle and regime facet indexes and record which controlled terms and source decision rules apply. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/facets/lifecycle/index.md">Catalogue lifecycle</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/facets/regime/index.md">Procurement regime</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Verify the current evidence</td>
+<td><a href="index.html#tool-guide">Publisher</a> · Verify against the linked primary source</td>
+<td>Follow the official link from the record and record current availability, publisher status and date before proposing any change. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6244.md">RM6244 Purchase of Standard and Specialist Vehicles</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done when</strong> · The issue records the dated public evidence, affected facets, classification rationale and proposed source changes.</p>
+<h2 id="5-review-a-bundle-candidate-for-distribution">5. Review a bundle candidate for distribution</h2>
+<p><strong>Stage</strong> · Portfolio and evidence</p>
+<p><strong>User story</strong> · I need to review the exact package and evidence consumers will receive so the release decision is based on a reproducible candidate.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Aim</th>
+<th>Tool and reason</th>
+<th>Interaction with the OKF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Identify the candidate</td>
+<td><a href="index.html#tool-guide">Manifest</a> · Pin the artefact and its digest</td>
+<td>Read the delivered manifest and record the bundle and facet artefact digests with the observation date. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/index.md">GCA procurement</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/index.md">GCA framework inventory</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Test representative navigation</td>
+<td><a href="index.html#tool-guide">Reader</a> · Read definitions and linked evidence</td>
+<td>Open the root index and source-linked Marketplace walkthrough from the supplied package and check the visible route names and citations. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/index.md">GCA procurement</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/walkthrough.md">Can a council use The Marketplace now?</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check inventory access</td>
+<td><a href="index.html#tool-guide">Catalogue</a> · Search and combine filters</td>
+<td>Open the delivered catalogue, search RM6369 and verify that the linked record is present in the candidate Reader. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/index.md">GCA framework inventory</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Check representative relationship parity</td>
+<td><a href="index.html#tool-guide">RDF</a> · Query machine-readable assertions</td>
+<td>Compare the expected RM6383 notice assertion and source locator across the relationship export and RDF. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6383.md">RM6383 Payment Solutions 3</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/notices/020158-2026.md">Pipeline notice for Payment Solutions 3</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Check evidence retrieval from this candidate</td>
+<td><a href="index.html#tool-guide">WebMCP</a> · Retrieve evidence through an agent</td>
+<td>Use the available Reader tools to build and read a fresh Marketplace evidence context against the candidate bundle and record whether its citations resolve. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/frameworks/rm6369.md">RM6369 The Marketplace</a>, <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/walkthrough.md">Can a council use The Marketplace now?</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done when</strong> · The release handover includes the artefact digests, reference routes, checked surfaces, any tool gaps and the accountable publication decision.</p>
+</main>
+</html>

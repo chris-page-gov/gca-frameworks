@@ -1,44 +1,54 @@
 {
   "artifacts": [
     {
-      "bytes": 1303,
+      "bytes": 1801,
       "path": "LICENSE_DECISIONS.md",
-      "sha256": "81e1e808b0b5931d20ee7ad22a0b23b5a18538b5bbe07815d963daf4d9fd7a66"
+      "sha256": "182bd00284c72b21b63036b8d87bbea5cbc01e7c9ba3fdd2539767d15b4c3840"
     },
     {
-      "bytes": 14894,
+      "bytes": 17431,
       "path": "ai-context.md",
-      "sha256": "3a274be91012ca3f0570c9a15e94a5219fd6f10f492a71b0aebedcab2b8dd4d9"
+      "sha256": "bf8cd9f271743112e1d454e59e1a095ae3f7289a96623b1f720623e9c065be02"
     },
     {
-      "bytes": 150234,
+      "bytes": 205357,
       "path": "core-source-check.json",
-      "sha256": "5d5060469e08d999bd01a3734c944d5e58fcb84363a20cf51fc6f28c3ccd479e"
+      "sha256": "41bcdbf14617be019e145f12cb2f68b6581d482f5b3093dbdd3990fa6b08b2d3"
     },
     {
-      "bytes": 11669576,
+      "bytes": 186553,
+      "path": "framework-catalogue.html",
+      "sha256": "b2686832c3f93c53b6ed30385545b719c4b3ef6ea19ab5cdadc5801d9c8c8ab3"
+    },
+    {
+      "bytes": 289988,
+      "path": "framework-facets.json",
+      "sha256": "7c0077e7f0bb510d17ee6f0c78dabcaada42562e9590deba380949acbc7a432c"
+    },
+    {
+      "bytes": 13576863,
       "path": "okf-bundle.json",
-      "sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c"
+      "sha256": "fac909ee6254aed11065080b31239b2a0d1b0677572f6c3eed9341a3a9e3d3c9"
     },
     {
-      "bytes": 4966439,
+      "bytes": 6582700,
       "path": "okf-bundle.jsonld",
-      "sha256": "b219c37d052f494d7d06e5bbd69f49d93651b24b5c13cd056647b2a68d5a5d97"
+      "sha256": "da15c2037a1c2902cccbd53b9991f64755c3fc2d5d18aab8c43100e4b4ff9950"
     },
     {
-      "bytes": 16885038,
+      "bytes": 23014913,
       "path": "okf-bundle.nq",
-      "sha256": "f816c43e8400bea4fc92d2d1f0aaff16531b205f2bd412c2c93e8e5a51e75bea"
+      "sha256": "a132fac6712b9f2db480ccda60089f430b00d71ebba84e0a8484b846b76292c8"
     },
     {
-      "bytes": 5009654,
+      "bytes": 6644534,
       "path": "okf-bundle.yamlld",
-      "sha256": "a11dc62662054051f5c7cf800b8aefe0110149509fbaff2085d4b010eb1504c6"
+      "sha256": "133265eb4280d25aa5015167e4a3e138c754b85d8efabeefed5ed4560f2a3cd0"
     },
     {
-      "bytes": 4621426,
+      "bytes": 5963573,
       "path": "okf-relationships.json",
-      "sha256": "8066230d66a01ab917ea907c3daece191288feac53a7e97a3628755177679b35"
+      "sha256": "87d6977bc97dafb65e8107c0dfe6e6d616a4077f6a67daf095769f3ff959ec02"
     },
     {
       "bytes": 2420,
@@ -54,9 +64,10 @@
   "concept_types": {
     "Activity guide": 1,
     "Cabinet Office guidance": 49,
-    "Controlled term": 32,
+    "Controlled term": 42,
     "Functional standard": 1,
-    "GCA framework": 5,
+    "GCA catalogue agreement": 50,
+    "GCA framework": 325,
     "GCA process and background": 41,
     "GCA procurement guide": 50,
     "Governance document": 2,
@@ -72,41 +83,49 @@
     "Template collection": 1,
     "Worked example": 1
   },
-  "concepts": 702,
+  "concepts": 1082,
   "core_reference_pairs": 10,
   "explorer_revision": "fa0c887ab29d43770c3cc9e329bdf63644bab0eb",
   "files": {
     "LICENSE_DECISIONS.md": {
-      "bytes": 1303,
-      "sha256": "81e1e808b0b5931d20ee7ad22a0b23b5a18538b5bbe07815d963daf4d9fd7a66"
+      "bytes": 1801,
+      "sha256": "182bd00284c72b21b63036b8d87bbea5cbc01e7c9ba3fdd2539767d15b4c3840"
     },
     "ai-context.md": {
-      "bytes": 14894,
-      "sha256": "3a274be91012ca3f0570c9a15e94a5219fd6f10f492a71b0aebedcab2b8dd4d9"
+      "bytes": 17431,
+      "sha256": "bf8cd9f271743112e1d454e59e1a095ae3f7289a96623b1f720623e9c065be02"
     },
     "core-source-check.json": {
-      "bytes": 150234,
-      "sha256": "5d5060469e08d999bd01a3734c944d5e58fcb84363a20cf51fc6f28c3ccd479e"
+      "bytes": 205357,
+      "sha256": "41bcdbf14617be019e145f12cb2f68b6581d482f5b3093dbdd3990fa6b08b2d3"
+    },
+    "framework-catalogue.html": {
+      "bytes": 186553,
+      "sha256": "b2686832c3f93c53b6ed30385545b719c4b3ef6ea19ab5cdadc5801d9c8c8ab3"
+    },
+    "framework-facets.json": {
+      "bytes": 289988,
+      "sha256": "7c0077e7f0bb510d17ee6f0c78dabcaada42562e9590deba380949acbc7a432c"
     },
     "okf-bundle.json": {
-      "bytes": 11669576,
-      "sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c"
+      "bytes": 13576863,
+      "sha256": "fac909ee6254aed11065080b31239b2a0d1b0677572f6c3eed9341a3a9e3d3c9"
     },
     "okf-bundle.jsonld": {
-      "bytes": 4966439,
-      "sha256": "b219c37d052f494d7d06e5bbd69f49d93651b24b5c13cd056647b2a68d5a5d97"
+      "bytes": 6582700,
+      "sha256": "da15c2037a1c2902cccbd53b9991f64755c3fc2d5d18aab8c43100e4b4ff9950"
     },
     "okf-bundle.nq": {
-      "bytes": 16885038,
-      "sha256": "f816c43e8400bea4fc92d2d1f0aaff16531b205f2bd412c2c93e8e5a51e75bea"
+      "bytes": 23014913,
+      "sha256": "a132fac6712b9f2db480ccda60089f430b00d71ebba84e0a8484b846b76292c8"
     },
     "okf-bundle.yamlld": {
-      "bytes": 5009654,
-      "sha256": "a11dc62662054051f5c7cf800b8aefe0110149509fbaff2085d4b010eb1504c6"
+      "bytes": 6644534,
+      "sha256": "133265eb4280d25aa5015167e4a3e138c754b85d8efabeefed5ed4560f2a3cd0"
     },
     "okf-relationships.json": {
-      "bytes": 4621426,
-      "sha256": "8066230d66a01ab917ea907c3daece191288feac53a7e97a3628755177679b35"
+      "bytes": 5963573,
+      "sha256": "87d6977bc97dafb65e8107c0dfe6e6d616a4077f6a67daf095769f3ff959ec02"
     },
     "walkthrough.html": {
       "bytes": 2420,
@@ -117,17 +136,17 @@
       "sha256": "138a589c4fbc6a620873db32381e15ffdb63066ff4bdf2e2226f4a1e9f4a784d"
     }
   },
-  "markdown_files": 723,
+  "markdown_files": 1115,
   "observation_date": "2026-12-03",
   "okf_version": "0.3",
   "producer": {
     "name": "gca-frameworks",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "profile": "urn:okf:gca-procurement:profile:v1",
-  "rdf_sha256": "f816c43e8400bea4fc92d2d1f0aaff16531b205f2bd412c2c93e8e5a51e75bea",
-  "rdf_statements": 69873,
+  "rdf_sha256": "a132fac6712b9f2db480ccda60089f430b00d71ebba84e0a8484b846b76292c8",
+  "rdf_statements": 97783,
   "schema": "gca-procurement-okfplus-manifest.v1",
-  "semantic_assertions": 2062,
-  "snapshot": "279e8c4c919ddcd548ecc0a05d1a0c11e1a3b4026736829bd1b56561b0a7cd47"
+  "semantic_assertions": 2734,
+  "snapshot": "8b363db76c4189ef0cedae0dd732f389624235b4c4f143aec9d76b58d374b260"
 }

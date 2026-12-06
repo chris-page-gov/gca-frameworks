@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement personas and OKF user stories · GCA procurement OKF+</title>
+<style>html { background: #eef3f5; color: #122830; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { box-sizing: border-box; max-width: 76rem; margin: 2.5rem auto; padding: 0 1.2rem 3rem; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+a { color: #075b66; text-underline-offset: .15em; }
+a:focus-visible { outline: .2rem solid #a65400; outline-offset: .2em; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .55rem .7rem; border: 1px solid #aebfc4; vertical-align: top; }
+th { background: #dce8ec; }
+td:nth-child(3) { min-width: 9em; }
+</style>
+<main>
+<nav aria-label="Breadcrumb"><a href="../">GCA procurement OKF+</a> / <a href="index.html">Personas</a></nav>
+<h1 id="procurement-personas-and-okf-user-stories">Procurement personas and OKF user stories</h1>
+<p>Fifteen research-informed personas cover buying, supplying, managing, publishing, scrutiny and bundle stewardship. Each card has five stories. Each story has five sequenced OKF interactions with an aim, a tool choice, linked evidence and a completion criterion. Use the cards as walkthroughs or acceptance scenarios for the 0.2.0 bundle, observed on 3 December 2026. <a href="research.html">Research basis and evidence rules</a></p>
+<h2 id="find-a-persona">Find a persona</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Main job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="service-owner.html">Service owner and budget sponsor</a></td>
+<td>Define the need, outcomes and the point to start re-procurement.</td>
+</tr>
+<tr>
+<td><a href="local-buyer.html">Occasional local-authority buyer</a></td>
+<td>Find an agreement and hand the eligibility and route checks to the council team.</td>
+</tr>
+<tr>
+<td><a href="procurement-lead.html">Public-sector procurement lead</a></td>
+<td>Design and run a fair route to market.</td>
+</tr>
+<tr>
+<td><a href="framework-manager.html">GCA category and framework manager</a></td>
+<td>Design, launch and maintain frameworks and successor plans.</td>
+</tr>
+<tr>
+<td><a href="commercial-legal.html">Commercial and legal adviser</a></td>
+<td>Advise on regime, eligibility, route and exceptions.</td>
+</tr>
+<tr>
+<td><a href="finance-approver.html">Finance and delegated approval officer</a></td>
+<td>Check affordability, controls and approvals.</td>
+</tr>
+<tr>
+<td><a href="social-value-lead.html">Social value and sustainability lead</a></td>
+<td>Turn policy and intended outcomes into assessable commitments.</td>
+</tr>
+<tr>
+<td><a href="first-time-supplier.html">First-time SME or VCSE supplier</a></td>
+<td>Find a genuine opportunity, prepare evidence and understand how to apply.</td>
+</tr>
+<tr>
+<td><a href="supplier-bid-lead.html">Established supplier bid lead</a></td>
+<td>Decide whether to bid, manage the tender and learn from the outcome.</td>
+</tr>
+<tr>
+<td><a href="contract-manager.html">Buyer contract manager</a></td>
+<td>Mobilise, monitor, change and renew a contract.</td>
+</tr>
+<tr>
+<td><a href="notices-officer.html">Transparency and notices officer</a></td>
+<td>Determine what needs publishing and verify the evidence for each event.</td>
+</tr>
+<tr>
+<td><a href="data-analyst.html">Commercial procurement analyst</a></td>
+<td>Compare the catalogue and reproduce findings from machine-readable evidence.</td>
+</tr>
+<tr>
+<td><a href="assurance-reviewer.html">Commercial assurance reviewer and internal auditor</a></td>
+<td>Test controls, decisions and the audit trail.</td>
+</tr>
+<tr>
+<td><a href="public-scrutiny.html">Public scrutiny and investigations researcher</a></td>
+<td>Trace a public claim, verify it with the publisher and identify missing evidence.</td>
+</tr>
+<tr>
+<td><a href="okf-steward.html">OKF content and evidence steward</a></td>
+<td>Maintain controlled terms, identifiers, provenance and consistent releases.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tool-guide">Tool guide</h2>
+<p>The <a href="https://chris-page-gov.github.io/gca-frameworks/">Pages site</a> provides the public Reader and catalogue links and the supporting downloads. A local build writes the same bundle artefacts under <code>generated/</code>. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/README.md#rebuild-locally">Build instructions</a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Where to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalogue</td>
+<td>Open <code>framework-catalogue.html</code>. Choose <strong>Frameworks</strong> or <strong>All catalogue agreements</strong>, then search or combine facets.</td>
+</tr>
+<tr>
+<td>Reader</td>
+<td>Load <code>okf-bundle.json</code> with <strong>File</strong>. Use the linked Markdown for the same concept evidence, and for the root and facet indexes. <a href="https://chris-page-gov.github.io/okf-explorer/explore/">OKF Explorer</a></td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Inspect the linked concepts in Explorer and read qualified assertions and source locators in <code>okf-relationships.json</code>.</td>
+</tr>
+<tr>
+<td>Publisher</td>
+<td>Follow the official source link from the OKF record for current terms, notices or platform instructions. Use authorised systems for any submission.</td>
+</tr>
+<tr>
+<td>Facet JSON</td>
+<td>Read <code>framework-facets.json</code> for identifiers, facet memberships and source URLs.</td>
+</tr>
+<tr>
+<td>RDF</td>
+<td>Query <code>okf-bundle.nq</code> or inspect the equivalent <code>okf-bundle.yamlld</code> for semantic assertions and evidence.</td>
+</tr>
+<tr>
+<td>Packet</td>
+<td>Read <code>ai-context.md</code> for the dated Marketplace evidence example. <a href="https://github.com/chris-page-gov/gca-frameworks/blob/32020037567b2be80dc543a0fdb65c19d8f2a4ac/source/walkthrough.md">Marketplace walkthrough</a></td>
+</tr>
+<tr>
+<td>WebMCP</td>
+<td>In a compatible browser with the loaded Reader, discover its page tools. Build a context, inspect its manifest and read cited evidence using the same context ID. Use the Reader links when the tools are unavailable.</td>
+</tr>
+<tr>
+<td>Manifest</td>
+<td>Read <code>manifest.json</code> for the snapshot, artefact names and SHA-256 digests.</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</html>
