@@ -8,6 +8,7 @@ The 0.2.0 local candidate extends the public research sample with a reconciled f
 
 - [Procurement bundle entry point](../source/index.md)
 - [Framework walkthrough](../source/walkthrough.md)
+- [Procurement personas and OKF stories](personas/index.md)
 - [Framework inventory](../source/frameworks/index.md) and [facets](../source/frameworks/facets/index.md)
 - [Source inventory and uncovered areas](../research/coverage.md)
 - [Domain warm-up](../research/ontology.md)

@@ -5,6 +5,7 @@ An independent Open Knowledge Format 0.3 bundle with a YAML-LD graph for the UK 
 - [Start with the procurement index](source/index.md).
 - [Browse the framework inventory](source/frameworks/index.md) and its [facet indexes](source/frameworks/facets/index.md).
 - [Work through the Marketplace example](source/walkthrough.md).
+- [Explore the procurement personas and OKF user stories](docs/personas/index.md).
 - [Read the ontology research](research/ontology.md), [the controlled vocabulary](research/vocabulary.yaml) and [coverage by source](research/coverage.md).
 - [Read the semantic profile](research/semantic-profile.md), [local validation](docs/validation.md) and [producer handover](docs/resume-work.md).
 
