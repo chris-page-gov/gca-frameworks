@@ -21,3 +21,14 @@ The sample's source snapshot is `279e8c4c919ddcd548ecc0a05d1a0c11e1a3b4026736829
 | Owner discovery | Read 219 explicitly public default branches with Markdown index inspection. Recovered four truncated listings by walking subtrees. A targeted retry read the one initially inaccessible repository. Zero Markdown indexes remained pending. The local GCA producer was absent from the public owner inventory. |
 
 The process, guidance and framework coverage boundaries are documented in the [coverage report](../research/coverage.md).
+
+## Pages publication
+
+Build and check the bundle in the locked Explorer environment. Run the release verifier from the same environment against the clean, checked source revision. Staging verifies the bundle digests, renders the persona Markdown from that commit and writes the Pages identity with each persona page's digest. Promote that staged directory to the existing `gh-pages` branch.
+
+```sh
+uv run --locked python "$gca_producer/scripts/check_public_preview.py" \
+  --source-commit "$(git -C "$gca_producer" rev-parse HEAD)" --stage "$gca_pages_stage"
+```
+
+After deployment, compare the public identity and assets with the stage. Verify in a browser that a persona and its source links open, the Marketplace walkthrough still shows both dates, and the public Explorer catalogue opens the same 0.2.0 Reader bundle. The source observation date stays visible through these routes.

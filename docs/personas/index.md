@@ -1,6 +1,6 @@
 # Procurement personas and OKF user stories
 
-Fifteen research-informed personas cover buying, supplying, managing, publishing, scrutiny and bundle stewardship. Each card has five stories. Each story has five sequenced OKF interactions with an aim, a tool choice, linked evidence and a completion criterion. Use the cards as walkthroughs or acceptance scenarios for the 0.2.0 local candidate, observed on 3 December 2026. [Research basis and evidence rules](research.md)
+Fifteen research-informed personas cover buying, supplying, managing, publishing, scrutiny and bundle stewardship. Each card has five stories. Each story has five sequenced OKF interactions with an aim, a tool choice, linked evidence and a completion criterion. Use the cards as walkthroughs or acceptance scenarios for the 0.2.0 bundle, observed on 3 December 2026. [Research basis and evidence rules](research.md)
 
 ## Find a persona
 
@@ -24,7 +24,7 @@ Fifteen research-informed personas cover buying, supplying, managing, publishing
 
 ## Tool guide
 
-Use the local build artefacts under `generated/`. [Build instructions](../../README.md#rebuild-locally)
+The [Pages site](https://chris-page-gov.github.io/gca-frameworks/) provides the public Reader and catalogue links and the supporting downloads. A local build writes the same bundle artefacts under `generated/`. [Build instructions](../../README.md#rebuild-locally)
 
 | Tool | Where to use it |
 | --- | --- |

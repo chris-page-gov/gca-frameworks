@@ -1,6 +1,6 @@
 {
   "schema": "okf-repository-publication-contract.v1",
-  "modified": "2026-12-03",
+  "modified": "2026-12-06",
   "locale": "en-GB",
   "time_zone": "Europe/London",
   "repository": {
@@ -39,10 +39,14 @@
         ]
       },
       "rights": {
-        "status": "not-evaluated",
+        "status": "mixed",
         "evidence": [
           "https://www.gca.gov.uk/terms-and-conditions",
-          "https://www.gov.uk/help/terms-conditions"
+          "https://www.gov.uk/help/terms-conditions",
+          "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        ],
+        "limitations": [
+          "Release public identifiers, metadata, source links and authored summaries. Consult publisher terms for exceptions and linked documents."
         ]
       },
       "sensitivity": {
@@ -490,7 +494,7 @@
     "mode": "manual",
     "scope": "bounded-demonstrator",
     "authority": {
-      "decision": "The project owner authorised public GitHub access to the bounded sample on 3 December 2026.",
+      "decision": "The project owner authorised merging version 0.2.0 to GitHub main and publishing the expanded bundle, walkthrough and personas to Pages on 6 December 2026.",
       "evidence_paths": [
         "REPOSITORY_STATUS.md",
         "LICENSE_DECISIONS.md"

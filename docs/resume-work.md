@@ -1,6 +1,6 @@
 # Resume producer work
 
-The 0.2.0 local candidate extends the public research sample with a reconciled framework inventory observed on 3 December 2026. Start with the [repository status](../REPOSITORY_STATUS.md) and [coverage report](../research/coverage.md). Read the [changelog](../CHANGELOG.md) for changes.
+The 0.2.0 release extends the public research sample with a reconciled framework inventory observed on 3 December 2026. Start with the [repository status](../REPOSITORY_STATUS.md) and [coverage report](../research/coverage.md). Read the [changelog](../CHANGELOG.md) for changes.
 
 <a name="use-the-sample"></a>
 
@@ -18,4 +18,4 @@ The local package contains the generated Reader and graph projections, a filtera
 
 ## Open coverage work
 
-Seek corroboration for the unclassified historical records and any further delivery partner portfolios. Extend notice histories and call-off evidence where available. Keep jurisdiction, regimes and source dates visible. A public release needs separate rights, exact-candidate and live consumer checks.
+Seek corroboration for the unclassified historical records and any further delivery partner portfolios. Extend notice histories and call-off evidence where available. Keep jurisdiction, regimes and source dates visible. For a later release, use the [publication checks](validation.md#pages-publication) to verify the candidate and deployed routes.

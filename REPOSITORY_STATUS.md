@@ -1,6 +1,6 @@
 # Repository status
 
-The public Pages site serves the five-framework 0.1.0 research preview. The 0.2.0 local candidate adds the dated GCA framework inventory and facets. The independent Markdown core remains OKF 0.3. The semantic output uses YAML-LD with shared Explorer assertion fields. Public release of the expanded candidate requires its own decision and deployed verification.
+The 0.2.0 release expands the five-framework 0.1.0 preview with the dated GCA framework inventory, facets and procurement personas. The Markdown core uses OKF 0.3 and the semantic output uses YAML-LD with shared Explorer assertion fields. The owner authorised the 0.2.0 merge and public release on 6 December 2026. Check the [Pages publication identity](https://chris-page-gov.github.io/gca-frameworks/preview.json) for the exact deployed revision.
 
 - [Coverage and acquisition evidence](research/coverage.md)
 - [Domain warm-up and vocabulary](research/ontology.md)

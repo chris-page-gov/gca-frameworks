@@ -5,12 +5,15 @@ import argparse
 from hashlib import sha256
 from html import escape
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from posixpath import normpath
 import re
 import shutil
 import subprocess
-from urllib.parse import urlencode
+from urllib.parse import unquote, urlencode, urlsplit
 from zipfile import ZipFile
+
+from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "https://github.com/chris-page-gov/gca-frameworks"
@@ -20,6 +23,20 @@ REQUIRED = {"okf-bundle.json", "okf-bundle.yamlld", "okf-bundle.jsonld", "okf-bu
             "core-source-check.json", "walkthrough.html", "walkthrough.md", "ai-context.md",
             "okf-relationships.json", "LICENSE_DECISIONS.md"}
 ARCHIVE = "gca-procurement-okfplus.zip"
+PERSONA_SOURCE = PurePosixPath("docs/personas")
+PERSONA_OUTPUT = "personas"
+PERSONA_STYLE = """html { background: #eef3f5; color: #122830; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { box-sizing: border-box; max-width: 76rem; margin: 2.5rem auto; padding: 0 1.2rem 3rem; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+a { color: #075b66; text-underline-offset: .15em; }
+a:focus-visible { outline: .2rem solid #a65400; outline-offset: .2em; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .55rem .7rem; border: 1px solid #aebfc4; vertical-align: top; }
+th { background: #dce8ec; }
+td:nth-child(3) { min-width: 9em; }
+"""
 
 
 def digest(data):
@@ -104,10 +121,64 @@ def inspect(directory, source_commit):
     }, {*shapes, "manifest.json", ARCHIVE}
 
 
-def stage(directory, destination, seal, files):
+def render_personas(source_commit):
+    tracked = set(subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", source_commit], cwd=ROOT, text=True
+    ).splitlines())
+    sources = sorted(path for path in tracked if PurePosixPath(path).parent == PERSONA_SOURCE and path.endswith(".md"))
+    require(f"{PERSONA_SOURCE}/index.md" in sources, "The public persona index is missing")
+    parser = MarkdownIt("commonmark", {"html": False}).enable("table")
+    pages = {}
+    for source in sources:
+        markdown = subprocess.check_output(["git", "show", f"{source_commit}:{source}"], cwd=ROOT, encoding="utf-8")
+        require(markdown.startswith("# "), f"A first-level heading is required in {source}")
+        title = markdown.splitlines()[0][2:]
+        tokens = parser.parse(markdown.replace("<br>", " · "))
+        for index, token in enumerate(tokens):
+            if token.type == "heading_open":
+                heading = tokens[index + 1].content.lower()
+                token.attrSet("id", re.sub(r"[^\w -]", "", heading).replace(" ", "-"))
+            for child in token.children or ():
+                if child.type != "link_open":
+                    continue
+                href = urlsplit(child.attrGet("href"))
+                if not href.path or href.scheme or href.netloc:
+                    continue
+                relative = normpath(f"{PERSONA_SOURCE}/{unquote(href.path)}")
+                require(relative in tracked, f"Unresolved link in {source}: {href.path}")
+                fragment = f"#{href.fragment}" if href.fragment else ""
+                if relative in sources:
+                    target = PurePosixPath(relative).with_suffix(".html").name
+                else:
+                    target = f"{REPOSITORY}/blob/{source_commit}/{relative}"
+                child.attrSet("href", target + fragment)
+        body = parser.renderer.render(tokens, parser.options, {})
+        body = body.replace('<table>', '<div class="table-scroll"><table>').replace(
+            "</table>", "</table></div>"
+        )
+        filename = PurePosixPath(source).with_suffix(".html").name
+        pages[f"{PERSONA_OUTPUT}/{filename}"] = f"""<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · GCA procurement OKF+</title>
+<style>{PERSONA_STYLE}</style>
+<main>
+<nav aria-label="Breadcrumb"><a href="../">GCA procurement OKF+</a> / <a href="index.html">Personas</a></nav>
+{body}</main>
+</html>
+""".encode("utf-8")
+    return pages
+
+
+def stage(directory, destination, seal, files, pages):
     destination.mkdir(parents=True, exist_ok=False)
     for name in sorted(files):
         shutil.copyfile(directory / name, destination / name)
+    for name, data in pages.items():
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
     (destination / ".nojekyll").touch()
     (destination / "preview.json").write_text(json.dumps(seal, indent=2) + "\n")
     reader_url = EXPLORER + "?" + urlencode({"bundle": PAGES + "okf-bundle.json"}) + "#walkthrough.md"
@@ -136,6 +207,7 @@ a:focus-visible {{ outline: .2rem solid #a65400; outline-offset: .2rem; }}
     <li><a href="{escape(reader_url, quote=True)}">Open in OKF Explorer</a></li>
     {catalogue_link}
     <li><a href="walkthrough.html">Read the Marketplace worked example</a></li>
+    <li><a href="personas/index.html">Explore procurement personas and OKF user stories</a></li>
     <li><a href="{ARCHIVE}">Download the source, evidence and graph</a></li>
     <li><a href="okf-bundle.yamlld">Read the YAML-LD graph</a></li>
     <li><a href="ai-context.md">Read the portable evidence packet</a></li>
@@ -157,8 +229,10 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
         parser.error("--source-commit must be a full commit SHA")
     seal, files = inspect(args.directory, args.source_commit)
+    pages = render_personas(args.source_commit)
+    seal["persona_pages"] = {name: {"bytes": len(data), "sha256": digest(data)} for name, data in pages.items()}
     if args.stage:
-        stage(args.directory, args.stage, seal, files)
+        stage(args.directory, args.stage, seal, files, pages)
     print(json.dumps(seal, indent=2))
 
 

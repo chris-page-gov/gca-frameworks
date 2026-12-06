@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+<a name="unreleased"></a>
 
+## 0.2.0 — 6 December 2026
+
+- Publish the framework catalogue, Marketplace walkthrough and persona cards to Pages with a source revision and page digests.
 - Add 15 research-informed procurement personas and 75 user stories with sequenced, source-linked OKF interactions and completion criteria.
 - Build the 0.2.0 framework inventory from the full public GCA search, pipeline workbook, older CCS listing, monthly changes and corroborating official sources.
 - Add seven controlled facets to the Markdown and YAML-LD profile, with a filterable catalogue and a machine-readable facet index.

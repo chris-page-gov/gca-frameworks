@@ -11,7 +11,7 @@ An independent Open Knowledge Format 0.3 bundle with a YAML-LD graph for the UK 
 
 A local build writes the generated package under `generated/`. Open `generated/framework-catalogue.html` to search and combine facets. Use `generated/framework-facets.json` for the same memberships in scripts. Load `generated/okf-bundle.json` with the **File** control in [OKF Explorer](https://chris-page-gov.github.io/okf-explorer/explore/). The portable ZIP includes the Markdown source, catalogue and semantic projections.
 
-The coverage report records the bounds of the public framework inventory, the historic sources and the five agreements with reviewed document indexes. Check current guidance and the applicable agreement when making a procurement decision. The published Pages preview is version 0.1.0. This branch prepares version 0.2.0 for a separate publication decision.
+The coverage report records the bounds of the public framework inventory, the historic sources and the five agreements with reviewed document indexes. Check current guidance and the applicable agreement when making a procurement decision. The [public Pages site](https://chris-page-gov.github.io/gca-frameworks/) serves the published bundle, catalogue, walkthrough and personas. The [publication identity](https://chris-page-gov.github.io/gca-frameworks/preview.json) identifies the exact revision on Pages.
 
 ## Rebuild locally
 
