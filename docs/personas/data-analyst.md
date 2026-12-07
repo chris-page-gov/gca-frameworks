@@ -46,7 +46,7 @@ Research sources include [GovS 008 Commercial](https://www.gov.uk/government/pub
 
 | Step | Aim | Tool and reason | Interaction with the OKF |
 | --- | --- | --- | --- |
-| 1 | Check what the pipeline represents | [Reader](index.md#tool-guide)<br>Read definitions and linked evidence | Open Upcoming agreements and identify the status and planned milestone language. [Upcoming](../../source/guidance/gca/agreements-upcoming.md) |
+| 1 | Check what the pipeline represents | [Reader](index.md#tool-guide)<br>Read definitions and linked evidence | Open Upcoming agreements and identify the status and planned milestone language. [Upcoming](../../source/guidance/gca/agreements-upcoming.md) [Future pipeline](../../source/terms/future-pipeline.md) |
 | 2 | Find date-sensitive examples | [Catalogue](index.md#tool-guide)<br>Search and combine filters | Find RM6369 and RM6383 and record the publisher evidence shown in each row. [RM6369 The Marketplace](../../source/frameworks/rm6369.md), [RM6383 Payment Solutions 3](../../source/frameworks/rm6383.md) |
 | 3 | Check the date semantics | [Reader](index.md#tool-guide)<br>Read definitions and linked evidence | Read the two records and label the Marketplace catalogue and buyer-access dates separately from RM6383's pipeline evidence. [RM6369 The Marketplace](../../source/frameworks/rm6369.md), [RM6383 Payment Solutions 3](../../source/frameworks/rm6383.md) |
 | 4 | Filter by provenance for review | [Facet JSON](index.md#tool-guide)<br>Use exact structured facet fields | Use Evidence facet memberships to establish which rows have programme or historical coverage and retain source URLs for inspection. [Evidence coverage](../../source/frameworks/facets/evidence/index.md) |

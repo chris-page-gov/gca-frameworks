@@ -73,7 +73,19 @@
     const properties = document.createElement('p');
     properties.textContent = ['lifecycle', 'instrument', 'category'].map((dimension) =>
       catalogue.values[dimension][record.facets[dimension][0]]).join(' · ');
-    item.append(heading, properties);
+    const classifications = document.createElement('p');
+    classifications.textContent = ['regime', 'admission_model'].flatMap((dimension) =>
+      record.facets[dimension].map(code => catalogue.values[dimension][code])).join(' · ');
+    const evidence = document.createElement('p');
+    evidence.textContent = record.facets.evidence.map(code => catalogue.values.evidence[code]).join(' · ');
+    const reader = document.createElement('a');
+    const destination = new URL('https://chris-page-gov.github.io/okf-explorer/explore/');
+    destination.searchParams.set('bundle', 'https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json');
+    destination.hash = record.route;
+    reader.href = destination.href;
+    reader.textContent = 'Open in OKF Explorer';
+    reader.setAttribute('aria-label', `Open ${record.reference || record.title} in OKF Explorer`);
+    item.append(heading, properties, classifications, evidence, reader);
     return item;
   }
 

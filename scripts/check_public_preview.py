@@ -4,12 +4,14 @@
 import argparse
 from hashlib import sha256
 from html import escape
+from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
 from posixpath import normpath
 import re
 import shutil
 import subprocess
+from tarfile import open as open_tar
 from urllib.parse import unquote, urlencode, urlsplit
 from zipfile import ZipFile
 
@@ -20,7 +22,7 @@ REPOSITORY = "https://github.com/chris-page-gov/gca-frameworks"
 PAGES = "https://chris-page-gov.github.io/gca-frameworks/"
 EXPLORER = "https://chris-page-gov.github.io/okf-explorer/explore/"
 REQUIRED = {"okf-bundle.json", "okf-bundle.yamlld", "okf-bundle.jsonld", "okf-bundle.nq",
-            "core-source-check.json", "walkthrough.html", "walkthrough.md", "ai-context.md",
+            "core-source-check.json", "walkthrough.html", "walkthrough.md", "ai-context.md", "walkthrough-webmcp.js",
             "okf-relationships.json", "LICENSE_DECISIONS.md"}
 ARCHIVE = "gca-procurement-okfplus.zip"
 PERSONA_SOURCE = PurePosixPath("docs/personas")
@@ -121,6 +123,22 @@ def inspect(directory, source_commit):
     }, {*shapes, "manifest.json", ARCHIVE}
 
 
+
+def checked_markdown(directory, source_commit, receipt):
+    proof = json.loads((directory / "core-source-check.json").read_bytes())["inspection"]["markdown_sha256"]
+    committed = subprocess.check_output(["git", "archive", source_commit, "source"], cwd=ROOT)
+    with open_tar(fileobj=BytesIO(committed)) as tree:
+        tracked = {member.name.removeprefix("source/"): digest(tree.extractfile(member).read())
+                   for member in tree if member.isfile() and member.name.endswith(".md")}
+    require(tracked == proof, "Published Markdown differs from the checksummed source commit")
+    with ZipFile(directory / ARCHIVE) as archive:
+        sources = {name: archive.read(name) for name in sorted(tracked)}
+    for name, data in sources.items():
+        require(digest(data) == proof[name], f"Published Markdown differs from the source check: {name}")
+    receipt["source_pages"] = {"count": len(sources), "proof": "core-source-check.json"}
+    return sources
+
+
 def render_personas(source_commit):
     tracked = set(subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", source_commit], cwd=ROOT, text=True
@@ -171,12 +189,15 @@ def render_personas(source_commit):
     return pages
 
 
-def stage(directory, destination, seal, files, pages):
+def stage(directory, destination, seal, files, pages, sources):
     destination.mkdir(parents=True, exist_ok=False)
     for name in sorted(files):
         shutil.copyfile(directory / name, destination / name)
-    for name, data in pages.items():
+    for name, data in (sources | pages).items():
         target = destination / name
+        if target.is_file():
+            require(target.read_bytes() == data, f"Published Markdown collides with a release artefact: {name}")
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     (destination / ".nojekyll").touch()
@@ -229,10 +250,11 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
         parser.error("--source-commit must be a full commit SHA")
     seal, files = inspect(args.directory, args.source_commit)
+    sources = checked_markdown(args.directory, args.source_commit, seal)
     pages = render_personas(args.source_commit)
     seal["persona_pages"] = {name: {"bytes": len(data), "sha256": digest(data)} for name, data in pages.items()}
     if args.stage:
-        stage(args.directory, args.stage, seal, files, pages)
+        stage(args.directory, args.stage, seal, files, pages, sources)
     print(json.dumps(seal, indent=2))
 
 

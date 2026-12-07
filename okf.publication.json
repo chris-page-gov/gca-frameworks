@@ -1,6 +1,6 @@
 {
   "schema": "okf-repository-publication-contract.v1",
-  "modified": "2026-12-06",
+  "modified": "2026-12-07",
   "locale": "en-GB",
   "time_zone": "Europe/London",
   "repository": {
@@ -156,6 +156,10 @@
       {
         "path": "scripts/check_public_preview.py",
         "role": "test"
+      },
+      {
+        "path": "scripts/walkthrough_webmcp.js",
+        "role": "generator"
       }
     ],
     "generated": [
@@ -318,6 +322,18 @@
         "check_command_ids": [
           "check-local-bundle"
         ]
+      },
+      {
+        "path": "generated/walkthrough-webmcp.js",
+        "role": "site",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-local-bundle"
+        ],
+        "check_command_ids": [
+          "check-local-bundle"
+        ]
       }
     ]
   },
@@ -368,7 +384,8 @@
         "scripts/build_bundle.py",
         "scripts/framework_catalogue_page.html",
         "scripts/check_public_preview.py",
-        "LICENSE_DECISIONS.md"
+        "LICENSE_DECISIONS.md",
+        "scripts/walkthrough_webmcp.js"
       ],
       "command_ids": [
         "build-local-bundle",
@@ -452,7 +469,8 @@
       "scripts/capture_framework_catalogue.py",
       "scripts/capture_agreement_changes.py",
       "scripts/check_public_preview.py",
-      "LICENSE_DECISIONS.md"
+      "LICENSE_DECISIONS.md",
+      "scripts/walkthrough_webmcp.js"
     ],
     "documentation_paths": [
       "README.md",

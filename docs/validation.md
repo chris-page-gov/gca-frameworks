@@ -24,7 +24,7 @@ The process, guidance and framework coverage boundaries are documented in the [c
 
 ## Pages publication
 
-Build and check the bundle in the locked Explorer environment. Run the release verifier from the same environment against the clean, checked source revision. Staging verifies the bundle digests, renders the persona Markdown from that commit and writes the Pages identity with each persona page's digest. Promote that staged directory to the existing `gh-pages` branch.
+Build and check the bundle in the locked Explorer environment. Run the release verifier from the same environment against the clean, checked source revision. Staging verifies the bundle digests, compares the full Markdown in the portable package with the exact source commit and publishes those citation routes. It renders the persona Markdown from that commit and writes the Pages identity with each persona page's digest. The Marketplace page tools verify the published evidence packet checksum before returning a record. Promote that staged directory to the existing `gh-pages` branch.
 
 ```sh
 uv run --locked python "$gca_producer/scripts/check_public_preview.py" \
