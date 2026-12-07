@@ -2,6 +2,11 @@
 
 <a name="unreleased"></a>
 
+## 0.2.0 — 7 December 2026 Pages update
+
+- Show regime, supplier admission and evidence on catalogue results with direct Reader links.
+- Publish the checksummed Markdown routes behind Reader citations and add read-only Marketplace WebMCP tools.
+
 ## 0.2.0 — 6 December 2026
 
 - Publish the framework catalogue, Marketplace walkthrough and persona cards to Pages with a source revision and page digests.

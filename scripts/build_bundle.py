@@ -336,7 +336,9 @@ def walkthrough_files(nodes):
     <p>To establish whether an award without competition is available, check buyer and lot eligibility, the current agreement terms and the applicable <a href="RULE_URL">Cabinet Office framework guidance</a>.</p>
   </section>
   <p><a href="walkthrough.md">Read the source-linked walkthrough</a> · <a href="ai-context.md">Open the machine-readable evidence packet</a></p>
-</main>"""
+  <p id="marketplace-tools">Open the evidence packet to inspect the worked question and its sources.</p>
+</main>
+<script type="module" src="walkthrough-webmcp.js"></script>"""
     page = page.replace("AGREEMENT_URL", primary).replace("RULE_URL", rule) + "\n"
     selected = [route, "frameworks/rm6369.md", "frameworks/rm6391.md", "process/buy-under-framework.md"]
     packet = [
@@ -349,7 +351,12 @@ def walkthrough_files(nodes):
         packet.append(f"## Record: {key}\n\n{node['body']}")
         packet.append("Source references\n\n" + "\n".join(
             f"- {entry['id']} — {entry['resource']}" for entry in node["frontmatter"]["sources"]))
-    return {"walkthrough.html": page.encode(), "ai-context.md": ("\n\n".join(packet)+"\n").encode()}
+    evidence_packet = ("\n\n".join(packet) + "\n").encode()
+    page_tools = (ROOT / "scripts/walkthrough_webmcp.js").read_text()
+    page_tools = page_tools.replace("__PACKET_SHA256__", digest(evidence_packet)).replace(
+        "__CONTEXT_ROUTES__", json.dumps(selected))
+    return {"walkthrough.html": page.encode(), "ai-context.md": evidence_packet,
+            "walkthrough-webmcp.js": page_tools.encode()}
 
 
 def desired_files(source, inspector, semantic_tool, semantic_assertion, shared_context):

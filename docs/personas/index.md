@@ -35,5 +35,5 @@ The [Pages site](https://chris-page-gov.github.io/gca-frameworks/) provides the 
 | Facet JSON | Read `framework-facets.json` for identifiers, facet memberships and source URLs. |
 | RDF | Query `okf-bundle.nq` or inspect the equivalent `okf-bundle.yamlld` for semantic assertions and evidence. |
 | Packet | Read `ai-context.md` for the dated Marketplace evidence example. [Marketplace walkthrough](../../source/walkthrough.md) |
-| WebMCP | In a compatible browser with the loaded Reader, discover its page tools. Build a context, inspect its manifest and read cited evidence using the same context ID. Use the Reader links when the tools are unavailable. |
+| WebMCP | Open the [published Marketplace walkthrough](https://chris-page-gov.github.io/gca-frameworks/walkthrough.html) in a compatible Chromium browser. Discover the read-only `gca_marketplace_context` and `gca_read_marketplace_evidence` tools and pass the returned context ID when reading a record. The tools cover the dated worked question. Use the portable packet in other browsers. |
 | Manifest | Read `manifest.json` for the snapshot, artefact names and SHA-256 digests. |
