@@ -1,0 +1,15 @@
+# Cabinet Office guidance for plan
+
+- [Guidance: transitional and saving arrangements](<guidance-transitional-and-saving-arrangements.md>)
+- [Guidance: Contracting Authority definition](<guidance-contracting-authority-definition.md>)
+- [Guidance: Covered Procurement definition](<guidance-covered-procurement-definition.md>)
+- [Guidance: Exempted Contracts](<guidance-exempted-contracts-html--2.md>)
+- [Guidance: National Procurement Policy Statement](<guidance-national-procurement-policy-statement.md>)
+- [Guidance: Pipeline Notice](<guidance-pipeline-notice.md>)
+- [Guidance - Utilities Contracts](<guidance-utilities-contracts.md>)
+- [Guidance - Defence and Security Contracts](<guidance-defence-and-security-contracts.md>)
+- [Guidance - Concession Contracts](<guidance-concession-contracts.md>)
+- [Guidance - Light Touch Contracts](<guidance-light-touch-contracts.md>)
+- [Guidance - Reserving Contracts for Supported Employment Providers](<guidance-reserving-contracts-for-supported-employment-providers.md>)
+- [Guidance: Devolved Contracting Authorities](<guidance-devolved-contracting-authorities.md>)
+- [Guidance: Covered Procurement Objectives](<guidance-covered-procurement-objectives.md>)

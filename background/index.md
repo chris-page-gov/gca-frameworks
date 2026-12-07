@@ -1,0 +1,15 @@
+# Legislation, standards, policy and governance
+
+- [Procurement Act 2023](<procurement-act-2023.md>)
+- [The Procurement Regulations 2024](<procurement-regulations-2024.md>)
+- [The Public Contracts Regulations 2015](<public-contracts-regulations-2015.md>)
+- [Government Functional Standard GovS 008 Commercial](<commercial-functional-standard.md>)
+- [The Framework Practice Guide](<framework-practice-guide.md>)
+- [Framework agreement between the Cabinet Office and Government Commercial Agency](<agency-governance-framework.md>)
+- [About the Government Commercial Agency](<agency-role.md>)
+- [National Procurement Policy Statement](<procurement-policy-statement.md>)
+- [PPN 011 The Commercial Playbooks](<commercial-playbooks.md>)
+- [Government Standard Contracts for Procurement](<standard-contracts.md>)
+- [Open Contracting Data Standard data on Find a Tender and Contracts Finder](<notice-data.md>)
+- [Government Commercial Agency suppliers what you need to know](<gca-supplier-obligations.md>)
+- [Commercial lifecycle and finance](<funding-and-payment.md>)
