@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live procurement persona evaluation · GCA procurement OKF+</title>
+<style>html { background: #eef3f5; color: #122830; font: 1.05rem/1.55 system-ui, sans-serif; }
+main { box-sizing: border-box; max-width: 76rem; margin: 2.5rem auto; padding: 0 1.2rem 3rem; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+a { color: #075b66; text-underline-offset: .15em; }
+a:focus-visible { outline: .2rem solid #a65400; outline-offset: .2em; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .55rem .7rem; border: 1px solid #aebfc4; vertical-align: top; }
+th { background: #dce8ec; }
+td:nth-child(3) { min-width: 9em; }
+</style>
+<main>
+<nav aria-label="Breadcrumb"><a href="../">GCA procurement OKF+</a> / <a href="index.html">Personas</a></nav>
+<h1 id="live-procurement-persona-evaluation">Live procurement persona evaluation</h1>
+<p>Evaluated on 7 December 2026 using the public GCA procurement OKF+ 0.2.0 bundle. The 75 stories and all 375 steps were exercised with the named tools. <a href="evaluation-results.json">Step-by-step receipts</a></p>
+<h2 id="results">Results</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th style="text-align:right">Baseline works</th>
+<th style="text-align:right">Baseline partial</th>
+<th style="text-align:right">Baseline blocked</th>
+<th style="text-align:right">After fixes works</th>
+<th style="text-align:right">After fixes partial</th>
+<th style="text-align:right">After fixes blocked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stories</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Interactions</td>
+<td style="text-align:right">290</td>
+<td style="text-align:right">83</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">320</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Works</strong> means the public evidence step supplies what the interaction needs. <strong>Partial</strong> means the route opens but some required detail or verification remains. <strong>Blocked</strong> means the named action cannot yield evidence. A story inherits the most limiting step. The results cover the public evidence journey. Signed contracts, registrations, buyer access, legal applicability and approvals require the responsible organisation.</p>
+<p>The 55 partial steps include 49 Publisher checks that still need case-specific evidence or a decision and six Reader steps that need more detail from the primary publisher.</p>
+<h2 id="method-and-fixes">Method and fixes</h2>
+<ul>
+<li>Chrome opened 92 distinct Reader routes and 21 Graph selections. The seven index routes used the pinned Markdown. Directed assertions were compared with the live relationship JSON. The six RDF steps queried the live N-Quads graph.</li>
+<li>All 39 catalogue steps ran browser queries and facets. The three visible gaps were regime, admission and evidence labels, direct Reader links, and missing hosted Markdown citation routes. The fixes exposed the requested fields, joined each result to its Reader record and published the 1,115 checksummed Markdown paths. All 117 citation paths referenced by the stories returned the expected bytes.</li>
+<li>Publisher checks used 46 distinct public targets for 70 steps. The two Find a Tender notice pages returned 403 in Chrome and were retrieved through the public Publisher HTTP route. The receipts record source reachability separately from the judgement or local evidence that a buyer, supplier or reviewer still needs.</li>
+<li>The other steps used the public facet JSON, manifest and Marketplace packet. The public small Reader descriptor registered WebMCP tools but its context calls failed. The Marketplace walkthrough now offers two native read-only tools for its dated evidence packet. A flagged Chromium session retrieved the four records and both dates and rejected a mismatched context ID.</li>
+<li>The live retest repeated 49 affected interactions. The Reader descriptor remained byte-identical. Baseline source <code>32020037567b</code>, fix source <code>d7744666e213</code>.</li>
+</ul>
+<h2 id="story-outcomes">Story outcomes</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Story</th>
+<th>Journey</th>
+<th>Baseline</th>
+<th>After fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>assurance-reviewer-01</td>
+<td><a href="assurance-reviewer.html#1-review-governance-over-the-commercial-lifecycle">Review governance over the commercial lifecycle</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>assurance-reviewer-02</td>
+<td><a href="assurance-reviewer.html#2-test-an-award-without-new-competition">Test an award without new competition</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>assurance-reviewer-03</td>
+<td><a href="assurance-reviewer.html#3-separate-framework-establishment-from-a-buyer-call-off">Separate framework establishment from a buyer call-off</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>assurance-reviewer-04</td>
+<td><a href="assurance-reviewer.html#4-review-the-regime-evidence-for-an-older-agreement">Review the regime evidence for an older agreement</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>assurance-reviewer-05</td>
+<td><a href="assurance-reviewer.html#5-replay-a-source-linked-evidence-claim">Replay a source-linked evidence claim</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>commercial-legal-01</td>
+<td><a href="commercial-legal.html#1-assess-a-transitional-call-off">Assess a transitional call-off</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>commercial-legal-02</td>
+<td><a href="commercial-legal.html#2-check-a-devolved-buyers-route">Check a devolved buyer's route</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>commercial-legal-03</td>
+<td><a href="commercial-legal.html#3-distinguish-awards-made-without-a-competition">Distinguish awards made without a competition</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>commercial-legal-04</td>
+<td><a href="commercial-legal.html#4-check-valuation-and-threshold-applicability">Check valuation and threshold applicability</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>commercial-legal-05</td>
+<td><a href="commercial-legal.html#5-advise-on-a-late-change-and-award-challenge">Advise on a late change and award challenge</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>contract-manager-01</td>
+<td><a href="contract-manager.html#1-set-up-contract-controls">Set up contract controls</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>contract-manager-02</td>
+<td><a href="contract-manager.html#2-resolve-an-invoice-against-accepted-delivery">Resolve an invoice against accepted delivery</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>contract-manager-03</td>
+<td><a href="contract-manager.html#3-review-underperformance-and-reporting">Review underperformance and reporting</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>contract-manager-04</td>
+<td><a href="contract-manager.html#4-assess-a-proposed-change-or-extension">Assess a proposed change or extension</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>contract-manager-05</td>
+<td><a href="contract-manager.html#5-prepare-exit-and-re-procurement">Prepare exit and re-procurement</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>data-analyst-01</td>
+<td><a href="data-analyst.html#1-count-frameworks-by-lifecycle">Count frameworks by lifecycle</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>data-analyst-02</td>
+<td><a href="data-analyst.html#2-build-a-category-and-admission-comparison">Build a category and admission comparison</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>data-analyst-03</td>
+<td><a href="data-analyst.html#3-identify-apparent-changes-for-review">Identify apparent changes for review</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>data-analyst-04</td>
+<td><a href="data-analyst.html#4-avoid-a-false-join-between-records-and-notices">Avoid a false join between records and notices</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>data-analyst-05</td>
+<td><a href="data-analyst.html#5-compare-a-machine-and-a-human-reading">Compare a machine and a human reading</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>finance-approver-01</td>
+<td><a href="finance-approver.html#1-set-the-financial-approval-questions">Set the financial approval questions</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>finance-approver-02</td>
+<td><a href="finance-approver.html#2-check-the-whole-life-cost-estimate">Check the whole-life cost estimate</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>finance-approver-03</td>
+<td><a href="finance-approver.html#3-review-route-dependent-pricing-evidence">Review route-dependent pricing evidence</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>finance-approver-04</td>
+<td><a href="finance-approver.html#4-review-a-recommendation-before-commitment">Review a recommendation before commitment</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>finance-approver-05</td>
+<td><a href="finance-approver.html#5-check-payment-and-reporting-controls">Check payment and reporting controls</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>first-time-supplier-01</td>
+<td><a href="first-time-supplier.html#1-decide-which-opportunities-to-track">Decide which opportunities to track</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>first-time-supplier-02</td>
+<td><a href="first-time-supplier.html#2-check-whether-i-can-join-an-agreement">Check whether I can join an agreement</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>first-time-supplier-03</td>
+<td><a href="first-time-supplier.html#3-prepare-supplier-information">Prepare supplier information</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>first-time-supplier-04</td>
+<td><a href="first-time-supplier.html#4-decide-if-a-bid-is-worth-the-effort">Decide if a bid is worth the effort</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>first-time-supplier-05</td>
+<td><a href="first-time-supplier.html#5-find-where-clarifications-and-changes-appear">Find where clarifications and changes appear</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>framework-manager-01</td>
+<td><a href="framework-manager.html#1-plan-a-successor-agreement">Plan a successor agreement</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>framework-manager-02</td>
+<td><a href="framework-manager.html#2-choose-an-instrument-and-admission-design">Choose an instrument and admission design</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>framework-manager-03</td>
+<td><a href="framework-manager.html#3-explain-a-lotting-decision">Explain a lotting decision</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>framework-manager-04</td>
+<td><a href="framework-manager.html#4-prepare-launch-wording-for-an-agreement">Prepare launch wording for an agreement</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>framework-manager-05</td>
+<td><a href="framework-manager.html#5-reconcile-an-agreement-with-its-earlier-pipeline-notice">Reconcile an agreement with its earlier pipeline notice</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>local-buyer-01</td>
+<td><a href="local-buyer.html#1-find-a-route-for-standard-purchases">Find a route for standard purchases</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>local-buyer-02</td>
+<td><a href="local-buyer.html#2-check-whether-the-marketplace-is-ready">Check whether The Marketplace is ready</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>local-buyer-03</td>
+<td><a href="local-buyer.html#3-choose-the-vocabulary-for-the-permitted-route">Choose the vocabulary for the permitted route</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>local-buyer-04</td>
+<td><a href="local-buyer.html#4-find-the-correct-buying-portal">Find the correct buying portal</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>local-buyer-05</td>
+<td><a href="local-buyer.html#5-make-sense-of-an-expired-listing">Make sense of an expired listing</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>notices-officer-01</td>
+<td><a href="notices-officer.html#1-identify-the-notice-for-a-planning-event">Identify the notice for a planning event</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>notices-officer-02</td>
+<td><a href="notices-officer.html#2-prepare-the-award-publication-sequence">Prepare the award publication sequence</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>notices-officer-03</td>
+<td><a href="notices-officer.html#3-reconcile-procurement-identifiers">Reconcile procurement identifiers</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>notices-officer-04</td>
+<td><a href="notices-officer.html#4-review-publication-fields-and-sensitive-material">Review publication fields and sensitive material</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>notices-officer-05</td>
+<td><a href="notices-officer.html#5-identify-a-post-award-reporting-event">Identify a post-award reporting event</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>okf-steward-01</td>
+<td><a href="okf-steward.html#1-handle-a-provisional-framework-reference">Handle a provisional framework reference</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>okf-steward-02</td>
+<td><a href="okf-steward.html#2-correct-a-date-interpretation-in-an-evidence-packet">Correct a date interpretation in an evidence packet</a></td>
+<td>Blocked</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>okf-steward-03</td>
+<td><a href="okf-steward.html#3-admit-a-qualified-notice-relationship">Admit a qualified notice relationship</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>okf-steward-04</td>
+<td><a href="okf-steward.html#4-detect-stale-or-incomplete-source-material">Detect stale or incomplete source material</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>okf-steward-05</td>
+<td><a href="okf-steward.html#5-review-a-bundle-candidate-for-distribution">Review a bundle candidate for distribution</a></td>
+<td>Blocked</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>procurement-lead-01</td>
+<td><a href="procurement-lead.html#1-design-early-market-engagement">Design early market engagement</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>procurement-lead-02</td>
+<td><a href="procurement-lead.html#2-choose-the-applicable-procedure">Choose the applicable procedure</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>procurement-lead-03</td>
+<td><a href="procurement-lead.html#3-draft-a-fair-evaluation-plan">Draft a fair evaluation plan</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>procurement-lead-04</td>
+<td><a href="procurement-lead.html#4-build-the-award-hand-off">Build the award hand-off</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>procurement-lead-05</td>
+<td><a href="procurement-lead.html#5-handle-a-proposed-change-while-bidding-is-open">Handle a proposed change while bidding is open</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>public-scrutiny-01</td>
+<td><a href="public-scrutiny.html#1-trace-a-public-claim-about-a-planned-agreement">Trace a public claim about a planned agreement</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>public-scrutiny-02</td>
+<td><a href="public-scrutiny.html#2-check-a-claim-about-when-buyers-could-use-an-agreement">Check a claim about when buyers could use an agreement</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>public-scrutiny-03</td>
+<td><a href="public-scrutiny.html#3-investigate-a-reported-spend-figure">Investigate a reported spend figure</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>public-scrutiny-04</td>
+<td><a href="public-scrutiny.html#4-verify-a-claim-that-an-old-agreement-stayed-open">Verify a claim that an old agreement stayed open</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>public-scrutiny-05</td>
+<td><a href="public-scrutiny.html#5-write-a-specific-request-for-missing-contract-evidence">Write a specific request for missing contract evidence</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>service-owner-01</td>
+<td><a href="service-owner.html#1-frame-a-service-need">Frame a service need</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>service-owner-02</td>
+<td><a href="service-owner.html#2-compare-ways-to-deliver-the-service">Compare ways to deliver the service</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>service-owner-03</td>
+<td><a href="service-owner.html#3-tie-a-delivery-date-to-evidence">Tie a delivery date to evidence</a></td>
+<td>Works</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>service-owner-04</td>
+<td><a href="service-owner.html#4-set-acceptance-and-benefits-measures">Set acceptance and benefits measures</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>service-owner-05</td>
+<td><a href="service-owner.html#5-decide-when-to-begin-re-procurement">Decide when to begin re-procurement</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>social-value-lead-01</td>
+<td><a href="social-value-lead.html#1-find-the-relevant-social-value-policy">Find the relevant social value policy</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>social-value-lead-02</td>
+<td><a href="social-value-lead.html#2-design-an-accessible-opportunity">Design an accessible opportunity</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>social-value-lead-03</td>
+<td><a href="social-value-lead.html#3-specify-a-measurable-award-criterion">Specify a measurable award criterion</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>social-value-lead-04</td>
+<td><a href="social-value-lead.html#4-keep-carbon-and-modern-slavery-controls-traceable">Keep carbon and modern slavery controls traceable</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>social-value-lead-05</td>
+<td><a href="social-value-lead.html#5-carry-commitments-into-contract-reporting">Carry commitments into contract reporting</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>supplier-bid-lead-01</td>
+<td><a href="supplier-bid-lead.html#1-plan-bid-effort-around-a-pipeline-signal">Plan bid effort around a pipeline signal</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>supplier-bid-lead-02</td>
+<td><a href="supplier-bid-lead.html#2-allocate-effort-across-candidate-lots">Allocate effort across candidate lots</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>supplier-bid-lead-03</td>
+<td><a href="supplier-bid-lead.html#3-build-a-bid-evidence-matrix">Build a bid evidence matrix</a></td>
+<td>Partial</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>supplier-bid-lead-04</td>
+<td><a href="supplier-bid-lead.html#4-review-feedback-after-an-unsuccessful-bid">Review feedback after an unsuccessful bid</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>supplier-bid-lead-05</td>
+<td><a href="supplier-bid-lead.html#5-hand-supplier-duties-over-after-award">Hand supplier duties over after award</a></td>
+<td>Partial</td>
+<td>Partial</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</html>
