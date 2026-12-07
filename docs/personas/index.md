@@ -2,6 +2,8 @@
 
 Fifteen research-informed personas cover buying, supplying, managing, publishing, scrutiny and bundle stewardship. Each card has five stories. Each story has five sequenced OKF interactions with an aim, a tool choice, linked evidence and a completion criterion. Use the cards as walkthroughs or acceptance scenarios for the 0.2.0 bundle, observed on 3 December 2026. [Research basis and evidence rules](research.md)
 
+[Read the live evaluation of all 75 stories](evaluation.md)
+
 ## Find a persona
 
 | Persona | Main job |

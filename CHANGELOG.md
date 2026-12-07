@@ -4,6 +4,8 @@
 
 ## 0.2.0 — 7 December 2026 Pages update
 
+- Publish the live evaluation of 75 persona stories and 375 interactions, with baseline and retest evidence.
+
 - Show regime, supplier admission and evidence on catalogue results with direct Reader links.
 - Publish the checksummed Markdown routes behind Reader citations and add read-only Marketplace WebMCP tools.
 

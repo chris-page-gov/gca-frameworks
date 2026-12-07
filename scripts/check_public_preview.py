@@ -27,6 +27,7 @@ REQUIRED = {"okf-bundle.json", "okf-bundle.yamlld", "okf-bundle.jsonld", "okf-bu
 ARCHIVE = "gca-procurement-okfplus.zip"
 PERSONA_SOURCE = PurePosixPath("docs/personas")
 PERSONA_OUTPUT = "personas"
+EVALUATION_SOURCE = f"{PERSONA_SOURCE}/evaluation-results.json"
 PERSONA_STYLE = """html { background: #eef3f5; color: #122830; font: 1.05rem/1.55 system-ui, sans-serif; }
 main { box-sizing: border-box; max-width: 76rem; margin: 2.5rem auto; padding: 0 1.2rem 3rem; }
 h1, h2 { line-height: 1.2; }
@@ -139,6 +140,27 @@ def checked_markdown(directory, source_commit, receipt):
     return sources
 
 
+def evaluation_receipt(tracked, source_commit):
+    if EVALUATION_SOURCE not in tracked:
+        return {}
+    raw = subprocess.check_output(["git", "show", f"{source_commit}:{EVALUATION_SOURCE}"], cwd=ROOT)
+    report = json.loads(raw)
+    require(report["schema"] == "gca-live-persona-evaluation.v1", "Unexpected persona evaluation schema")
+    for key in ("reader_sha256", "snapshot"):
+        require(re.fullmatch(r"[0-9a-f]{64}", report["retest_release"][key]),
+                f"Invalid persona evaluation {key}")
+    story_ids = {entry["id"] for entry in report["stories"]}
+    step_ids = {entry["id"] for entry in report["interactions"]}
+    require(len(story_ids) == len(report["stories"]) == 75, "Persona evaluation must include all 75 stories")
+    require(len(step_ids) == len(report["interactions"]) == 375 and
+            step_ids == {f"{story}.{step}" for story in story_ids for step in range(1, 6)},
+            "Persona evaluation must include each story's five distinct interaction outcomes")
+    require(all(item["outcome"] in {"works", "partial", "blocked"} for item in report["interactions"]),
+            "Persona evaluation contains an untested interaction")
+    require(f"{PERSONA_SOURCE}/evaluation.md" in tracked, "The readable evaluation is missing")
+    return {f"{PERSONA_OUTPUT}/evaluation-results.json": raw}
+
+
 def render_personas(source_commit):
     tracked = set(subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", source_commit], cwd=ROOT, text=True
@@ -146,7 +168,7 @@ def render_personas(source_commit):
     sources = sorted(path for path in tracked if PurePosixPath(path).parent == PERSONA_SOURCE and path.endswith(".md"))
     require(f"{PERSONA_SOURCE}/index.md" in sources, "The public persona index is missing")
     parser = MarkdownIt("commonmark", {"html": False}).enable("table")
-    pages = {}
+    pages = evaluation_receipt(tracked, source_commit)
     for source in sources:
         markdown = subprocess.check_output(["git", "show", f"{source_commit}:{source}"], cwd=ROOT, encoding="utf-8")
         require(markdown.startswith("# "), f"A first-level heading is required in {source}")
@@ -167,6 +189,8 @@ def render_personas(source_commit):
                 fragment = f"#{href.fragment}" if href.fragment else ""
                 if relative in sources:
                     target = PurePosixPath(relative).with_suffix(".html").name
+                elif relative == EVALUATION_SOURCE:
+                    target = PurePosixPath(relative).name
                 else:
                     target = f"{REPOSITORY}/blob/{source_commit}/{relative}"
                 child.attrSet("href", target + fragment)
@@ -208,6 +232,8 @@ def stage(directory, destination, seal, files, pages, sources):
     if "framework-catalogue.html" in files:
         catalogue_link = '<li><a href="framework-catalogue.html">Browse and filter the framework catalogue</a></li>'
     scope = "the framework catalogue" if catalogue_link else "five recent framework records"
+    evaluation_link = ('<li><a href="personas/evaluation.html">Read the live persona evaluation</a></li>'
+                       if f"{PERSONA_OUTPUT}/evaluation.html" in pages else "")
     (destination / "index.html").write_text(f"""<!doctype html>
 <html lang="en-GB">
 <meta charset="utf-8">
@@ -229,6 +255,7 @@ a:focus-visible {{ outline: .2rem solid #a65400; outline-offset: .2rem; }}
     {catalogue_link}
     <li><a href="walkthrough.html">Read the Marketplace worked example</a></li>
     <li><a href="personas/index.html">Explore procurement personas and OKF user stories</a></li>
+    {evaluation_link}
     <li><a href="{ARCHIVE}">Download the source, evidence and graph</a></li>
     <li><a href="okf-bundle.yamlld">Read the YAML-LD graph</a></li>
     <li><a href="ai-context.md">Read the portable evidence packet</a></li>
